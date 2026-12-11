@@ -2,6 +2,8 @@
 
 **Status**: Accepted (2026-06-29) · **Deciders**: Jonatan + main thread
 
+- **Nota (2026-12-09)**: por decisão do dono de 2026-07-09 (spec 006, Clarifications), o provisionamento da UAT e o primeiro deploy ficam adiados até a v1 (E1–E6). Revisável; a mudança entra como Clarification datada. O deploy é ligado por `DEPLOY_ENABLED=true` em cada GitHub Environment (`deploy.yml`), não por `UAT_ENABLED`/`PROD_ENABLED` — revisão de ADRs (R08).
+
 ## Context
 We need separated environments without paying for production prematurely. Cloud Run scales to zero and Firebase
 has a free tier, so a low-traffic UAT is ~R$0; the real reason to defer prod is not exposing an unfinished

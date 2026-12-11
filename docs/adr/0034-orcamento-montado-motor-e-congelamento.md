@@ -15,6 +15,8 @@ propõe produto. E é a única fatia do 019 que encosta em dinheiro composto.
 
 **Fatos medidos (2026-08-26):**
 
+*(retrato de 2026-08-26; os números de linha não são mantidos — `models/` e `pricing-core/src/` foram divididos por módulo depois; decidido na revisão de ADRs, B7.)*
+
 - `computeBom` (`packages/pricing-core/src/index.ts:510`) **já** faz N linhas × quantidade, com a regra
   de dinheiro um nível acima da ADR-0008 (linha unitária já arredondada → `toMoney(Decimal × qty)` →
   `sumMoney` dos já arredondados) e devolve `custoTotal`, `precoVarejo`, `precoAtacado` do conjunto

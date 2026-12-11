@@ -1,6 +1,7 @@
 # ADR-0015: E3 BOM entitlement enforcement — server-informed feature guard over a client-side compute
 
 - **Status**: Accepted
+- **Nota (2026-12-09)**: **superseded in part** — compor kit é livre para todos desde o DEC-050 (019/PR-B), e a trava é só no **salvar** (persistência, servidor). A linha `kits.compose` do ADR-0035 é a regra vigente; a trava de tela vira essa linha. Seguem valendo a cláusula de honestidade (o cálculo no aparelho não é trava) e a nuance do guarda (`:81–84`) — decidido na revisão de ADRs (R16, B6).
 - **Date**: 2026-07-10
 - **Deciders**: Jonatan (owner) + arquiteto + Claude
 - **Extends**: ADR-0012 (entitlement flag mechanism)

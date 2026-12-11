@@ -1,6 +1,6 @@
 # ADR-0030 — OCR admissível para dinheiro: motor fixado, endereço por bytes, guardas conjuntivas e o portão humano
 
-- **Status**: Proposto (2026-08-07 — flip no gate do dono da PR-C do 017, a fatia Shopee)
+- **Status**: Proposto (2026-08-07 — flip no gate do dono da **M3 do ADR-0040**, ex-PR-C do 017, a fatia Shopee)
 - **Data**: 2026-08-07
 - **Contexto**: 017-ingestao-mensal (US5 · FR-1009 · clarify Q8) — implementa a decisão D11 do
   dono (2026-08-05: OCR NO LOOP, com guardas de falha-alta registradas) com a quantificação
@@ -8,7 +8,7 @@
   **~35% de erro plausível de célula única** — o portão real é o HUMANO, e este ADR existe para
   torná-lo possível. Desenho em `arquitetura-017.md` §F.
 - **Decide**: sob que condições um número lido por OCR pode entrar num PR de dinheiro.
-- **Relaciona**: ADR-0010 §A11 (0 tokens LLM — tesseract conta como 0) · SC-811 · Constituição II.
+- **Relaciona**: ADR-0010 §A11 (0 tokens LLM — tesseract conta como 0; *emendado pelo ADR-0040 P2/P3, 2026-12-09: o caminho que **produz número** continua com 0 token — coletor, OCR e composição são determinísticos; o agente de **conserto** acorda só com sinal, gasta tokens e registra cada execução no `docs/token-ledger.md`; ele nunca publica número*) · SC-811 · Constituição II.
 
 ## Decisão
 

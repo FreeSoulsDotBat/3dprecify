@@ -1,6 +1,7 @@
 # ADR-0033: Observação de preço, fixação de preço e unicidade de nome — como o Catálogo ganha dado novo sem virar fonte de preço
 
 - **Status**: Accepted (2026-08-30 — ratificado pelo dono no fechamento do Polish do 019, com o §Adendo 2026-08-27 e os 10 pontos do PR #62)
+- **Nota (2026-12-08)**: o [ADR-0039](0039-entidades-referencia-nao-copia.md) (Accepted) substitui em parte o §2 (`subject_kind`/`subject_id` → `priceable_item_id`) — referência no lugar de cópia. O texto "Superseded by" definitivo entra na RF3; até lá o código segue este ADR.
 - **Date**: 2026-08-26
 - **Deciders**: Jonatan (owner — Q3/Q4/Q5 no clarify de 2026-08-26) + arquiteto (019-porte-design)
 - **Escalação**: domínio de pricing (leaf de dinheiro + migração) ⇒ **opus**, por ADR-0022
@@ -25,6 +26,8 @@ preço que ele calculou no passado. Esta é a distinção que este ADR faz, e é
 duas histórias sem desfazer o E2.
 
 **Fatos medidos (2026-08-26, leitura direta):**
+
+*(retrato de 2026-08-26; os números de linha não são mantidos — `models/` e `pricing-core/src/` foram divididos por módulo depois; decidido na revisão de ADRs, B7.)*
 
 - `products` não tem coluna de preço e **nenhuma** `UniqueConstraint` de nome
   (`models/__init__.py:206-288`); `filaments`, `printers` e `boms` também não.

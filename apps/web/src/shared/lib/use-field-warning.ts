@@ -1,0 +1,56 @@
+import { useRef, useState } from "react";
+
+import { fieldWarning, fieldLesson } from "./plausibility";
+import { dismissKey, usePlausibilityDismissStore } from "./plausibility-dismiss-store";
+
+export interface UseFieldWarningResult {
+    /** O texto do aviso a mostrar, ou `null` quando nada há para avisar (ou já foi dispensado). */
+    notice: string | null;
+    /** Espelha o `temErro` recebido — a tela usa para decidir se oferece "Entendi" (14b: não). */
+    comErro: boolean;
+    /** Handler de blur do campo: nasce aqui o aviso (14a — "ao sair do campo", nunca a cada tecla). */
+    onBlur: () => void;
+    /** Dispensa ("Entendi") o par campo+valor atual pela sessão. */
+    onEntendi: () => void;
+}
+
+/**
+ * ⚠ @doc DEC-065 — o aviso nasce no BLUR, nunca no `change`: só o valor COMPROMETIDO alimenta
+ *   o aviso, e é essa a diferença entre "dispara a cada tecla" e "dispara ao sair do campo".
+ *   Um valor novo traz o aviso de volta mesmo já dispensado.
+ */
+export function useFieldWarning(
+    nome: string,
+    valorBruto: string,
+    temErro: boolean,
+): UseFieldWarningResult {
+    const latest = useRef(valorBruto);
+    latest.current = valorBruto;
+
+    const [committed, setCommitted] = useState<string | null>(null);
+
+    const dismissed = usePlausibilityDismissStore((s) => s.dismissed);
+    const dismiss = usePlausibilityDismissStore((s) => s.dismiss);
+
+    const text = committed === null ? null : fieldWarning(nome, committed, temErro);
+    const key = committed === null ? null : dismissKey(nome, committed);
+    // Um aviso que acompanha uma recusa nunca é dispensável (14b) — reaparece enquanto a recusa
+    // existir, mesmo que o mesmo par campo+valor já tivesse sido dispensado ANTES de a recusa nascer.
+    const suppressedByDismissal = !temErro && key !== null && dismissed.has(key);
+
+    // 019/PR-C (decisão do dono 28/08, prancheta 14b "Erro e aviso juntos") — quando o campo tem
+    // erro E lição escrita, é a LIÇÃO que aparece, não "Confira {campo}: {valor}…" com o fecho
+    // trocado: independentemente do valor comprometido (a lição não olha para ele) e da dispensa
+    // (uma lição que acompanha uma recusa nunca se dispensa). Sem lição para o campo, cai no
+    // comportamento de sempre.
+    const lesson = committed !== null && temErro ? fieldLesson(nome) : null;
+
+    return {
+        notice: lesson ?? (suppressedByDismissal ? null : text),
+        comErro: temErro,
+        onBlur: () => setCommitted(latest.current),
+        onEntendi: () => {
+            if (key) dismiss(key);
+        },
+    };
+}

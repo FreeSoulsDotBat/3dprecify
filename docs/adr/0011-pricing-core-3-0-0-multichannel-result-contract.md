@@ -206,6 +206,7 @@ deferred to E2/E4, exactly as ADR-0008 scheduled.
 
 Two clarifications applied during the pre-merge review of the E1 implementation:
 
+- **Superseded (hotfix A2, 2026-08-07)**: o abatimento do voucher de frete da Shopee foi revogado — o art. 23431 o põe na conta da Shopee. O mecanismo `freightVoucherBands` continua no motor, mas nenhum catálogo o alimenta (ver ADR-0010 Part 4).
 - **Freight resolved in pricing-core (FR-111a), per ADR-0010 Part 4.** `ChannelInput` carries the Shopee
   co-funded `freightVoucherBands`; `grossUp` deducts the voucher for the band of the RESULTING announce
   (per level — varejo/atacado can differ), a truthful post-deduction never folded into the gross-up. This

@@ -2,6 +2,7 @@
 
 - **Status**: Accepted (2026-07-20 — owner homologation = merge of PR #24, `8386972`; decisions recorded in
   spec §Clarifications session 2026-07-19)
+- **Nota (2026-12-08)**: o [ADR-0039](0039-entidades-referencia-nao-copia.md) (Accepted) substitui em parte a §Decision 2 e 4 e revê o "accept-and-degrade" de 2026-07-19 — referência no lugar de cópia. O texto "Superseded by" definitivo entra na RF3; até lá o código segue este ADR.
 - **Date**: 2026-07-17
 - **Deciders**: Jonatan (owner) + arquiteto + dev-estrutura-de-dados + Claude
 - **Extends**: ADR-0013 (persistence stack) · ADR-0017 (kit-save + §6 read-time reference degradation)

@@ -39,12 +39,14 @@ import json
 import uuid
 from typing import Annotated, Any, Literal, cast
 
+import structlog
 from fastapi import APIRouter, Depends, Query, Response, status
 from pydantic import AwareDatetime, ConfigDict, field_validator, model_validator
 from sqlalchemy import literal, select, tuple_
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.auth import Claims
 from app.db import get_session
 from app.entitlement import require_catalog_read, require_entitlement
 from app.errors import (
@@ -56,9 +58,17 @@ from app.errors import (
     ErrorCode,
 )
 from app.models import Snapshot
-from app.validation import CEIL_MONEY, finite_non_negative, reject_bad_leaves
+from app.validation import (
+    CEIL_MONEY,
+    MAX_QUOTE_VALIDITY_DAYS,
+    MAX_UTC_OFFSET_MINUTES,
+    finite_non_negative,
+    reject_bad_leaves,
+)
 
 router = APIRouter(tags=["history"])
+
+log = structlog.get_logger(__name__)
 
 # One frozen document has a maximum size (abuse/DoS guard, data-model §7 item 6 — owner-confirmed
 # 512 KB). A document over the cap is an HONEST 422, never a silent truncation: truncating an
@@ -164,6 +174,18 @@ def _validate_declared_discount(payload: dict[str, Any], net_total: decimal.Deci
             "payload.discount.grossTotal minus payload.discount.amount must equal the basis total"
         )
 
+    # ⚠ @doc DEC-018 — VERIFICAÇÃO, não recômputo (FR-118 de pé): confere que o abatimento É o
+    #   percentual declarado. Vem DEPOIS das três guardas acima para não trocar mensagem de
+    #   nenhum documento que já era recusado.
+    if mode == "PCT":
+        expected_amount = (gross * value / 100).quantize(
+            decimal.Decimal("0.01"), rounding=decimal.ROUND_HALF_UP
+        )
+        if amount != expected_amount:
+            raise ValueError(
+                "payload.discount.amount must equal grossTotal x value / 100 in PCT mode"
+            )
+
 
 class SnapshotIn(CamelModel):
     """A recorded claim. Self-contained and frozen on the device at record time — the outbox stores
@@ -247,9 +269,12 @@ class SnapshotIn(CamelModel):
         _validate_declared_discount(self.payload, basis_decimal)
 
         # The remaining column CHECK mirrors — range guards + blank-label normalisation.
-        if self.quote_validity_days is not None and not 1 <= self.quote_validity_days <= 3650:
+        if (
+            self.quote_validity_days is not None
+            and not 1 <= self.quote_validity_days <= MAX_QUOTE_VALIDITY_DAYS
+        ):
             raise ValueError("quoteValidityDays must be within [1, 3650]")
-        if not -840 <= self.device_utc_offset_minutes <= 840:
+        if not -MAX_UTC_OFFSET_MINUTES <= self.device_utc_offset_minutes <= MAX_UTC_OFFSET_MINUTES:
             raise ValueError("deviceUtcOffsetMinutes must be within [-840, 840]")
         if self.label is not None and not self.label.strip():
             self.label = None  # blank is unrepresentable as '' (ck_snapshots_label_not_blank)
@@ -290,13 +315,13 @@ class SnapshotPage(CamelModel):
     next_cursor: str | None = None
 
 
-def _not_found() -> AppError:
+def _snapshot_not_found() -> AppError:
     # The SAME answer for nonexistent, deleted and cross-tenant ids — so the API is never an
     # existence oracle (FR-511/SC-509).
     return AppError(ErrorCode.NOT_FOUND, "Snapshot not found", status_code=404)
 
 
-def _to_out(row: Snapshot) -> SnapshotOut:
+def _snapshot_to_out(row: Snapshot) -> SnapshotOut:
     return SnapshotOut(
         id=row.id,
         client_snapshot_id=row.client_snapshot_id,
@@ -331,7 +356,7 @@ async def owned_snapshot(session: AsyncSession, uid: str, snapshot_id: uuid.UUID
         )
     ).scalar_one_or_none()
     if row is None:
-        raise _not_found()
+        raise _snapshot_not_found()
     return row
 
 
@@ -375,7 +400,7 @@ def _decode_cursor(cursor: str) -> tuple[datetime.datetime, uuid.UUID]:
 async def record_snapshot(
     body: SnapshotIn,
     response: Response,
-    claims: Annotated[dict[str, Any], Depends(require_entitlement)],
+    claims: Annotated[Claims, Depends(require_entitlement)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> SnapshotOut:
     """Record a snapshot — the ONLY writer of frozen fields, and idempotent by construction.
@@ -387,7 +412,7 @@ async def record_snapshot(
     arrives AFTER the seller deleted the entry cannot RESURRECT it: the insert no-ops, and the
     read-back finds only the soft-deleted row, which is not served.
     """
-    uid: str = claims["uid"]
+    uid: str = claims.uid
 
     stmt = (
         pg_insert(Snapshot)
@@ -423,15 +448,27 @@ async def record_snapshot(
         # A replay. If the seller has since DELETED it, the honest answer is "gone" — resurrecting
         # it would silently undo a deliberate deletion.
         if existing.deleted_at is not None:
-            raise _not_found()
+            log.info(
+                "snapshot_replay",
+                client_snapshot_id=str(body.client_snapshot_id),
+                resurrected=False,
+                outcome="deleted",
+            )
+            raise _snapshot_not_found()
+        log.info(
+            "snapshot_replay",
+            client_snapshot_id=str(body.client_snapshot_id),
+            resurrected=False,
+            outcome="ok",
+        )
         response.status_code = status.HTTP_200_OK
 
-    return _to_out(existing)
+    return _snapshot_to_out(existing)
 
 
 @router.get("/history", responses={**ENTITLEMENT_ERRORS, **VALIDATION_ERRORS})
 async def list_history(
-    claims: Annotated[dict[str, Any], Depends(require_catalog_read)],
+    claims: Annotated[Claims, Depends(require_catalog_read)],
     session: Annotated[AsyncSession, Depends(get_session)],
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
     cursor: Annotated[str | None, Query()] = None,
@@ -463,7 +500,7 @@ async def list_history(
     * ``clientSnapshotId`` — an exact lookup, so the detail can resolve a deep-linked snapshot that
       may not be on the first lazily-loaded page (review PR-A M3, preserved under lazy pagination).
     """
-    uid: str = claims["uid"]
+    uid: str = claims.uid
     stmt = (
         select(Snapshot)
         .where(Snapshot.owner_uid == uid, Snapshot.deleted_at.is_(None))
@@ -493,17 +530,17 @@ async def list_history(
     has_more = len(rows) > limit
     page = rows[:limit]
     next_cursor = _encode_cursor(page[-1]) if has_more and page else None
-    return SnapshotPage(items=[_to_out(r) for r in page], next_cursor=next_cursor)
+    return SnapshotPage(items=[_snapshot_to_out(r) for r in page], next_cursor=next_cursor)
 
 
 @router.get("/history/{snapshot_id}", responses={**ENTITLEMENT_ERRORS, **NOT_FOUND_ERRORS})
 async def get_snapshot(
     snapshot_id: uuid.UUID,
-    claims: Annotated[dict[str, Any], Depends(require_catalog_read)],
+    claims: Annotated[Claims, Depends(require_catalog_read)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> SnapshotOut:
     """Serves the STORED document. No recomputation, ever — that is the whole promise."""
-    return _to_out(await owned_snapshot(session, claims["uid"], snapshot_id))
+    return _snapshot_to_out(await owned_snapshot(session, claims.uid, snapshot_id))
 
 
 @router.patch(
@@ -513,7 +550,7 @@ async def get_snapshot(
 async def relabel_snapshot(
     snapshot_id: uuid.UUID,
     body: SnapshotLabelIn,
-    claims: Annotated[dict[str, Any], Depends(require_entitlement)],
+    claims: Annotated[Claims, Depends(require_entitlement)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> SnapshotOut:
     """The label, and ONLY the label. Anything else was already rejected as a 422 by the model.
@@ -523,16 +560,16 @@ async def relabel_snapshot(
     ``null`` clears it; a blank/whitespace string is a 422 (the DB ``ck_snapshots_label_not_blank``
     would otherwise surface as a 500), never a silent no-op.
     """
-    row = await owned_snapshot(session, claims["uid"], snapshot_id)
+    row = await owned_snapshot(session, claims.uid, snapshot_id)
     if "label" not in body.model_fields_set:
-        return _to_out(row)  # label omitted ⇒ untouched
+        return _snapshot_to_out(row)  # label omitted ⇒ untouched
     new_label = body.label
     if new_label is not None and not new_label.strip():
         raise AppError(ErrorCode.VALIDATION_ERROR, "label must not be blank", status_code=422)
     row.label = new_label
     await session.commit()
     await session.refresh(row)
-    return _to_out(row)
+    return _snapshot_to_out(row)
 
 
 @router.delete(
@@ -542,11 +579,11 @@ async def relabel_snapshot(
 )
 async def delete_snapshot(
     snapshot_id: uuid.UUID,
-    claims: Annotated[dict[str, Any], Depends(require_entitlement)],
+    claims: Annotated[Claims, Depends(require_entitlement)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> None:
     """Voluntary soft-delete. The tombstone is ALSO the idempotency guard: it lives inside the
     unique key, so a queued retry cannot bring the entry back (SC-513)."""
-    row = await owned_snapshot(session, claims["uid"], snapshot_id)
+    row = await owned_snapshot(session, claims.uid, snapshot_id)
     row.deleted_at = datetime.datetime.now(datetime.UTC)
     await session.commit()

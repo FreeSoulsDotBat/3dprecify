@@ -3,6 +3,7 @@
 - **Status**: Accepted (2026-07-19 — owner homologation via squash-merge of PR #22, `bcbdfe2`)
 - **Date**: 2026-07-18
 - **Deciders**: Jonatan (owner) + arquiteto + Claude
+- **Nota (2026-12-09)**: o Q2 (escopo do rtk) foi emendado — o hook global passa a valer, por decisão do dono (TF-08); ver "Emenda do Q2" na seção do filtro de saída.
 - **Amends**: ADR-0014 (knowledge-graph maintenance — the refresh-hook clause)
 - **Relates**: ADR-0003 (no inference) · ADR-0001/0006 (dev process, branching) · the owner's token-ledger
   rule (2026-07-10, `docs/token-ledger.md`)
@@ -165,7 +166,7 @@ The following block is added near the top of `CLAUDE.md` (verbatim; it is the st
 ### Cost / model delegation (Claude Code dev workflow — ADR-0022)
 - **Routing (per-agent, in `.claude/agents/*.md` frontmatter):** the 6 executors — `dev-backend`,
   `dev-frontend`, `dev-estrutura-de-dados`, `devops`, `qa-software`, `scrum-master` — run `model: sonnet`
-  + `effort: medium`; `qa-produto` runs `model: haiku` + `effort: low`; the judgment roles
+  + `effort: medium`; ~~`qa-produto` runs `model: haiku` + `effort: low`~~ — revertido para `opus` em 2026-07-19 (tabela, linha 7); o bloco vigente está no `CLAUDE.md`; the judgment roles
   (`arquiteto`, `seguranca`, `product-owner`) **and `designer-ux`** stay on `model: opus`.
 - **Delegation:** routine, spec-driven reads & edits → a cheaper worker subagent; planning, architecture,
   security review, and final pre-merge review → keep on the main / `opus` model.
@@ -190,6 +191,7 @@ constituent — to prove the reduced view preserves the pass/fail conclusion and
 against the ratified decision, not a variant.** The exact `config.toml` keys, the hook-interception mechanics,
 the `exclude_commands` entries, and the `tee` store path/rotation are **devops' call, verified against installed
 rtk on Windows** — not decided here (spec §9.1; §Assumptions below).
+> **Emenda do Q2 (2026-12-09, decisão do dono no TF-08 de 2026-12-07)**: o escopo só-de-projeto acima foi superado. O dono mandou reinstalar o hook do rtk no global (`rtk init -g`), executado em 2026-12-08 com `rtk init -g --auto-patch`; o gancho por projeto (`.claude/settings.json`) segue. Vazar para outros repositórios deixou de ser defeito: é a decisão vigente. Pendente de medir: com os dois ganchos, a saída pode ser filtrada duas vezes.
 
 **Verified on this machine (rtk 0.43.0, Windows 11, 2026-07-18/19 — T013/T014/T015/T019/T020):**
 - **R1 outcome (the epic's highest pre-identified risk): did NOT fire.** Filtering activated on the first

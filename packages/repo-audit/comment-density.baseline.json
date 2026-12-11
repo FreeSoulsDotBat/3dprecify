@@ -1,0 +1,1191 @@
+{
+    "generatedAt": "2026-09-02",
+    "totalComments": 7389,
+    "totalLines": 39103,
+    "files": {
+        "apps/web/src/app/app-shell.tsx": {
+            "longestBlock": 9,
+            "proseBlocks": 6
+        },
+        "apps/web/src/app/providers.tsx": {
+            "longestBlock": 8,
+            "proseBlocks": 3
+        },
+        "apps/web/src/app/router.tsx": {
+            "longestBlock": 9,
+            "proseBlocks": 15
+        },
+        "apps/web/src/entities/bom/bom-cache.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 1
+        },
+        "apps/web/src/entities/bom/use-bom.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 3
+        },
+        "apps/web/src/entities/catalog/catalog-cache.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 2
+        },
+        "apps/web/src/entities/catalog/price-observations.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 2
+        },
+        "apps/web/src/entities/catalog/product-summary.ts": {
+            "longestBlock": 4,
+            "proseBlocks": 2
+        },
+        "apps/web/src/entities/catalog/use-catalog.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 6
+        },
+        "apps/web/src/entities/history/frozen-payload.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 19
+        },
+        "apps/web/src/entities/history/history-cache.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 1
+        },
+        "apps/web/src/entities/history/history-format.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 7
+        },
+        "apps/web/src/entities/history/origin.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 3
+        },
+        "apps/web/src/entities/history/outbox.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 13
+        },
+        "apps/web/src/entities/history/sync-toast.ts": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/entities/history/use-export.ts": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/entities/history/use-history.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 14
+        },
+        "apps/web/src/entities/scenario/config-document.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 12
+        },
+        "apps/web/src/entities/scenario/resolved-basis.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 1
+        },
+        "apps/web/src/entities/scenario/scenario-cache.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 1
+        },
+        "apps/web/src/entities/scenario/use-scenarios.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 5
+        },
+        "apps/web/src/entities/user/entitlement-cache.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/entities/user/use-entitlement.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 2
+        },
+        "apps/web/src/entities/user/use-identity.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 2
+        },
+        "apps/web/src/entities/user/user.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/auth/sign-in-screen.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/billing/billing-cta.tsx": {
+            "longestBlock": 8,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/billing/checkout-return.tsx": {
+            "longestBlock": 9,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/billing/offer-panel.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/billing/plan-panel.tsx": {
+            "longestBlock": 8,
+            "proseBlocks": 7
+        },
+        "apps/web/src/features/billing/plan-view.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/billing/use-subscription.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 4
+        },
+        "apps/web/src/features/bom/assembly-summary.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 6
+        },
+        "apps/web/src/features/bom/bom-compute.ts": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/bom/bom-line-card.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 4
+        },
+        "apps/web/src/features/bom/channel-rollup.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/calculator/calculator-form.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/features/calculator/calculator-model.ts": {
+            "longestBlock": 6,
+            "proseBlocks": 27
+        },
+        "apps/web/src/features/calculator/calculator-schema.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 20
+        },
+        "apps/web/src/features/calculator/catalog-prefill-apply.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/calculator/catalog-prefill.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/calculator/category-picker.tsx": {
+            "longestBlock": 13,
+            "proseBlocks": 14
+        },
+        "apps/web/src/features/calculator/channel-field-plan.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 7
+        },
+        "apps/web/src/features/calculator/fee-prefill.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 19
+        },
+        "apps/web/src/features/calculator/fee-seal.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 4
+        },
+        "apps/web/src/features/calculator/form-atoms/field-notice.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/calculator/form-atoms/form-styles.ts": {
+            "longestBlock": 4,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/calculator/form-atoms/hours-field.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/features/calculator/form-atoms/section-title.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/features/calculator/form-atoms/unpriced-level.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/calculator/form-logic/price-level.ts": {
+            "longestBlock": 4,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/calculator/form-molecules/channel-fee-field.tsx": {
+            "longestBlock": 9,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/calculator/form-molecules/channel-level-rows.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/calculator/form-molecules/controlled-field.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/calculator/form-molecules/cost-proportion-bar.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/calculator/form-molecules/machine-cost-readout.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/calculator/form-molecules/other-cost-row.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/calculator/form-molecules/result-notice.tsx": {
+            "longestBlock": 8,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/calculator/form-molecules/surcharge-checkbox.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/calculator/form-molecules/time-hm-field.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/calculator/form-organisms/channel-price-blocks.tsx": {
+            "longestBlock": 8,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/calculator/form-organisms/channel-slot.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 13
+        },
+        "apps/web/src/features/calculator/form-organisms/costs-section.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/calculator/form-organisms/field-group.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/features/calculator/form-organisms/machine-cost-fields.tsx": {
+            "longestBlock": 15,
+            "proseBlocks": 7
+        },
+        "apps/web/src/features/calculator/form-organisms/marketplace-section.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 7
+        },
+        "apps/web/src/features/calculator/form-organisms/other-costs-section.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/features/calculator/form-organisms/price-results.tsx": {
+            "longestBlock": 9,
+            "proseBlocks": 8
+        },
+        "apps/web/src/features/calculator/form-signature.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/calculator/kit-basis-summary.tsx": {
+            "longestBlock": 9,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/calculator/machine-cost.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/calculator/marketplace-change.ts": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/features/calculator/product-mapping.ts": {
+            "longestBlock": 6,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/calculator/scenario-bridge.ts": {
+            "longestBlock": 6,
+            "proseBlocks": 13
+        },
+        "apps/web/src/features/calculator/shopee-warnings.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/calculator/time-input.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 5
+        },
+        "apps/web/src/features/calculator/use-unsaved-changes-warning.ts": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/features/catalog/catalog-controls.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/catalog/catalog-form-shell.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/features/catalog/catalog-panel-dense-table.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/catalog/catalog-panel-master-detail.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 5
+        },
+        "apps/web/src/features/catalog/catalog-panel-mobile-list.tsx": {
+            "longestBlock": 8,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/catalog/catalog-panel-states.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/catalog/catalog-panel-styles.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/catalog/catalog-panel.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 14
+        },
+        "apps/web/src/features/catalog/catalog-schema.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 4
+        },
+        "apps/web/src/features/catalog/filament-form.tsx": {
+            "longestBlock": 8,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/catalog/filaments-panel.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/catalog/kits-panel.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/catalog/printer-form.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/catalog/printers-panel.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/catalog/product-price-state.ts": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/catalog/products-panel.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/history/entry-actions.tsx": {
+            "longestBlock": 9,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/history/export-sheet.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 4
+        },
+        "apps/web/src/features/history/outbox-syncer.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/history/quote-builder.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 7
+        },
+        "apps/web/src/features/history/quote-catalog-item.ts": {
+            "longestBlock": 4,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/history/quote-item-picker.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/history/quote-review.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/history/record-snapshot-sheet.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 4
+        },
+        "apps/web/src/features/history/sign-out-outbox-guard.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 2
+        },
+        "apps/web/src/features/history/snapshot-manage.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/scenarios/delete-scenario-dialog.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/scenarios/rename-scenario-sheet.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 3
+        },
+        "apps/web/src/features/scenarios/save-scenario-sheet.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 4
+        },
+        "apps/web/src/features/scenarios/scenario-context-bar.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 1
+        },
+        "apps/web/src/features/scenarios/scenarios-list-sheet.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 10
+        },
+        "apps/web/src/main.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/pages/account/account-page.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 13
+        },
+        "apps/web/src/pages/bom/bom-lines-column.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/pages/bom/bom-page.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 18
+        },
+        "apps/web/src/pages/bom/bom-summary-panel.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 5
+        },
+        "apps/web/src/pages/bom/kit-save.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 3
+        },
+        "apps/web/src/pages/bom/skipped-by-marketplace.ts": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/pages/calculator/calculator-page-body.tsx": {
+            "longestBlock": 11,
+            "proseBlocks": 5
+        },
+        "apps/web/src/pages/calculator/calculator-page-kit-blocks.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 3
+        },
+        "apps/web/src/pages/calculator/calculator-page.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 2
+        },
+        "apps/web/src/pages/calculator/catalog-picker-card.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 4
+        },
+        "apps/web/src/pages/catalog/catalog-page.tsx": {
+            "longestBlock": 9,
+            "proseBlocks": 9
+        },
+        "apps/web/src/pages/catalog/product-page-body.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 3
+        },
+        "apps/web/src/pages/catalog/product-page-editable-section.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/pages/catalog/product-page-header.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 4
+        },
+        "apps/web/src/pages/catalog/product-page-identity-section.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 2
+        },
+        "apps/web/src/pages/catalog/product-page.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 10
+        },
+        "apps/web/src/pages/error/error-page.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 3
+        },
+        "apps/web/src/pages/history/compare-today.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 1
+        },
+        "apps/web/src/pages/history/history-filter-bar.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 3
+        },
+        "apps/web/src/pages/history/history-gate-states.tsx": {
+            "longestBlock": 0,
+            "proseBlocks": 0
+        },
+        "apps/web/src/pages/history/history-ledger.tsx": {
+            "longestBlock": 8,
+            "proseBlocks": 11
+        },
+        "apps/web/src/pages/history/history-master-detail.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/pages/history/history-page.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 7
+        },
+        "apps/web/src/pages/history/history-queue-banner.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/pages/history/history-search.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/pages/history/history-snapshot-card.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 4
+        },
+        "apps/web/src/pages/history/quote-line-input.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 2
+        },
+        "apps/web/src/pages/history/recalc-today.tsx": {
+            "longestBlock": 9,
+            "proseBlocks": 12
+        },
+        "apps/web/src/pages/history/snapshot-detail-channels.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 3
+        },
+        "apps/web/src/pages/history/snapshot-detail-page.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 8
+        },
+        "apps/web/src/pages/history/snapshot-detail-quote.tsx": {
+            "longestBlock": 9,
+            "proseBlocks": 3
+        },
+        "apps/web/src/pages/history/snapshot-detail-sync-alert.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 2
+        },
+        "apps/web/src/pages/history/snapshot-detail-tech.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/pages/not-found/not-found-page.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/pages/privacy/privacy-page.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/pages/sign-in/sign-in-page.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/api/error-messages.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 3
+        },
+        "apps/web/src/shared/api/transport.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 14
+        },
+        "apps/web/src/shared/billing/didactic-empty.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/billing/plans.ts": {
+            "longestBlock": 6,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/billing/premium-gate.ts": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/billing/premium-teaser.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/billing/price-line.ts": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/billing/teaser-upgrade.tsx": {
+            "longestBlock": 9,
+            "proseBlocks": 5
+        },
+        "apps/web/src/shared/fee-catalog/category-tree.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 6
+        },
+        "apps/web/src/shared/fee-catalog/fee-catalog.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 22
+        },
+        "apps/web/src/shared/fee-catalog/index.ts": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/fee-catalog/seed.ts": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/fee-catalog/use-fee-catalog.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 6
+        },
+        "apps/web/src/shared/i18n/messages.pt-br.ts": {
+            "longestBlock": 6,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/i18n/messages/billing.pt-br.ts": {
+            "longestBlock": 6,
+            "proseBlocks": 7
+        },
+        "apps/web/src/shared/i18n/messages/bom.pt-br.ts": {
+            "longestBlock": 4,
+            "proseBlocks": 4
+        },
+        "apps/web/src/shared/i18n/messages/calculator.pt-br.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 41
+        },
+        "apps/web/src/shared/i18n/messages/catalog.pt-br.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 6
+        },
+        "apps/web/src/shared/i18n/messages/common.pt-br.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 9
+        },
+        "apps/web/src/shared/i18n/messages/history.pt-br.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 11
+        },
+        "apps/web/src/shared/i18n/messages/quote.pt-br.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/i18n/messages/scenarios.pt-br.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/lib/channel-fee.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 2
+        },
+        "apps/web/src/shared/lib/decimal-leaf.ts": {
+            "longestBlock": 6,
+            "proseBlocks": 2
+        },
+        "apps/web/src/shared/lib/decimal-ptbr.ts": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/lib/env.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 2
+        },
+        "apps/web/src/shared/lib/fee-seal-dismiss-store.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/lib/firebase.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/lib/format-date.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 3
+        },
+        "apps/web/src/shared/lib/name-norm.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/lib/plausibility-dismiss-store.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/lib/plausibility.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 9
+        },
+        "apps/web/src/shared/lib/save-file.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/lib/uid-cache.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 2
+        },
+        "apps/web/src/shared/lib/use-cached-preload.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 2
+        },
+        "apps/web/src/shared/lib/use-debounced-value.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/lib/use-field-warning.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 2
+        },
+        "apps/web/src/shared/lib/use-is-wide.ts": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/lib/use-online.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/observability/sentry.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 4
+        },
+        "apps/web/src/shared/session/session-expiry.ts": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/session/session-store.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/session/sign-out-guard.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/alert.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/ui/badge.tsx": {
+            "longestBlock": 1,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/ui/breakdown-row.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/ui/button.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/card.tsx": {
+            "longestBlock": 1,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/ui/dialog.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/empty-state.tsx": {
+            "longestBlock": 1,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/ui/field.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/frozen.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/icon.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 2
+        },
+        "apps/web/src/shared/ui/index.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/info-tip.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 3
+        },
+        "apps/web/src/shared/ui/logo.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/nav-rail-store.ts": {
+            "longestBlock": 6,
+            "proseBlocks": 3
+        },
+        "apps/web/src/shared/ui/notice.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 2
+        },
+        "apps/web/src/shared/ui/number-field.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 3
+        },
+        "apps/web/src/shared/ui/ornament.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/plist.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/price-hero.tsx": {
+            "longestBlock": 1,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/ui/segmented.tsx": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/select.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/spinner.tsx": {
+            "longestBlock": 1,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/ui/switch.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/table.tsx": {
+            "longestBlock": 5,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/text-field.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/shared/ui/theme-store.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 1
+        },
+        "apps/web/src/shared/ui/toast.tsx": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "apps/web/src/widgets/app-nav/app-nav.tsx": {
+            "longestBlock": 8,
+            "proseBlocks": 5
+        },
+        "apps/web/src/widgets/bom-line-editor/bom-line-editor.tsx": {
+            "longestBlock": 8,
+            "proseBlocks": 5
+        },
+        "apps/web/src/widgets/offline-banner/offline-banner.tsx": {
+            "longestBlock": 6,
+            "proseBlocks": 1
+        },
+        "apps/web/src/widgets/page-header/page-header.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 2
+        },
+        "apps/web/src/widgets/session-expiry-banner/session-expiry-banner.tsx": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "apps/web/src/widgets/top-bar/top-bar.tsx": {
+            "longestBlock": 7,
+            "proseBlocks": 3
+        },
+        "backend/app/__init__.py": {
+            "longestBlock": 0,
+            "proseBlocks": 0
+        },
+        "backend/app/api/__init__.py": {
+            "longestBlock": 0,
+            "proseBlocks": 0
+        },
+        "backend/app/api/billing.py": {
+            "longestBlock": 5,
+            "proseBlocks": 7
+        },
+        "backend/app/api/boms.py": {
+            "longestBlock": 6,
+            "proseBlocks": 8
+        },
+        "backend/app/api/catalog_resolver.py": {
+            "longestBlock": 4,
+            "proseBlocks": 4
+        },
+        "backend/app/api/entitlement.py": {
+            "longestBlock": 0,
+            "proseBlocks": 0
+        },
+        "backend/app/api/export.py": {
+            "longestBlock": 5,
+            "proseBlocks": 2
+        },
+        "backend/app/api/fee_catalog.py": {
+            "longestBlock": 5,
+            "proseBlocks": 6
+        },
+        "backend/app/api/filaments.py": {
+            "longestBlock": 6,
+            "proseBlocks": 1
+        },
+        "backend/app/api/history.py": {
+            "longestBlock": 7,
+            "proseBlocks": 10
+        },
+        "backend/app/api/me.py": {
+            "longestBlock": 1,
+            "proseBlocks": 0
+        },
+        "backend/app/api/naming.py": {
+            "longestBlock": 5,
+            "proseBlocks": 4
+        },
+        "backend/app/api/price_observations.py": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "backend/app/api/printers.py": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "backend/app/api/products.py": {
+            "longestBlock": 5,
+            "proseBlocks": 3
+        },
+        "backend/app/api/scenarios.py": {
+            "longestBlock": 8,
+            "proseBlocks": 3
+        },
+        "backend/app/auth.py": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "backend/app/billing/__init__.py": {
+            "longestBlock": 0,
+            "proseBlocks": 0
+        },
+        "backend/app/billing/checkout.py": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "backend/app/billing/events.py": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "backend/app/billing/grant_writer.py": {
+            "longestBlock": 6,
+            "proseBlocks": 6
+        },
+        "backend/app/billing/providers/__init__.py": {
+            "longestBlock": 0,
+            "proseBlocks": 0
+        },
+        "backend/app/billing/providers/mercadopago.py": {
+            "longestBlock": 4,
+            "proseBlocks": 3
+        },
+        "backend/app/billing/reconcile.py": {
+            "longestBlock": 5,
+            "proseBlocks": 2
+        },
+        "backend/app/billing/signature.py": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "backend/app/billing/states.py": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "backend/app/billing/subscription.py": {
+            "longestBlock": 8,
+            "proseBlocks": 2
+        },
+        "backend/app/db/__init__.py": {
+            "longestBlock": 0,
+            "proseBlocks": 0
+        },
+        "backend/app/entitlement/__init__.py": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "backend/app/errors.py": {
+            "longestBlock": 6,
+            "proseBlocks": 5
+        },
+        "backend/app/lib/__init__.py": {
+            "longestBlock": 0,
+            "proseBlocks": 0
+        },
+        "backend/app/lib/name_norm.py": {
+            "longestBlock": 4,
+            "proseBlocks": 1
+        },
+        "backend/app/main.py": {
+            "longestBlock": 6,
+            "proseBlocks": 6
+        },
+        "backend/app/models/__init__.py": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "backend/app/models/account.py": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "backend/app/models/base.py": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "backend/app/models/billing.py": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "backend/app/models/catalog.py": {
+            "longestBlock": 3,
+            "proseBlocks": 2
+        },
+        "backend/app/models/kit.py": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "backend/app/models/observation.py": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "backend/app/models/product.py": {
+            "longestBlock": 3,
+            "proseBlocks": 4
+        },
+        "backend/app/models/scenario.py": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "backend/app/models/snapshot.py": {
+            "longestBlock": 5,
+            "proseBlocks": 6
+        },
+        "backend/app/observability.py": {
+            "longestBlock": 3,
+            "proseBlocks": 2
+        },
+        "backend/app/scripts/__init__.py": {
+            "longestBlock": 0,
+            "proseBlocks": 0
+        },
+        "backend/app/scripts/erase_account.py": {
+            "longestBlock": 3,
+            "proseBlocks": 2
+        },
+        "backend/app/scripts/grant_premium.py": {
+            "longestBlock": 1,
+            "proseBlocks": 0
+        },
+        "backend/app/scripts/reconcile_subscriptions.py": {
+            "longestBlock": 0,
+            "proseBlocks": 0
+        },
+        "backend/app/services/__init__.py": {
+            "longestBlock": 0,
+            "proseBlocks": 0
+        },
+        "backend/app/services/quote_render.py": {
+            "longestBlock": 6,
+            "proseBlocks": 10
+        },
+        "backend/app/settings.py": {
+            "longestBlock": 5,
+            "proseBlocks": 3
+        },
+        "backend/app/validation.py": {
+            "longestBlock": 4,
+            "proseBlocks": 3
+        },
+        "packages/fee-ingest/src/amazon-collector.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 5
+        },
+        "packages/fee-ingest/src/amazon-parse.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 10
+        },
+        "packages/fee-ingest/src/amazon-to-catalog.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 9
+        },
+        "packages/fee-ingest/src/catalog-diff.ts": {
+            "longestBlock": 6,
+            "proseBlocks": 11
+        },
+        "packages/fee-ingest/src/compose.ts": {
+            "longestBlock": 4,
+            "proseBlocks": 2
+        },
+        "packages/fee-ingest/src/exemption.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 4
+        },
+        "packages/fee-ingest/src/guardrails.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 9
+        },
+        "packages/fee-ingest/src/inert-fields.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 2
+        },
+        "packages/fee-ingest/src/pr-artifacts.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        },
+        "packages/fee-ingest/src/pr-body.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 5
+        },
+        "packages/fee-ingest/src/refresh.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 10
+        },
+        "packages/fee-ingest/src/seed-projection.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 3
+        },
+        "packages/fee-ingest/src/slice.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 10
+        },
+        "packages/fee-ingest/src/verdict.ts": {
+            "longestBlock": 9,
+            "proseBlocks": 5
+        },
+        "packages/pricing-core/src/bom.ts": {
+            "longestBlock": 6,
+            "proseBlocks": 6
+        },
+        "packages/pricing-core/src/calculator.ts": {
+            "longestBlock": 6,
+            "proseBlocks": 9
+        },
+        "packages/pricing-core/src/channel-slot.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 8
+        },
+        "packages/pricing-core/src/channels.ts": {
+            "longestBlock": 8,
+            "proseBlocks": 19
+        },
+        "packages/pricing-core/src/errors.ts": {
+            "longestBlock": 2,
+            "proseBlocks": 0
+        },
+        "packages/pricing-core/src/index.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 1
+        },
+        "packages/pricing-core/src/model-version.ts": {
+            "longestBlock": 7,
+            "proseBlocks": 5
+        },
+        "packages/pricing-core/src/quote.ts": {
+            "longestBlock": 5,
+            "proseBlocks": 3
+        },
+        "packages/pricing-core/src/rounding.ts": {
+            "longestBlock": 3,
+            "proseBlocks": 1
+        }
+    }
+}

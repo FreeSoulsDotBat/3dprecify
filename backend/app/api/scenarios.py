@@ -1,4 +1,4 @@
-"""E5 (US1/US2, FR-602..614) — saved marketplace scenarios: PR-A subset (T007/T011).
+"""E5 (US1/US2, FR-602..614) — saved marketplace scenarios: full CRUD + read-time resolver.
 
 Wire per `specs/010-e5-saved-scenarios/contracts/api-surface.md` + the config envelope per
 `specs/010-e5-saved-scenarios/data-model.md` §3/§4. THE GOVERNING SENTENCE (mirror of E4's
@@ -8,23 +8,23 @@ offline outbox and — the point this module exists to enforce — **no money co
 monetary leaf lives inside the ``config`` JSONB as a decimal STRING, and the backend never
 recomputes or stores a resolved price (VR-611, ADR-0008/ADR-0015).
 
-**This is the PR-A subset only** (T007 + T011): ``POST`` create, ``GET`` list (keyset), ``GET
-/{id}``. The read-time D3/D6 cost-basis resolver is explicitly OUT of scope here — T022 (PR-B)
-resolves ``config.costBasis`` against the live catalog; this module returns ``config`` exactly as
-stored (verbatim), consistent with "materializes nothing" (VR-607). ``PUT``/``PATCH``/``DELETE``/
-``duplicate`` are T028/T026 (PR-B).
+Routes: ``POST`` create · ``GET`` list (keyset) · ``GET /{id}`` · ``PUT`` · ``PATCH`` rename ·
+``POST /{id}/duplicate`` · ``DELETE``. Every read passes through ``_resolve_cost_basis_for_read``
+(the D3/D6 resolver): ``config`` is echoed exactly as stored (VR-607, "materializes nothing")
+EXCEPT ``costBasis``, which is resolved against the live catalog — live reference ⇒ D3
+live-reflect, missing reference ⇒ D6 last-known with ``degraded: true``.
 
 **The config validator is STRUCTURAL, not shape-pinning** (VR-602/603, the E4 §9.6 lesson):
 ``config`` is a raw ``dict[str, Any]``, walked generically for JSON-float leaves / non-finite
 decimal strings / an oversized document — never mirrored field-by-field against ``PriceInput``/
 ``BomResult``, so a pricing-core bump can never make this backend reject its own configs. It runs
-on every write (POST now; PUT in PR-B) per data-model §1 N1.
+on every write per data-model §1 N1.
 
-**T011 — the on-save re-snapshot (D6 groundwork, ADR-0017 §6 the ``_snapshot_line`` rule).** A
-``costBasis`` referencing a live, owned Product **or Kit** (the second kind added 2026-07-23, audit
-finding E5-01) has its ``lastKnown`` REWRITTEN from the live row on every save — so a later
-degradation (T022, when the reference is gone) is lossless. A ``ref`` that does not resolve is
-**not** an error (Q13, accept-and-degrade): the client-sent ``lastKnown`` is kept as-is.
+**The on-save re-snapshot (D6 groundwork, ADR-0017 §6 the ``_snapshot_line`` rule).** A
+``costBasis`` referencing a live, owned Product **or Kit** has its ``lastKnown`` REWRITTEN from
+the live row on every save — so a later degradation (when the reference is gone) is lossless. A
+``ref`` that does not resolve is **not** an error (Q13, accept-and-degrade): the client-sent
+``lastKnown`` is kept as-is.
 """
 
 from __future__ import annotations
@@ -41,22 +41,15 @@ from pydantic.alias_generators import to_camel
 from sqlalchemy import literal, select, tuple_
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.boms import (
-    _degraded_or as _bom_degraded_or,  # pyright: ignore[reportPrivateUsage]
+from app.api.catalog_resolver import (
+    degraded_or,
+    lines_of,
+    live_links,
+    product_to_out,
+    resolve_views,
 )
-from app.api.boms import (
-    _lines_of as _bom_lines_of,  # pyright: ignore[reportPrivateUsage]
-)
-from app.api.boms import (
-    _resolve_views as _bom_resolve_views,  # pyright: ignore[reportPrivateUsage]
-)
-from app.api.products import (
-    ProductOut,
-    _live_links,  # pyright: ignore[reportPrivateUsage]
-)
-from app.api.products import (
-    _to_out as _product_to_out,  # pyright: ignore[reportPrivateUsage]
-)
+from app.api.products import ProductOut
+from app.auth import Claims
 from app.db import get_session
 from app.entitlement import require_catalog_read, require_entitlement
 from app.errors import (
@@ -82,6 +75,9 @@ _VALID_COST_BASIS_KINDS = {"AD_HOC", "PRODUCT", "KIT"}
 #: `scenarios.name` is `VARCHAR(120)` with `ck_scenarios_name_len` behind it (data-model §2) — the
 #: bound the duplicate path has to fit its `"Cópia de …"` inside, not a display preference.
 _NAME_MAX_CHARS = 120
+#: `scenarios.note` is `VARCHAR(500)` with `ck_scenarios_note_len` behind it (mirrors
+#: `_NAME_MAX_CHARS` above) — see `app/models/scenario.py` for the CHECK the DB enforces.
+_NOTE_MAX_CHARS = 500
 _COPY_PREFIX = "Cópia de "
 
 
@@ -166,7 +162,7 @@ class ScenarioIn(CamelModel):
         trimmed = v.strip()
         if not trimmed:
             return None  # blank => NULL, unrepresentable as '' (data-model §2)
-        if len(trimmed) > 500:
+        if len(trimmed) > _NOTE_MAX_CHARS:
             raise ValueError("note exceeds the maximum length (500)")
         return trimmed
 
@@ -239,72 +235,99 @@ def _decode_cursor(cursor: str) -> tuple[datetime, uuid.UUID]:
         ) from exc
 
 
-def _price_input_dict(resolved: ProductOut) -> dict[str, Any]:
-    """The FLAT `PriceInput`-shaped `lastKnown`/`lines[].input` contract (`contracts/api-surface.md`
-    lines 69-79, data-model §3) — the EXACT `CalcFieldName` set
+class PriceInputWire(CamelModel):
+    """019/polish — the FLAT `PriceInput`-shaped `lastKnown`/`lines[].input` contract
+    (`contracts/api-surface.md` lines 69-79, data-model §3) — the EXACT `CalcFieldName` set
     `apps/web/src/features/calculator/calculator-schema.ts::CALC_FIELD_NAMES` lists and
     `applyScenarioConfig` looks up by name (mirrors `pricing-core`'s own `PriceInput` keys verbatim
     — no `filament`/`printer` prefix, no material-name leaf; `PriceInput` doesn't have one either).
 
-    Redirect (2026-07-20, T030 e2e finding): the PREVIOUS version of this function emitted
-    `BomLine`'s OWN internal prefixed column names (`filamentCostPerRoll`, `printerMachineValue`,
-    …) — an implementation-storage detail that leaked onto the wire and silently broke every
-    `applyScenarioConfig` reopen (6+ keys never matched, defaults silently applied instead). Hand-
-    built (not a pydantic model dump) so the leaf set matches the contract exactly — money/rate/qty/
-    percent as `str(Decimal)` (scale-preserving, the same idiom `model_dump(mode="json")` uses
-    under the hood). Shared by the PRODUCT and KIT-line resolve paths (T022) — a KIT line's live
-    value-set is a `ProductOut` one level down."""
+    Every leaf is a `str` (money/rate/qty/percent as `str(Decimal)`, scale-preserving) — this model
+    is never fed a `Decimal` to coerce, only the already-stringified values `_price_input_dict`/
+    `_price_input_dict_from_bom_line` (below) compute. Field DECLARATION order is the dict order
+    `.model_dump(by_alias=True)` emits (Python dicts + pydantic both preserve insertion order),
+    which is what keeps this a byte-identical replacement of the hand-built dict literal it
+    replaces — asserted by the E5 scenario reopen/degradation tests, unedited.
+
+    Redirect (2026-07-20, T030 e2e finding) that this model must keep true: a PREVIOUS version of
+    the code this replaces emitted `BomLine`'s OWN internal prefixed column names
+    (`filamentCostPerRoll`, `printerMachineValue`, …) — an implementation-storage detail that
+    leaked onto the wire and silently broke every `applyScenarioConfig` reopen (6+ keys never
+    matched, defaults silently applied instead).
+    """
+
+    cost_per_roll: str
+    roll_weight_kg: str
+    print_grams: str
+    print_time_hours: str
+    avg_power_kw: str
+    tariff_per_kwh: str
+    machine_value: str
+    machine_lifetime_hours: str
+    maintenance_reserve_per_hour: str
+    failure_pct: str
+    finish_time_hours: str
+    finish_rate_per_hour: str
+    labor_hours: str
+    labor_rate_per_hour: str
+    markup_varejo_pct: str
+    markup_atacado_pct: str
+
+
+def _price_input_dict(resolved: ProductOut) -> dict[str, Any]:
+    """`PriceInputWire` from a LIVE `ProductOut` — shared by the PRODUCT and KIT-line resolve
+    paths (T022): a KIT line's live value-set is a `ProductOut` one level down."""
     piece = resolved.piece_inputs
     filament = resolved.filament_values
     printer = resolved.printer_values
-    return {
-        "costPerRoll": str(filament.cost_per_roll),
-        "rollWeightKg": str(filament.roll_weight_kg),
-        "printGrams": str(piece.print_grams),
-        "printTimeHours": str(piece.print_time_hours),
-        "avgPowerKw": str(printer.avg_power_kw),
-        "tariffPerKwh": str(resolved.tariff_per_kwh),
-        "machineValue": str(printer.machine_value),
-        "machineLifetimeHours": str(printer.machine_lifetime_hours),
-        "maintenanceReservePerHour": str(printer.maintenance_reserve_per_hour),
-        "failurePct": str(piece.failure_pct),
-        "finishTimeHours": str(piece.finish_time_hours),
-        "finishRatePerHour": str(piece.finish_rate_per_hour),
-        "laborHours": str(piece.labor_hours),
-        "laborRatePerHour": str(piece.labor_rate_per_hour),
-        "markupVarejoPct": str(piece.markup_varejo_pct),
-        "markupAtacadoPct": str(piece.markup_atacado_pct),
-    }
+    return PriceInputWire(
+        cost_per_roll=str(filament.cost_per_roll),
+        roll_weight_kg=str(filament.roll_weight_kg),
+        print_grams=str(piece.print_grams),
+        print_time_hours=str(piece.print_time_hours),
+        avg_power_kw=str(printer.avg_power_kw),
+        tariff_per_kwh=str(resolved.tariff_per_kwh),
+        machine_value=str(printer.machine_value),
+        machine_lifetime_hours=str(printer.machine_lifetime_hours),
+        maintenance_reserve_per_hour=str(printer.maintenance_reserve_per_hour),
+        failure_pct=str(piece.failure_pct),
+        finish_time_hours=str(piece.finish_time_hours),
+        finish_rate_per_hour=str(piece.finish_rate_per_hour),
+        labor_hours=str(piece.labor_hours),
+        labor_rate_per_hour=str(piece.labor_rate_per_hour),
+        markup_varejo_pct=str(piece.markup_varejo_pct),
+        markup_atacado_pct=str(piece.markup_atacado_pct),
+    ).model_dump(by_alias=True)
 
 
 def _price_input_dict_from_bom_line(line: BomLine) -> dict[str, Any]:
-    """The SAME flat `PriceInput` contract shape (see `_price_input_dict` above), built from a
-    `BomLine`'s OWN last-known snapshot COLUMNS — the E3 read path's degraded-line branch
-    (`boms.py::_to_out`), for a kit LINE whose own product ref is gone even though the KIT itself
-    still resolves (D6 one level down, mirrored verbatim via `_degraded_or` so a stored zero is
-    never corrupted to a dropped scale). The `BomLine` column NAMES stay prefixed (its own
-    internal storage idiom, unaffected by this fix); only the WIRE keys this function emits follow
-    the contract."""
-    return {
-        "costPerRoll": str(_bom_degraded_or(line.filament_cost_per_roll, "0")),
-        "rollWeightKg": str(_bom_degraded_or(line.filament_roll_weight_kg, "1")),
-        "printGrams": str(_bom_degraded_or(line.print_grams, "0")),
-        "printTimeHours": str(_bom_degraded_or(line.print_time_hours, "0")),
-        "avgPowerKw": str(_bom_degraded_or(line.printer_avg_power_kw, "0")),
-        "tariffPerKwh": str(_bom_degraded_or(line.tariff_per_kwh, "0")),
-        "machineValue": str(_bom_degraded_or(line.printer_machine_value, "0")),
-        "machineLifetimeHours": str(_bom_degraded_or(line.printer_machine_lifetime_hours, "1")),
-        "maintenanceReservePerHour": str(
-            _bom_degraded_or(line.printer_maintenance_reserve_per_hour, "0")
+    """The SAME `PriceInputWire` shape (see above), built from a `BomLine`'s OWN last-known
+    snapshot COLUMNS — the E3 read path's degraded-line branch (`catalog_resolver.product_to_out`),
+    for a kit LINE whose own product ref is gone even though the KIT itself still resolves (D6 one
+    level down, mirrored verbatim via `catalog_resolver.degraded_or` so a stored zero is never
+    corrupted to a dropped scale). The `BomLine` column NAMES stay prefixed (its own internal
+    storage idiom, unaffected by this model); only the WIRE keys this function emits follow the
+    contract."""
+    return PriceInputWire(
+        cost_per_roll=str(degraded_or(line.filament_cost_per_roll, "0")),
+        roll_weight_kg=str(degraded_or(line.filament_roll_weight_kg, "1")),
+        print_grams=str(degraded_or(line.print_grams, "0")),
+        print_time_hours=str(degraded_or(line.print_time_hours, "0")),
+        avg_power_kw=str(degraded_or(line.printer_avg_power_kw, "0")),
+        tariff_per_kwh=str(degraded_or(line.tariff_per_kwh, "0")),
+        machine_value=str(degraded_or(line.printer_machine_value, "0")),
+        machine_lifetime_hours=str(degraded_or(line.printer_machine_lifetime_hours, "1")),
+        maintenance_reserve_per_hour=str(
+            degraded_or(line.printer_maintenance_reserve_per_hour, "0")
         ),
-        "failurePct": str(_bom_degraded_or(line.failure_pct, "0")),
-        "finishTimeHours": str(_bom_degraded_or(line.finish_time_hours, "0")),
-        "finishRatePerHour": str(_bom_degraded_or(line.finish_rate_per_hour, "0")),
-        "laborHours": str(_bom_degraded_or(line.labor_hours, "0")),
-        "laborRatePerHour": str(_bom_degraded_or(line.labor_rate_per_hour, "0")),
-        "markupVarejoPct": str(_bom_degraded_or(line.markup_varejo_pct, "0")),
-        "markupAtacadoPct": str(_bom_degraded_or(line.markup_atacado_pct, "0")),
-    }
+        failure_pct=str(degraded_or(line.failure_pct, "0")),
+        finish_time_hours=str(degraded_or(line.finish_time_hours, "0")),
+        finish_rate_per_hour=str(degraded_or(line.finish_rate_per_hour, "0")),
+        labor_hours=str(degraded_or(line.labor_hours, "0")),
+        labor_rate_per_hour=str(degraded_or(line.labor_rate_per_hour, "0")),
+        markup_varejo_pct=str(degraded_or(line.markup_varejo_pct, "0")),
+        markup_atacado_pct=str(degraded_or(line.markup_atacado_pct, "0")),
+    ).model_dump(by_alias=True)
 
 
 async def _resolve_product_last_known(
@@ -326,8 +349,8 @@ async def _resolve_product_last_known(
     ).scalar_one_or_none()
     if row is None:
         return None
-    filaments, printers = await _live_links(session, uid, [row])
-    resolved = _product_to_out(
+    filaments, printers = await live_links(session, uid, [row])
+    resolved = product_to_out(
         row,
         filaments.get(row.filament_id) if row.filament_id else None,
         printers.get(row.printer_id) if row.printer_id else None,
@@ -340,9 +363,10 @@ async def _resolve_kit_last_known(
 ) -> dict[str, Any] | None:
     """T022 (redirect 2026-07-20) — resolve an OWNED, LIVE Kit to the `{lines: [...]}` `lastKnown`
     shape (data-model §3/§8 VR-605/606, `api-surface.md` lines 74-80/99-102). REUSES the E3 seam
-    verbatim (`boms.py::_lines_of` + `_resolve_views`) rather than duplicating kit-line resolution
-    — a line whose OWN product ref is gone (even though the kit itself still resolves) degrades
-    the same way `boms.py`'s read path already does (D6 one level down), via
+    verbatim (`catalog_resolver.lines_of` + `catalog_resolver.resolve_views`) rather than
+    duplicating kit-line resolution — a line whose OWN product ref is gone (even though the kit
+    itself still resolves) degrades the same way `boms.py`'s read path already does (D6 one
+    level down), via
     `_price_input_dict_from_bom_line`. `None` when the KIT itself does not resolve (soft-deleted /
     cross-tenant / never-existed / malformed id) — the caller reports `degraded: true` and serves
     the scenario's own STORED `lastKnown`."""
@@ -355,9 +379,9 @@ async def _resolve_kit_last_known(
         return None
     # 015/A5 ([F05-002]) — o `uid` agora entra na consulta das linhas, e nao so na busca do kit
     # logo acima. O isolamento deixa de ser herdado da disciplina do chamador.
-    lines = await _bom_lines_of(session, uid, bom_id)
+    lines = await lines_of(session, uid, bom_id)
     product_ids = {line.product_id for line in lines if line.product_id is not None}
-    views = await _bom_resolve_views(session, uid, product_ids)
+    views = await resolve_views(session, uid, product_ids)
     out_lines: list[dict[str, Any]] = []
     for line in lines:
         resolved = views.get(line.product_id) if line.product_id is not None else None
@@ -385,8 +409,9 @@ async def _resolve_kit_last_known(
 async def _resolve_cost_basis_for_read(
     session: AsyncSession, uid: str, cost_basis: dict[str, Any]
 ) -> dict[str, Any]:
-    """T022 — the read-time D3/D6 resolver (VR-605/606), reusing the E3 `_resolve_views` seam
-    (owner + `deleted_at IS NULL`). Returns the `ResolvedCostBasis` shape (api-surface.md):
+    """T022 — the read-time D3/D6 resolver (VR-605/606), reusing the E3
+    `catalog_resolver.resolve_views` seam (owner + `deleted_at IS NULL`). Returns the
+    `ResolvedCostBasis` shape (api-surface.md):
     `{kind, ref, degraded, lastKnown}`. Called on EVERY read (`GET /{id}`, list, and every write
     response) — never mutates the stored row (that is `_resnapshot_cost_basis`, save-time only).
 
@@ -490,7 +515,7 @@ async def _resnapshot_cost_basis(
 
 @router.get("/scenarios", responses={**ENTITLEMENT_ERRORS, **VALIDATION_ERRORS})
 async def list_scenarios(
-    claims: Annotated[dict[str, Any], Depends(require_catalog_read)],
+    claims: Annotated[Claims, Depends(require_catalog_read)],
     session: Annotated[AsyncSession, Depends(get_session)],
     limit: Annotated[int, Query(ge=1, le=100)] = 25,
     cursor: Annotated[str | None, Query()] = None,
@@ -499,7 +524,7 @@ async def list_scenarios(
     """Keyset pagination (never OFFSET — the per-account list is unbounded, data-model §5); `?q=`
     is an owner-scoped, case-insensitive, ACCENT-SENSITIVE substring `name ILIKE` (owner-decided
     2026-07-19, the E4 D4 idiom). Readable on lapse (`require_catalog_read`, FR-612)."""
-    uid: str = claims["uid"]
+    uid: str = claims.uid
     stmt = (
         select(Scenario)
         .where(Scenario.owner_uid == uid, Scenario.deleted_at.is_(None))
@@ -529,13 +554,13 @@ async def list_scenarios(
 )
 async def create_scenario(
     body: ScenarioIn,
-    claims: Annotated[dict[str, Any], Depends(require_entitlement)],
+    claims: Annotated[Claims, Depends(require_entitlement)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> ScenarioOut:
     """Create (VR-601 ACTIVE-only write gate). Materializes NOTHING (VR-607) — no catalog row is
     ever touched, the row only REFERENCES the catalog. `owner_uid` is injected from the verified
     token, never the body."""
-    uid: str = claims["uid"]
+    uid: str = claims.uid
     config = await _resnapshot_cost_basis(session, uid, dict(body.config))
     row = Scenario(
         owner_uid=uid,
@@ -553,12 +578,12 @@ async def create_scenario(
 @router.get("/scenarios/{scenario_id}", responses={**ENTITLEMENT_ERRORS, **NOT_FOUND_ERRORS})
 async def get_scenario(
     scenario_id: str,
-    claims: Annotated[dict[str, Any], Depends(require_catalog_read)],
+    claims: Annotated[Claims, Depends(require_catalog_read)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> ScenarioOut:
     """Own + not-deleted only (VR-609); `config.costBasis` is resolved read-time (T022, D3/D6);
     every other leaf is served VERBATIM (the seller's intent)."""
-    uid: str = claims["uid"]
+    uid: str = claims.uid
     row = await _owned(session, uid, scenario_id)
     return await _render_out(session, uid, row)
 
@@ -570,14 +595,14 @@ async def get_scenario(
 async def update_scenario(
     scenario_id: str,
     body: ScenarioIn,
-    claims: Annotated[dict[str, Any], Depends(require_entitlement)],
+    claims: Annotated[Claims, Depends(require_entitlement)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> ScenarioOut:
     """T028 — the full-config-edit path (`PUT`, the four-object-map "whole config editable"). The
     submitted `config` REPLACES the stored one wholesale — VR-602/603 re-run on this UPDATE (the
     one operational difference from E4: the row is mutable, so the validators run on every write,
     not once), and the cost basis is re-snapshotted the same way a create is (T011)."""
-    uid: str = claims["uid"]
+    uid: str = claims.uid
     row = await _owned(session, uid, scenario_id)
     config = await _resnapshot_cost_basis(session, uid, dict(body.config))
     row.name = body.name
@@ -618,7 +643,7 @@ class RenameIn(CamelModel):
         trimmed = v.strip()
         if not trimmed:
             return None
-        if len(trimmed) > 500:
+        if len(trimmed) > _NOTE_MAX_CHARS:
             raise ValueError("note exceeds the maximum length (500)")
         return trimmed
 
@@ -630,11 +655,11 @@ class RenameIn(CamelModel):
 async def rename_scenario(
     scenario_id: str,
     body: RenameIn,
-    claims: Annotated[dict[str, Any], Depends(require_entitlement)],
+    claims: Annotated[Claims, Depends(require_entitlement)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> ScenarioOut:
     """T028 — rename only (`name`/`note`); `config` is never touched by this route."""
-    uid: str = claims["uid"]
+    uid: str = claims.uid
     row = await _owned(session, uid, scenario_id)
     fields_set = body.model_fields_set
     if "name" in fields_set and body.name is not None:
@@ -653,13 +678,13 @@ async def rename_scenario(
 )
 async def duplicate_scenario(
     scenario_id: str,
-    claims: Annotated[dict[str, Any], Depends(require_entitlement)],
+    claims: Annotated[Claims, Depends(require_entitlement)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> ScenarioOut:
     """T026 — VR-608 duplicate independence: a DEEP copy of `config` into a NEW row (new id, own
     name `"Cópia de {name}"`). A separate row BY CONSTRUCTION — editing one changes 0% of the
     other. Materializes nothing (VR-607's twin)."""
-    uid: str = claims["uid"]
+    uid: str = claims.uid
     original = await _owned(session, uid, scenario_id)
     # The copy's name must fit `name`'s 120-char limit (VR-614). Truncating the WHOLE string at
     # [:120] (the pre-2026-07-23 guard, audit finding E5-02) amputated the tail with no sign
@@ -691,11 +716,11 @@ async def duplicate_scenario(
 )
 async def delete_scenario(
     scenario_id: str,
-    claims: Annotated[dict[str, Any], Depends(require_entitlement)],
+    claims: Annotated[Claims, Depends(require_entitlement)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> None:
     """Soft-delete — VOLUNTARY only (a lapse never deletes, VR-610/FR-612)."""
-    uid: str = claims["uid"]
+    uid: str = claims.uid
     row = await _owned(session, uid, scenario_id)
     row.deleted_at = datetime.now(UTC)
     await session.commit()

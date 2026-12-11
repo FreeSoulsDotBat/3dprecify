@@ -27,7 +27,7 @@ context must be rich enough for an AI to debug from.
        "code": "VALIDATION_ERROR",
        "message": "Human-readable, pt-BR by default",
        "details": [ { "field": "grams", "constraint": "non_negative", "received": -1 } ],
-       "correlation_id": "0f9c…uuid"
+       "correlationId": "0f9c…uuid"
      }
    }
    ```
@@ -39,11 +39,17 @@ context must be rich enough for an AI to debug from.
    - **Seed codes** (status): `VALIDATION_ERROR` (422), `UNAUTHENTICATED` (401), `TOKEN_EXPIRED` (401),
      `FORBIDDEN` (403), `ENTITLEMENT_REQUIRED` (403), `QUOTA_EXCEEDED` (403), `NOT_FOUND` (404),
      `CONFLICT` (409), `RATE_LIMITED` (429), `INTERNAL` (500).
+     *(2026-12-09: o enum real fica em `backend/app/errors.py`; `QUOTA_EXCEEDED`, `CONFLICT` e `RATE_LIMITED` nunca entraram — sem código fantasma, ADR-0023 §8.)*
 4. **pricing-core error strategy (R3.4)** — keep **typed `throw`** (preserves the stack trace, the strongest
    AI-debug signal), but **enrich errors to the same shape** as the envelope: `ValidationError` carries `code`
    and structured `details`. The web **form boundary validates input with zod** (rich field-level issues for UX
    and debugging) before calling the lean offline core; **zod stays out of the core hot path**.
 5. **Observability (added on Jonatan's request — critical for AI-as-codegen debugging)**
+   > **Emendado pelo [ADR-0038](0038-logs-por-jornada.md) (2026-12-08).** Valem três ids: `requestId` (no fio continua
+   > `X-Correlation-Id`), `sessionId` e `userRef` (HMAC). O **`uid` cru sai do log**. Todo passo de toda requisição é
+   > logado, mas nenhum valor fica de fora da lista fechada. A **mensagem de exceção sai** do log e do Sentry, que
+   > recebem só tipo e quadros. O Sentry fica só para erro, com a configuração fechada. Onde este §5 diverge, vale o
+   > ADR-0038.
    - **Structured JSON logging** server-side: one event per request with `correlation_id`, method, path, status,
      duration_ms, user `uid` (no PII beyond uid); on error also `code` + stack.
    - **Correlation id**: generated per request (ASGI middleware), returned in the error envelope and in an

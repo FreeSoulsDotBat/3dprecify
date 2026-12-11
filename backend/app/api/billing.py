@@ -24,7 +24,7 @@ import structlog
 from fastapi import APIRouter, Depends, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.auth import current_claims
+from app.auth import Claims, current_claims
 from app.billing.checkout import CheckoutConflict, CheckoutUnavailable, PlanPeriod, start_checkout
 from app.billing.grant_writer import process_verified_event
 from app.billing.providers.mercadopago import MercadoPagoProvider, ProviderUnavailable
@@ -178,8 +178,22 @@ def _plan_id(settings: Settings, period: PlanPeriod) -> str | None:
 def _back_url(settings: Settings) -> str:
     """T013 constraint (`ux-billing.md` — the measured `base:'./'` cold-load trap applied to the
     external MP return): the returned route MUST be exactly ONE path segment. Base URL comes from
-    the CORS allowlist's first entry (settings-driven — never a hardcoded port, ADR-0022 lesson)."""
-    base = settings.cors_origins[0] if settings.cors_origins else "http://localhost:5173"
+    the CORS allowlist's first entry (settings-driven — never a hardcoded port, ADR-0022 lesson).
+
+    B7 (2026-09-01, `docs/RELATORIO_LEGIBILIDADE.md`): an empty ``cors_origins`` used to fall back
+    to the literal ``http://localhost:5173`` — in a real environment that sends the payer, on their
+    own phone, right after paying, to a blank page. `cors_origins` has a non-empty default
+    (`settings.py`), so this is unreachable in normal operation; it only fires on a genuine
+    provisioning gap. Fail honest instead of silently mislabeling the return trip: 503
+    BILLING_UNAVAILABLE, the same code this route already uses for "MP itself unreachable"
+    (§5 above) — from the payer's perspective both mean "checkout isn't usable right now"."""
+    if not settings.cors_origins:
+        raise AppError(
+            ErrorCode.BILLING_UNAVAILABLE,
+            "no configured origin to return the payer to after checkout",
+            503,
+        )
+    base = settings.cors_origins[0]
     return f"{base.rstrip('/')}/conta?checkout=retorno"
 
 
@@ -190,11 +204,11 @@ def _back_url(settings: Settings) -> str:
 )
 async def create_checkout(
     body: CheckoutIn,
-    claims: Annotated[dict[str, Any], Depends(current_claims)],
+    claims: Annotated[Claims, Depends(current_claims)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> CheckoutOut:
     settings = get_settings()
-    uid: str = claims["uid"]
+    uid: str = claims.uid
     plan_id = _plan_id(settings, body.period)
     if plan_id is None:
         # A genuinely returnable case (SC-702 adjacent): the environment has no plan id
@@ -209,7 +223,7 @@ async def create_checkout(
             session,
             provider,
             uid=uid,
-            email=claims.get("email"),
+            email=claims.email,
             period=body.period,
             plan_id=plan_id,
             back_url=_back_url(settings),
@@ -269,12 +283,12 @@ def _out(view: SubscriptionView) -> SubscriptionOut:
     responses=_SUBSCRIPTION_RESPONSES,
 )
 async def get_subscription(
-    claims: Annotated[dict[str, Any], Depends(current_claims)],
+    claims: Annotated[Claims, Depends(current_claims)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> SubscriptionOut | None:
     """`null` quando a conta não tem assinatura (cortesia/gratuita) — a Conta cai para a superfície
     de entitlement, e NADA de estado de cobrança é inferido no cliente (SC-708)."""
-    view = await read_subscription(session, claims["uid"])
+    view = await read_subscription(session, claims.uid)
     return _out(view) if view is not None else None
 
 
@@ -284,7 +298,7 @@ async def get_subscription(
     responses=_CANCEL_RESPONSES,
 )
 async def cancel_subscription_route(
-    claims: Annotated[dict[str, Any], Depends(current_claims)],
+    claims: Annotated[Claims, Depends(current_claims)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> SubscriptionOut:
     """Cancela no MP e espelha aqui. NÃO escreve no ledger e NÃO apaga nada (VR-706/SC-704).
@@ -294,7 +308,7 @@ async def cancel_subscription_route(
     """
     provider = MercadoPagoProvider(get_settings())
     try:
-        view = await cancel_subscription(session, provider, uid=claims["uid"])
+        view = await cancel_subscription(session, provider, uid=claims.uid)
     except NoSubscription as exc:
         # A mensagem nomeia o DOMÍNIO de propósito: um 404 genérico ("Not Found") é
         # indistinguível de "esta rota não existe", e foi exatamente assim que o teste deste caso
@@ -312,17 +326,8 @@ async def cancel_subscription_route(
     return _out(view)
 
 
-# ══ T035/T036 — Play Billing atras de uma flag DESLIGADA (ADR-0023 §6, owner Q2) ══════════════
-#
-# As duas rotas existem no CODIGO e NAO existem em nenhum ambiente do E6: elas so sao registradas
-# quando `P3D_PLAY_BILLING_ENABLED` e verdadeira, entao com a flag desligada o proprio roteador
-# responde 404 — nao ha handler que possa vazar por engano (VR-709/SC-711).
-#
-# 404 e nao 401/403 de proposito: um 401 diria "existe, mas voce nao esta autenticado", confirmando
-# a superficie para quem estiver sondando. 404 diz o que e verdade — nao ha rota aqui.
-#
-# Gating por REGISTRO e nao por `if` dentro do handler: um `if` esquecido e um vazamento; uma rota
-# que nunca foi registrada nao tem como responder.
+# ⚠ @doc DEC-055 — gating por REGISTRO, não por `if` no handler: rota não registrada não tem
+#   como responder. E 404, não 401 — um 401 confirmaria a superfície para quem sonda.
 
 
 class PlayCheckoutIn(CamelModel):
@@ -344,12 +349,12 @@ def play_router(settings: Settings) -> APIRouter | None:
     if not settings.play_billing_enabled:
         return None
 
-    novo = APIRouter(tags=["billing"])
+    play = APIRouter(tags=["billing"])
 
-    @novo.post("/billing/checkout/play", status_code=status.HTTP_200_OK)
+    @play.post("/billing/checkout/play", status_code=status.HTTP_200_OK)
     async def play_checkout(
         body: PlayCheckoutIn,
-        claims: Annotated[dict[str, Any], Depends(current_claims)],
+        claims: Annotated[Claims, Depends(current_claims)],
         session: Annotated[AsyncSession, Depends(get_session)],
     ) -> WebhookAck:
         # T036 (BLOQUEADO no dono): a verificacao do `purchase_token` contra a Play Developer API
@@ -362,7 +367,7 @@ def play_router(settings: Settings) -> APIRouter | None:
             503,
         )
 
-    @novo.post("/billing/webhook/play-rtdn", status_code=status.HTTP_200_OK)
+    @play.post("/billing/webhook/play-rtdn", status_code=status.HTTP_200_OK)
     async def play_rtdn(
         request: Request,
         session: Annotated[AsyncSession, Depends(get_session)],
@@ -376,4 +381,4 @@ def play_router(settings: Settings) -> APIRouter | None:
             503,
         )
 
-    return novo
+    return play

@@ -1,6 +1,7 @@
 # ADR-0001: Development process & meta-plan
 
 - **Status**: Accepted
+- **Nota (2026-12-09)**: o §2 é refinado pelo ADR-0006 (`develop` é a integração; `main` é release). O §3 (convenção por repositório privado) deixou de valer: o repositório é público, e o ruleset em `develop`/`main` foi decidido (TP-03b; ADR-0040 P17). No DoD, a homologação do `qa-produto` é `CORREÇÃO DECLARADA`; quem fecha é o dono (`docs/homologacao/PROCESSO-HOMOLOGACAO.md`). Todo push/merge é autorizado pelo dono — decidido na revisão de ADRs (B2, R03).
 - **Date**: 2026-06-26
 - **Deciders**: Jonatan (owner) + lead session; informed by the 10-specialist SDD gap review.
 

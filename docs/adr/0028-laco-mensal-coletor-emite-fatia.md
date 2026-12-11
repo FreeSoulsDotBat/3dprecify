@@ -1,6 +1,7 @@
 # ADR-0028 — O laço mensal de tarifas: coletor emite FATIA, a composição publica
 
-- **Status**: Proposto (2026-08-07 — flip no gate do dono da PR-A do 017, precedente ADR-0023/0026/0027)
+- **Status**: Accepted (2026-12-09 — virado pelo dono no gate do ADR-0040, P15; era "Proposto" desde 2026-08-07 com o código já implementando)
+- **Nota (2026-12-09)**: emendado pelo [ADR-0040](0040-motor-de-busca-de-tarifas.md) (Accepted) — o veredito ganha `INALTERADO`, a classe da falha e a conferência (§2); "um bump por EXECUÇÃO" vira "um bump por mudança de conteúdo" (§5).
 - **Data**: 2026-08-07
 - **Contexto**: 017-ingestao-mensal (US1/US2/US7 · FR-1001/1002/1004/1011 · clarify Q3/Q4) —
   desenho em `specs/017-ingestao-mensal/arquitetura-017.md` §A/§C.

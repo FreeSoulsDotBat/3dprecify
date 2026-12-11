@@ -86,8 +86,7 @@ Decorrem daí, no mesmo ato:
 O limiar de 1280px e o escopo da ficha do Catálogo foram decididos pelo dono no clarify de 2026-08-10
 (`specs/018-abas-desktop/spec.md` §Clarifications), com a medida que os motivou registrada lá.
 
-**Aprovação**: Proposed — o dono flipa para Accepted no gate da primeira fatia, como fez com
-ADR-0025–0030.
+**Aprovação**: Accepted no gate do PR #58 (2026-08-26) — ver Status.
 
 ## Consequences
 
@@ -187,4 +186,12 @@ moram não.
 precisassem, cedo ou tarde, do mesmo valor por acaso (o que tornaria uma constante única tentadora);
 rejeitado porque as duas fatias que os nomearam não têm nenhuma dependência declarada uma da outra —
 uma coincidência numérica não é uma relação.
+
+## Onde isso vive no código
+
+> Ponteiro de volta do `docs/PADRAO_DE_COMENTARIOS.md` §6 — por SÍMBOLO, nunca por linha, e
+> conferido pelo guarda `packages/repo-audit`. As âncoras `@doc ADR-0031` no código apontam para as
+> seções acima; esta seção é o caminho inverso.
+
+- `apps/web/src/shared/lib/use-is-wide.ts` → `WIDE_QUERY`, `CALC_WIDE_QUERY`, `LIST_DENSE_QUERY`, `useMediaQuery`
 

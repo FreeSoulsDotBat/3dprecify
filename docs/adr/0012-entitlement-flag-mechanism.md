@@ -1,6 +1,7 @@
 # ADR-0012: Entitlement flag mechanism (server-authoritative premium state)
 
 - **Status**: Accepted
+- **Nota (2026-12-09)**: emendado pelo ADR-0035 (2026-12-08): `require_entitlement`/`require_catalog_read` dão lugar a `require_access(feature, need)` e à tabela de acesso; o livro e a avaliação por pedido não mudam. Até a execução, o código segue este ADR — decidido no ADR-0035 (B6 da revisão de ADRs).
 - **Date**: 2026-07-09
 - **Deciders**: Jonatan (owner) + arquiteto (seguranca review at implementation)
 

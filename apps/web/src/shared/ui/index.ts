@@ -31,8 +31,8 @@ export type { IconProps, IconName } from "./icon";
 export { Logo } from "./logo";
 export type { LogoProps, LogoVariant } from "./logo";
 
-export { Grafismo } from "./grafismo";
-export type { GrafismoProps, GrafismoName } from "./grafismo";
+export { Ornament } from "./ornament";
+export type { OrnamentProps, OrnamentName } from "./ornament";
 
 export { Spinner } from "./spinner";
 export type { SpinnerProps, SpinnerSize } from "./spinner";
@@ -54,19 +54,19 @@ export type { ToastTone, ToastItem } from "./toast";
 
 // ---- Added batch-1 primitives (Radix-skinned) ----
 export {
-  Dialog,
-  DialogTrigger,
-  DialogClose,
-  DialogPortal,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  Sheet,
-  SheetTrigger,
-  SheetClose,
-  SheetContent,
-  SheetTitle,
-  SheetDescription,
+    Dialog,
+    DialogTrigger,
+    DialogClose,
+    DialogPortal,
+    DialogContent,
+    DialogTitle,
+    DialogDescription,
+    Sheet,
+    SheetTrigger,
+    SheetClose,
+    SheetContent,
+    SheetTitle,
+    SheetDescription,
 } from "./dialog";
 export type { DialogContentProps, DialogVariant, SheetSide } from "./dialog";
 
@@ -94,5 +94,7 @@ export type { PlistProps, PlistItemData, PlistFlag, PlistFlagTone } from "./plis
 export { Table } from "./table";
 export type { TableProps } from "./table";
 
-export { Aviso } from "./aviso";
-export type { AvisoProps } from "./aviso";
+export { TextField } from "./text-field";
+export type { TextFieldProps } from "./text-field";
+export { Notice } from "./notice";
+export type { NoticeProps } from "./notice";

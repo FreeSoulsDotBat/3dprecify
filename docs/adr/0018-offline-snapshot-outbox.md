@@ -1,6 +1,7 @@
 # ADR-0018: Offline snapshot outbox — device-durable queue, exactly-once sync, entitlement at sync
 
 - **Status**: Accepted (owner, at the E4 PR-A gate — 2026-07-16, PR #18 `b1fbd80`)
+- **Nota (2026-12-09)**: emendado pelo ADR-0036: a fila fica fora do persistidor comum (`keep`); o `entitlement-cache.ts` do §9 é substituído pelo persistidor (TF-30). Até a execução, o código segue este ADR — decidido no ADR-0036 (B6 da revisão de ADRs).
 - **Date**: 2026-07-12 (accepted 2026-07-16)
 - **Deciders**: Jonatan (owner) + arquiteto, 2026-07-12
 - **Extends**: ADR-0012 (entitlement) · ADR-0013 (persistence) · ADR-0015 (enforcement honesty)
@@ -121,7 +122,7 @@ mints `clientSnapshotId = crypto.randomUUID()` at **record** time; the server de
    names and prices left on a shared device); block-sign-out-until-drained (35% — offline, the user could never
    sign out); discard-with-a-toast (25% — that IS a silent drop, with a receipt).*
    - **The guard MUST cover BOTH sign-out entry points** (design round, 2026-07-13 — verified): `signOutUser()`
-     is called from `widgets/top-bar` **and** `pages/conta`. Guarding one leaves a hole through which unsynced
+     is called from `widgets/top-bar` **and** `pages/account`. Guarding one leaves a hole through which unsynced
      records vanish silently — exactly what this section forbids. FSD-Lite also blocks the shortcut (`shared`
      may not import `entities/history`), so the seam is a `requestSignOut()` in `shared/session` with the guard
      mounted in the **app shell**, which reads the outbox, shows the dialog, purges, and only then calls the real

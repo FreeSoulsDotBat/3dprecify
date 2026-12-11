@@ -1,6 +1,7 @@
 # ADR-0025 — Eixos de tarifa de nível de MARKETPLACE: o custo fixo do Mercado Livre, os eixos visíveis e o perfil do vendedor
 
-- **Status**: Proposto
+- **Status**: Accepted em parte (2026-12-09: §3.4 e §3.5, rodando desde o 016/PR-E e PR-F); o resto (§3.1–3.3, o custo fixo do ML) segue Proposto, adiado com ML/US6-ML/M6 do ADR-0040
+- **Nota (2026-12-09)**: o dono dividiu o status na revisão de ADRs (B4, R24): a §3.4 (`feeAxes` + `channelFieldPlan`) e a §3.5 (perfil do vendedor como determinante) estão em `develop` e viram Accepted; o "Proposto" mantido de propósito em 2026-08-05 vale agora só para a parte ML. O "017" virou as fatias do ADR-0040 (a do ML é a M6).
 - **Data**: 2026-08-05
 - **Contexto**: 016-correcao-homologacao (US12 · US14 · US15 · FR-918/921/922/926) — escalação opus do
   ADR-0022 (mudança estrutural no domínio de pricing)
