@@ -1,6 +1,9 @@
 # ADR-0004: Technology stack & coding standards
 
 - **Status**: Accepted
+- **Nota (2026-12-09)**: `base:'./'` vale só no build do Capacitor (`CAPACITOR=1`); na web é `'/'` (016/T072-A4) — não voltar ao `./` incondicional. "shadcn/ui" = fonte do cabeamento Radix, nunca a pele de utilitários (ADR-0007); estilo pelo ADR-0037. TD-005 → ADR-0012; TD-006 → ADR-0023 — decidido na revisão de ADRs (`docs/homologacao/tecnica/revisao-adrs.md`, R06).
+- **Nota (2026-12-09)**: emendado pelo ADR-0036: segmentos `model/`/`lib/`/`api/`; backend `app.api → app.domain → app.models` (sai `app/services`). Até a execução, o código segue este ADR — decidido no ADR-0036 (B6 da revisão de ADRs).
+- **Nota (2026-12-09)**: a fase RLS do multi-tenancy não está agendada; a defesa no banco que existe é a FK composta com `owner_uid` (ADR-0039 P11). O parecer do `seguranca` vem quando o RLS entrar no backlog — decidido na revisão de ADRs (B8, R07).
 - **Date**: 2026-06-28
 - **Deciders**: Jonatan (owner) + lead session, informed by an 11-agent internet research sweep (2025–2026).
 
@@ -20,7 +23,7 @@ dedupe (Capacitor-ready).
 custom properties now → Style Dictionary later; theming via `data-theme`. Self-hosted WOFF2 fonts. Architecture =
 **FSD-Lite topology + Atomic Design as taxonomy inside `shared/ui`** (atoms/molecules = shadcn, never top-level
 folders); boundaries enforced by eslint-plugin-boundaries + dependency-cruiser + TS project refs; **no internal
-barrels** (public API via lint entry-point rules); kebab-case files. State = Zustand v5; server cache = TanStack
+barrels** (public API via lint entry-point rules) *(Refinado: o ADR-0007 permite um único barril, `shared/ui/index.ts`. `shared/fee-catalog/index.ts` contraria esta regra e some com a subida das tarifas para `entities/pricing`, ADR-0036 F3. A entrada pública de domínio são os segmentos `model/`/`lib/`, por arquivo, ADR-0036 §4.)*; kebab-case files. State = Zustand v5; server cache = TanStack
 Query v5; forms = RHF v7 + Zod v4 (zod reused as pricing-core input guard); auth via `onIdTokenChanged` → Zustand;
 offline writes = own IndexedDB pending-sync record + TanStack transport (E2).
 

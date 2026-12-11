@@ -1,6 +1,7 @@
 # ADR-0029 — A semente como PROJEÇÃO GERADA do artefato servido
 
-- **Status**: Proposto (2026-08-07 — flip no gate do dono da PR-A do 017)
+- **Status**: Accepted (2026-12-09 — virado pelo dono no gate do ADR-0040, P15; era "Proposto" desde 2026-08-07 com o código já implementando)
+- **Nota (2026-12-09)**: emendado pelo [ADR-0040](0040-motor-de-busca-de-tarifas.md) (Accepted) — o §2(ii) passa a valer sempre; §2(iii) compara `schemaVersion` inteiro; a RA4 (verbatim da Shopee como âncora executável), nunca cumprida, é cumprida na M3 em vez de reverter a semente.
 - **Data**: 2026-08-07
 - **Contexto**: 017-ingestao-mensal (P0-a · US7 · FR-1012 · clarify Q3) — desenho em
   `arquitetura-017.md` §B/§C. O defeito é MEDIDO: `fee-catalog.test.ts` crava `catalogVersion`
@@ -13,7 +14,7 @@
 
 ## Decisão
 
-1. **A semente deixa de ser documento e vira SAÍDA**: `projetarSemente(servido)` →
+1. **A semente deixa de ser documento e vira SAÍDA**: `projectSeed(servido)` (era `projetarSemente`) →
    `seed.data.json` (JSON gerado, nunca editado à mão); `seed.ts` encolhe para política + parse
    + export. A poda medida (Amazon: 78 entradas servidas, 0 na semente — orçamento SC-810) vira
    **política declarada e testável** em `seed-projection.ts`, em vez de acidente curatorial.
@@ -53,7 +54,7 @@ Marketplace categoria-INDEPENDENTE (Shopee) viaja inteiro.
 
 Os verbatims curatoriais do item 4 estão em `docs/fontes-verbatim.md` (FONTE-001). Isso **não**
 satisfaz a condição RA4 — ela pede âncoras EXECUTÁVEIS em `packages/fee-ingest/data/`, ainda
-pendentes na PR-C do 017 (T026); é só a casa provisória da prosa, que antes não existia fora do
+pendentes na **M3** do ADR-0040 (ex-PR-C do 017, T026); é só a casa provisória da prosa, que antes não existia fora do
 comentário.
 
 ## Onde isso vive no código

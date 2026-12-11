@@ -1,6 +1,7 @@
 # ADR-0032: Os primitivos do porte — onde cada classe `tf-*` mora, e como o porte não cria uma segunda camada
 
 - **Status**: Accepted (2026-08-30 — ratificado pelo dono no fechamento do Polish do 019; pedido no gate da PR-A #59, executado nas 6 fatias)
+- **Nota (2026-12-09)**: emendado pelo ADR-0037: o primitivo se usa pelo componente (S5); a unicidade vale para toda classe (S9). Até a execução, o código segue este ADR — decidido no ADR-0037 (B6 da revisão de ADRs).
 - **Date**: 2026-08-26
 - **Deciders**: Jonatan (owner, no gate) + arquiteto (019-porte-design)
 - **Estende**: ADR-0007 (o DS é `tf-*` cabeado em Radix, não a pele de utilitários do shadcn)
@@ -23,12 +24,12 @@ medido** dessa divergência acontecendo por conta própria.
 
 | fato | onde | consequência |
 | --- | --- | --- |
-| `.tf-alert--compact` **já existe**, local, com geometria **diferente** da do handoff | `apps/web/src/features/calculator/shopee-warnings.css:5` (`align-items:center`, `padding: var(--space-2) var(--space-3)`) vs. `handoff-019/tf-components.css:740` (`align-items:flex-start`, `padding: var(--space-3)`, `gap: var(--space-2)`) | não é "criar": é **promover e apagar a local**, e a promoção **muda** uma superfície homologada (016/PR-F A5) |
+| `.tf-alert--compact` **já existe**, local, com geometria **diferente** da do handoff | `apps/web/src/features/calculator/shopee-warnings.css:5` (`align-items:center`, `padding: var(--space-2) var(--space-3)`) vs. `handoff-019/tf-components.css:740` (`align-items:flex-start`, `padding: var(--space-3)`, `gap: var(--space-2)`) | não é "criar": é **promover e apagar a local** *(apagado na PR-A, como o §2 decide)*, e a promoção **muda** uma superfície homologada (016/PR-F A5) |
 | Os outros 7 primitivos + `--warning-text` **não existem** | grep por `tf-plist\|tf-table\|tf-aviso\|tf-frozen\|tf-segmented--split\|tf-btn--full\|tf-btn--half\|tf-alert__close\|tf-alert__action\|tf-alert--warning\|warning-text` em `apps/web/src` → **0 arquivos** | classificação (c) confirmada para os 7 |
 | `tf-badge--success` / `--danger` **já existem** | `apps/web/src/shared/ui/badge.css:23,27` | o handoff os marca "NOVO no lote 18" — **falso no produto**. Terceira correção de escopo da V0, na mesma direção das duas do brief |
 | `--tf-warning-deep` **não existe** | `apps/web/src/styles/tokens/colors.css` tem `--tf-amber-deep: #bd6c0e` (:30), `--tf-warning`/`--tf-warning-soft` (:65,:73,:190) e `--warning` (:122) | o brief §2 ("valor = `--tf-warning-deep`, que já existe") nomeia um token inexistente; a folha do handoff usa `--tf-amber-deep`, que é o que existe |
 | O grafo de tokens é **congelado por teste** em 87 tokens | `apps/web/src/styles/token-parity.test.ts:17` | `--warning-text` leva a baseline a **88**, e isso é uma mudança **revisada**, não um número que se ajusta |
-| O congelamento inerte do produto é `<fieldset disabled>` | `features/catalog/filament-form.tsx:56`, `pages/catalogo/produto-page.tsx:298,366,386` | `tf-frozen` **não** substitui o `fieldset`: ele veste o que o `fieldset` já torna inerte |
+| O congelamento inerte do produto é `<fieldset disabled>` | `features/catalog/filament-form.tsx:56`, `pages/catalog/product-page.tsx` (e os `product-page-*.tsx` que saíram dele):298,366,386 | `tf-frozen` **não** substitui o `fieldset`: ele veste o que o `fieldset` já torna inerte |
 
 Some-se o Princípio VIII: onde uma classe mora, e o que ela promete, é decisão de estrutura de UI —
 decidida antes, não inferida na implementação.
@@ -84,8 +85,8 @@ que já existem.
 | `tf-segmented--split` | (c) | `shared/ui/segmented.css` | `Segmented` ganha `split?: boolean` |
 | `tf-badge--warning` | (c) | `shared/ui/badge.css` | `Badge` ganha o tom `warning` |
 | `tf-badge--success`, `tf-badge--danger` | **(a) já existem** | — | guarda anti-regressão, **não** é tarefa |
-| `tf-aviso*` | (c) | **novo** `shared/ui/aviso.{tsx,css}` | `Aviso` |
-| `tf-plist*` | (c) | **novo** `shared/ui/plist.{tsx,css}` | `PList` |
+| `tf-aviso*` | (c) | **novo** `shared/ui/notice.{tsx,css}` | `Notice` (a classe continua `tf-aviso`) |
+| `tf-plist*` | (c) | **novo** `shared/ui/plist.{tsx,css}` | `Plist` |
 | `tf-table*` | (c) | **novo** `shared/ui/table.{tsx,css}` | `Table` |
 | `tf-frozen` | (c) | **novo** `shared/ui/frozen.{tsx,css}` | `Frozen` (§3) |
 | `--warning-text` | (c) | `styles/tokens/colors.css` (dois temas) | — (§4) |

@@ -86,8 +86,7 @@ Decorrem daí, no mesmo ato:
 O limiar de 1280px e o escopo da ficha do Catálogo foram decididos pelo dono no clarify de 2026-08-10
 (`specs/018-abas-desktop/spec.md` §Clarifications), com a medida que os motivou registrada lá.
 
-**Aprovação**: Proposed — o dono flipa para Accepted no gate da primeira fatia, como fez com
-ADR-0025–0030.
+**Aprovação**: Accepted no gate do PR #58 (2026-08-26) — ver Status.
 
 ## Consequences
 

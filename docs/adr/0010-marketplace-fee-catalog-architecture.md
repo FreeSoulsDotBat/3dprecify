@@ -6,6 +6,9 @@
   The ML runner location (GitHub-hosted vs self-hosted BR) is gated on the **G1** geo-gate measurement; credential
   custody is routed to `seguranca`.** See "Amendment 2026-07-24 — Part 3 ingestion runtime". The write-via-PR human
   gate, the fail-safe, and Parts 1/2/4 are **unchanged**.
+- **Nota (2026-12-09)**: emendado pelo [ADR-0040](0040-motor-de-busca-de-tarifas.md) (Accepted) — `schemaVersion` inteiro e vigência no formato; o selo ganha a conferência; o agendamento roda `develop`; o PR do robô usa token de App; cadência mensal → diária; a A15 (dispensa de revisão por frescor) revogada.
+- **Nota (2026-12-09)**: emendado também pelo ADR-0036: o catálogo mora em `entities/pricing`, persistido pelo mecanismo comum, com a semente como valor inicial. Até a execução, o código segue este ADR.
+- **Nota (2026-12-09)**: o frete da Shopee (Part 1/Part 4) foi superseded pelo hotfix A2 (2026-08-07): `BAND_VOUCHER` não é usado — ver a nota logo abaixo do bloco de frete na Part 4.
 - **Date**: 2026-07-06
 - **Deciders**: Jonatan (owner, homologated + amended 2026-07-06) + arquiteto; implemented with dev-backend (endpoint),
   dev-frontend (cache/seed/seal), dev-estrutura-de-dados (schema + curation), devops (ingestion job), **seguranca** (house ML credential)
@@ -21,6 +24,7 @@ and **fully offline-capable**. Hard invariants that frame every option below:
 - The whole calculator stays **free, signed-out, offline**; the fee reference is **public read-only data, never an
   entitlement gate** (FR-117; Constitution IV applies to the house ML credential, not to users). **This is the
   binding constraint on delivery:** a brand-new, signed-out, **offline** visitor MUST still price (FR-108/SC-104).
+  *(2026-12-09: desde o 016/PR-E o marketplace é Premium — ADR-0035, linha `marketplace`. O catálogo de tarifas continua dado público, sem trava (FR-117 vale para o **endpoint**). A semente continua servindo a primeira carga offline de quem usa o marketplace. [suposição]: não medi quem consome a semente sem login.)*
 - **Truth over approval (Constitution II).** Every curated value carries `sourceUrl` + `effectiveDate` +
   `lastReviewed`; an unverifiable value is **not** curated (falls back to manual + a "sem referência" seal). The ML
   free-shipping subsidy is reputation/weight/volume/region-dependent and **not** curatable as an exact number →
@@ -184,6 +188,7 @@ ML     → { kind: "ESTIMATE",     thresholdPrice, defaultSubsidy, inputsSchema:
 Shopee → { kind: "BAND_VOUCHER", bands: [{ minPrice, maxPrice, voucherCeiling }] }                      # curatable from art. 26839, with provenance; overridable
 Amazon → { kind: "NONE" }                                                                               # freightCost = 0
 ```
+> **Superseded (hotfix A2, 2026-08-07)**: o cupom de frete da Shopee é pago pela Shopee (art. 23431, verbatim em `docs/fontes-verbatim.md`), não pelo vendedor. A Shopee publica `freight: { kind: "NONE" }` + `freightSubsidyInfo` (informativo, nunca abatido); a FR-111a foi revogada na spec 005 (Clarification datada). `BAND_VOUCHER` fica no formato, mas **nenhuma** entrada o usa; reintroduzi-lo na Shopee reabre o defeito A2.
 - **Pros:** one generic component, extensible to future channels; pricing-core stays the **sole** computer; the
   honesty (`ESTIMATE` vs curated `BAND_VOUCHER`) is encoded in `kind` and drives the seal; deterministic.
   **Confidence 72%.**
@@ -530,6 +535,7 @@ Credential custody (§A5) is **open pending `seguranca`**; the artifact-validati
 - **Unaffected:** 014 SC-806 (fail-safe), SC-807 (`lastReviewed` only on real re-verification), SC-811 (**0 LLM
   tokens** — parsing stays deterministic; no `docs/token-ledger.md` row is created by the monthly loop), and the
   E1–E6 acceptance surface.
+  *(Emendado pelo ADR-0040 P2/P3, 2026-12-09: o caminho que **produz número** continua com 0 token — coletor, OCR e composição são determinísticos. O agente de **conserto** acorda só com sinal, gasta tokens e registra cada execução no `docs/token-ledger.md`; ele nunca publica número.)*
 
 ### A12. Open questions for the owner (Principle VIII — enumerated, NOT defaulted)
 
@@ -608,6 +614,7 @@ This is the measurement §A5 and `seguranca-ci-first.md` §8.3 both required bef
 **disposable**: delete them once 014's ingestion owns the same paths. The ML OAuth helper
 (`scripts/probes/ml-oauth.mjs`) writes tokens only to a gitignored `.env.probe.local` and prints metadata, never
 secrets; the CI secret `ML_ACCESS_TOKEN` holds the **6-hour access token only** — never the refresh token.
+*(2026-12-09: descartáveis, apagados como previsto — `scripts/` hoje só tem `graph-refresh.sh`, `check-migrations.sh` e `check-action-pins.sh`; o histórico fica no branch `014-fee-category-mapping`.)*
 
 ### Sources verified (2026-07-24)
 
@@ -652,7 +659,7 @@ hand-written with one entry; with a robot-generated seed it would mean a white s
 for every user until a new bundle shipped. An invalid marketplace is now dropped and its slots read "sem
 referência" — it never becomes a price.
 
-### A15. Declared exception to Q-A ("the job never auto-merges") — freshness is not money (014, 2026-07-28)
+### ~~A15. Declared exception to Q-A ("the job never auto-merges") — freshness is not money (014, 2026-07-28)~~ — **REVOGADA** (TP-13a; ADR-0040, 2026-12-09): nenhum PR de tarifa dispensa revisão humana, nem só de frescor.
 
 **Q-A stands for the money artifact.** This amendment records one narrow exception, decided by the owner on
 2026-07-28 after the T004 security review measured that `develop` carries **no branch protection and no rulesets**.

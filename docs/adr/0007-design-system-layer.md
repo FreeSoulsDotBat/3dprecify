@@ -1,6 +1,7 @@
 # ADR-0007: Design system layer — Radix behavior skinned with `tf-*` tokens
 
 - **Status**: Accepted
+- **Nota (2026-12-09)**: emendado pelo ADR-0037: aparência só por `tf-*` com tokens; Tailwind só para layout, com o `@theme` do DS. Até a execução, o código segue este ADR — decidido no ADR-0037 (B6 da revisão de ADRs).
 - **Date**: 2026-07-02
 - **Deciders**: Jonatan (owner) + planning session (arquiteto, dev-frontend, qa-produto)
 
@@ -94,7 +95,7 @@ Jonatan approved Option C in the 2026-07-02 planning session.
     `eslint.config.mjs` (`boundaries/dependencies`) and `.dependency-cruiser.cjs` (no-upward-imports).
     `pnpm lint` + `pnpm depcruise` green.
   - ~~Add a **token-parity snapshot test** so DS↔app token drift is caught in CI~~ — **DONE (2026-07-03,
-    003 / T010 + T062)**. `apps/web/src/styles/token-parity.test.ts` freezes the homologated 87-token color
+    003 / T010 + T062)**. `apps/web/src/styles/token-parity.test.ts` freezes the homologated 87-token (88 desde o `--warning-text`, ADR-0032 §4) color
     graph (84 DS + the 3 semantic status-text tokens `--danger/success/info-text`) and asserts both themes;
     any renamed/removed/unsanctioned token fails the gate. Green 4/4.
   - **FE observability now materialized (2026-07-03, 003 / T069, decision D2)**: `@sentry/react` init gated
@@ -106,8 +107,8 @@ Jonatan approved Option C in the 2026-07-02 planning session.
     through `shared/api/transport.ts` (`orvalFetch`) — every generated call gets the fresh Firebase ID token,
     typed baseURL, and `ApiError` normalisation. `orval.config.ts` `clean` is OFF because the mutator lives in
     the output folder (a bare `clean:true` would wipe it).
-  - ADR-0008 (pending) — `pricing-core` version registry + rounding policy (blocks E1).
-  - Entitlement enforcement ADR (pending, TD-005) — server-authoritative, blocks E2.
+  - ~~ADR-0008 (pending) — `pricing-core` version registry + rounding policy (blocks E1).~~ — feito: ADR-0008.
+  - ~~Entitlement enforcement ADR (pending, TD-005) — server-authoritative, blocks E2.~~ — feito: ADR-0012.
 
 ## Brand naming — masthead wordmark (homologation FAQ)
 

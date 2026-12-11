@@ -2,6 +2,8 @@
 
 **Status**: Accepted (2026-06-29) · **Deciders**: Jonatan + main thread · Refines ADR-0001, ADR-0005.
 
+- **Nota (2026-12-09)**: **Superseded in part by ADR-0040 (P17) e TP-03b (2026-12-08/09)**: o repositório é público e a proteção deixa de ser só convenção. Um ruleset em `develop` e `main` exige PR, `ci-pass` (pulado não é verde) e a revisão do Code Owner (o dono), sem bypass para robô. Ele é criado antes da M0a do ADR-0040 (hoje ainda não existe). Seguem valendo o fluxo `feature → develop → main → release`, o auto-PR e o deploy manual — decidido na revisão de ADRs (B1, R09).
+
 ## Context
 Jonatan wants a fixed branch flow with promotion automation. GitHub branch protection / rulesets return 403 on
 a **private repo on the Free plan**; hard enforcement needs Pro or a public repo. Jonatan declined paying for

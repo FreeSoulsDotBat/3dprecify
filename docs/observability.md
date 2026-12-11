@@ -1,5 +1,13 @@
 # Observability — debug runbook (correlation-first, O1)
 
+> **Defasado em parte (2026-12-08, TB-10c).** O desenho aceito é o [ADR-0038](adr/0038-logs-por-jornada.md):
+> - três ids (`requestId`, `sessionId`, `userRef`);
+> - um catálogo de eventos;
+> - todo passo de cada requisição;
+> - nenhum `uid` cru e nenhuma mensagem de exceção no log.
+>
+> Este runbook será reescrito como o "como ler" na F5 do ADR-0038. Até lá, onde ele diverge, vale o ADR.
+
 Goal: give a human or an AI agent **full context from a single `correlationId`**. Every request emits one
 structured log line; the same id appears in the error envelope, the response header, and the Sentry event.
 

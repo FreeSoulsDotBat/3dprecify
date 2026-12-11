@@ -1,6 +1,7 @@
 # ADR-0017: Kit-save materialization — atomic transaction, path-scoped FR-310 relaxation, name-dedup
 
 - **Status**: Accepted (owner, at the PR-B gate — 2026-07-12)
+- **Nota (2026-12-08)**: o [ADR-0039](0039-entidades-referencia-nao-copia.md) (Accepted) substitui em parte o §4 e o Adendo §6 — referência no lugar de cópia. O texto "Superseded by" definitivo entra na RF3; até lá o código segue este ADR.
 - **Date**: 2026-07-11 (accepted 2026-07-12)
 - **Deciders**: Jonatan (owner) + arquiteto + Claude
 - **Extends**: ADR-0013 (persistence stack) · relates ADR-0012 (entitlement) · ADR-0015 (BOM enforcement) · ADR-0016 (compose contract)
@@ -83,7 +84,7 @@ service builds `Product` rows itself and never calls `create_product`.
    E2's `.strip()`; E2 has no case-folding), filtered to **live** rows (`deleted_at IS NULL` — a name matching
    only a soft-deleted product materializes a NEW product, never references a dead row). A collision with
    **different** values → the reference wins and the typed values are **superseded**, surfaced honestly (never
-   silent). **No unique index** is added (avoids regressing E2 and a failure-prone migration).
+   silent) *(superado pela Emenda 2026-12-08)*. **No unique index** is added (avoids regressing E2 and a failure-prone migration).
 
 4. **Manual-product state (attention indicator).** **Derived** from `filament_id IS NULL OR printer_id IS NULL`,
    **no new column**. Born-manual and degraded-by-deletion are **unified** into one honest state — the remedy is
@@ -194,7 +195,7 @@ duas objeções endereçadas**: o índice é sobre `name_norm` (não sobre `name
 criá-lo — em vez de falhar. E a mudança de semântica que a Opção C temia deixou de ser efeito colateral:
 ela virou decisão explícita do dono (Q5 do clarify de 2026-08-26, conflito ⇒ renomeia, nunca recusa).
 
-Com a unicidade existindo, **manter o `_dedup_match` (`app/api/boms.py:294-309`) casando por `btrim(name)`
+Com a unicidade existindo, **manter o `_dedup_match` (`app/api/boms.py` → `_dedup_match`) casando por `btrim(name)`
 exato vira uma armadilha**, e é este o motivo da emenda: uma linha ad-hoc "gancho" NÃO casaria com o
 produto vivo "Gancho" (case-sensitive), o serviço tentaria **materializar um produto novo**, e o índice
 recusaria a inserção com `IntegrityError` **dentro da transação atômica do kit** — que é a coisa que o
@@ -205,14 +206,17 @@ Portanto:
 
 1. **`_dedup_match` casa por `name_norm`** (`app.lib.name_norm.name_norm_key`), ainda filtrado a linhas
    **vivas**. O resto da sub-regra 3 fica intacto: colisão com valores diferentes ⇒ a referência vence e
-   os valores tipados são **superados**, com honestidade, nunca em silêncio.
+   os valores tipados são **superados**, com honestidade, nunca em silêncio *(superado pela Emenda 2026-12-08)*.
 2. A "case-sensitivity flag" que a sub-regra 3 registrava como revisível (~75%) está **resolvida**:
    passa a ser insensível a maiúsculas e a acentos, pela mesma definição que o formulário e o índice usam.
-   O teste `test_dedup_is_case_sensitive` (`tests/test_boms.py:441`) documenta a regra ANTIGA e é
-   reescrito na PR-D — ele fica vermelho de propósito até lá.
+   O teste antigo `test_dedup_is_case_sensitive` foi reescrito na PR-D como `test_dedup_matches_by_name_norm`.
 3. O sufixo de desempate **roda em SAVEPOINT** (`session.begin_nested()`), nunca na transação raiz: é o
    que permite reagir ao `IntegrityError` sem abortar o save do kit (T065/T072).
 
 Consequência aceita: um kit ad-hoc "gancho" passa a REFERENCIAR o "Gancho" existente em vez de criar um
 quase-duplicado. É a leitura que o vendedor já tinha ("é o mesmo gancho"), e é a única compatível com um
 catálogo onde os dois nomes não podem mais coexistir.
+
+## Emenda 2026-12-08 (TB-37b) — colisão com valores diferentes não descarta o que o vendedor digitou
+
+**Status**: decidida pelo dono (2026-12-08); até a fatia que a executa, o código segue a Emenda de 2026-08-29. Linha avulsa que casa por `name_norm` com produto vivo: **valores iguais** ⇒ referencia o existente; **valores diferentes** ⇒ materializa um produto novo com o sufixo "(2)" (regra de nomes do ADR-0033 §4), e a tela avisa ("já existia um "Gancho" com outros valores; criamos "Gancho (2)""). O salvamento continua atômico (SC-411), e o teste `test_dedup_references_the_existing_live_product_and_supersedes_values` passa a afirmar os dois caminhos. A execução é no `opus` (domínio de preço, `CLAUDE.md`).

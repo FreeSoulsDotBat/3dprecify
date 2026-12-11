@@ -1085,6 +1085,7 @@ e um caractere cru quebraria um regex literal.
 ## DEC-037 — `premiumGate` decide o que a tela MOSTRA, nunca o que ela PODE — e nunca presume
 
 **Data**: 2026-08-28 (019/PR-B, T043, research §E-1) · **Governa**: `premiumGate`
+- **Nota (2026-12-09)**: substituído pelo ADR-0035 (`featureAccess`) — decidido na revisão de ADRs (B6, R30). Até a execução, o código segue este DEC.
 
 A união de CINCO estados que as quatro telas premium leem. O servidor JÁ deriva do ledger
 `none | active | lapsed`, e as duas portas já são diferentes (leitura aceita `lapsed`; escrita exige
@@ -2569,6 +2570,10 @@ Três guardas a mais, da revisão do main loop:
   sobrescreve uma comparação "era" que o vendedor nunca chegou a ver;
 - **o `catalogVersion` do catálogo de taxas vai junto**, como o ADR-0033 §2 pede.
 
+> **Emenda (2026-12-08, decisão do dono no TB-36c; ADR-0035)**: gravar a observação **não é escrita Premium** — é
+> parte da leitura (o app anota o que mostrou). A barreira passa a ser a permissão de **leitura** do Catálogo (ativo
+> ou vencido), no app e no servidor (`PUT /price-observations` com o modo `view` da linha `catalog`).
+
 ### Onde isso vive no código
 
 - `apps/web/src/pages/catalog/catalog-page.tsx` → `useObservePrices`
@@ -2577,8 +2582,8 @@ Três guardas a mais, da revisão do main loop:
 
 ## DEC-099 — Assinatura cancelada + cortesia mais longa: a frase precisa dizer que o corte não vem
 
-**Data**: 2026-07-24 (ux-billing §4.3, recomendação §10-F1) · **Status**: **pendente de ratificação do
-dono** · **Governa**: a costura de cancelamento no `plan-view`
+**Data**: 2026-07-24 (ux-billing §4.3, recomendação §10-F1) · **Status**: **ratificado pelo dono em
+2026-12-07** (homologação técnica, TF-22h) · **Governa**: a costura de cancelamento no `plan-view`
 
 Um vendedor com assinatura CANCELADA que também carrega um grant de cortesia mais longo **não vai
 cair no fim do período**: a cortesia o segura. Dizer só "ativo até 31/12 · não renova" implica um
@@ -2591,8 +2596,10 @@ passa do fim do período da assinatura, existe algo além dela ([[DEC-044]]).
 **A borda é ESTRITA**: empate significa que os dois acabam juntos, e aí a frase já está certa —
 acrescentar a linha prometeria um acesso que não existe no dia seguinte.
 
-> Este verbete cobre uma decisão que a clarificação de 2026-07-20 apenas MEIO-especifica, e a
-> recomendação está registrada com ~70% de confiança. **Aguarda ratificação do dono.**
+> Este verbete cobria uma decisão que a clarificação de 2026-07-20 apenas MEIO-especificava (recomendação
+> registrada com ~70% de confiança). **Ratificada pelo dono em 2026-12-07** (homologação técnica, TF-22h): com
+> assinatura cancelada e uma concessão que vai além do fim do período, a frase diz que o acesso continua até a data
+> dessa concessão; no empate, a frase normal.
 
 ### Onde isso vive no código
 
@@ -3004,12 +3011,16 @@ falso. Só sobre um estado POSITIVAMENTE conhecido como não-premium ([[DEC-037]
 
 **Data**: 2026-08-05 (016/US11, T048, FR-915) · **Governa**: `marketplaceEntitled`
 
-`active` **ONLY**. Uma leitura em checagem ou em erro (`entitlement.data` indefinido, ou obsoleto)
+`active` **ONLY**. Uma leitura em checagem ou em erro (`entitlement.data` indefinido)
 degrada para "não habilitado" — o mesmo guarda honesto que toda outra superfície premium já usa:
 **nunca presuma premium** ([[DEC-045]]).
 
 O servidor continua sendo a autoridade (ADR-0012); isto decide apenas **o que a UI OFERECE**
 ([[DEC-037]]).
+
+> **Correção (2026-12-08, ADR-0035 P5)**: uma resposta persistida **obsoleta** NÃO degrada — vale como o último
+> estado conhecido (offline-first, [[DEC-045]]), como o código sempre fez; só a ausência de resposta degrada. A
+> regra de acesso passa a ser a tabela do ADR-0035.
 
 O catálogo de tarifas que alimenta a tela (servido → store persistida → semente embutida) **NUNCA
 bloqueia**: semente e store sempre respondem offline, todo preço fica local, e uma atualização online

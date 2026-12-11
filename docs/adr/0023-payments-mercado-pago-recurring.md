@@ -2,6 +2,7 @@
 
 - **Status**: Accepted (2026-07-23, no portao T020 — PR-A `0a3296b` / PR #28; a flag ficou
   pendente ate 2026-08-01 por lapso de registro, nao por decisao)
+- **Nota (2026-12-09)**: sob revisão do ARQ-08 (cujo ADR espera a sessão de regras de negócio). A premissa "o MP reenvia notificação não respondida" está **em dúvida** e é medida no T002; se cair, a reconciliação deixa de ser rede e vira caminho principal. O mecanismo pode mudar; os problemas que ele resolve continuam — decidido na revisão de ADRs (B5, R23).
 - **Date**: 2026-07-20
 - **Deciders**: Jonatan (owner) + arquiteto + seguranca (mandatory review on the checkout/confirmation PR) + dev-estrutura-de-dados (schema, **escalated to `opus`** — money/entitlement domain, CLAUDE.md ADR-0022)
 - **Extends**: ADR-0012 (entitlement ledger — the terminus) · ADR-0013 (persistence stack) · ADR-0018 (exactly-once precedent — the *principle*, not the client outbox)
@@ -17,7 +18,7 @@ and a lapse-to-read-only freeze. The only writer to that ledger today is an **op
 `source IN ('beta','comp')`). There is no door a real seller can open.
 
 E6 hangs the door. The load-bearing architectural claim (verified against the code, not inferred): **E6 needs no new
-entitlement mechanism — only a new writer.** `read_entitlement_state` (backend/app/entitlement/__init__.py:55)
+entitlement mechanism — only a new writer.** `read_entitlement_state` (`backend/app/entitlement/__init__.py` → `read_entitlement_state`)
 already computes `active = EXISTS grant(revoked_at IS NULL AND (expires_at IS NULL OR expires_at > now))` live, per
 request; a payment is simply a new writer of that ledger with `source=payment` and `expires_at` = paid-period end.
 Instant propagation, the lapse freeze, per-account isolation, and the Conta surface are reused verbatim (SC-709).
@@ -215,8 +216,7 @@ homologation, then Accepted). Sub-rules, all normative:
   confirmed at the plan round** to implement the `max()` — flagged, not assumed.
 - **Refund/chargeback (FR-711):** a verified MP refund/chargeback → an inbox row + a ledger **revoke** (`revoked_at`)
   on the active payment grant → immediate lapse; append-only, idempotent, auditable.
-- **Teaser light-up (FR-710):** the four existing teasers (`features/catalog/premium-teaser.tsx`,
-  `features/bom/bom-teaser.tsx`, `features/history/history-teaser.tsx`, `features/scenarios/scenario-teaser.tsx`) point
+- **Teaser light-up (FR-710):** os teasers do E2–E5, hoje **um componente único** (`shared/billing/premium-teaser.tsx`, 016/PR-A), point
   at a shared **`features/billing`** "Assinar" CTA — real price, working path, no false urgency.
 
 ### 8. `pricing-core` untouched · FSD-Lite placement
@@ -224,7 +224,7 @@ homologation, then Accepted). Sub-rules, all normative:
   contract. Confirmed against the seams: no billing path calls `computeCalculator`/`computeBom`.
 - **FE:** a new `apps/web/src/features/billing/` slice (plan surface, checkout initiation, Conta plan panel data, the
   shared Assinar CTA). Entitlement state stays in `entities/user` (`use-entitlement.ts`, `entitlement-cache.ts`).
-  `pages/conta/conta-page.tsx`'s plan section consumes the new billing endpoint. FSD-Lite boundaries preserved
+  `pages/account/account-page.tsx`'s plan section consumes the new billing endpoint. FSD-Lite boundaries preserved
   (features → entities → shared; no upward imports).
 - **BE:** a new `app.billing` package (`checkout` service, `providers/` with the MP + flag-gated Play provider, the
   shared `grant_writer`, the `webhook` route, the `reconcile` runner) + `app.api.billing`. `ENTITLEMENT_REQUIRED`
