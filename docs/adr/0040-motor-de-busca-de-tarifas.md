@@ -1,6 +1,7 @@
 # ADR-0040: O motor de busca de tarifas — um coletor por marketplace, duas fontes por número, vida visível e conserto por agente com o dono no fim (ARQ-09)
 
 - **Status**: Accepted (2026-12-09 — decisão do dono no fim, P1–P18 + ajustes do `seguranca`)
+- **Nota (2026-12-11)**: o ruleset da P17 fica **adiado para o provisionamento** (dono, 2026-12-11): o ruleset não é pendência agora; ele é criado quando a aplicação for provisionada. Consequência mantida: a M0a (o agente que abre PR) e qualquer automação que escreva no repositório esperam o ruleset.
 - **Date**: 2026-12-08
 - **Deciders**: Jonatan (owner) + arquiteto (domínio de preço: opus; segredos, token de robô e agente que lê página
   externa: `seguranca`, seção própria no fim)

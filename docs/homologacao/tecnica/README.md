@@ -106,7 +106,7 @@ STANDBY). Nasceram na etapa as regras ARQ-01 a ARQ-09 (abaixo). Ficam abertos pa
   viraram Accepted (P15).
 
   **Pendências do dono nascidas aqui:**
-  - **criar o ruleset** em `develop`/`main` antes da M0a (P17, ALTA: hoje não há proteção nenhuma);
+  - **criar o ruleset** em `develop`/`main` antes da M0a (P17, ALTA: hoje não há proteção nenhuma) — **adiado para o provisionamento** (dono, 2026-12-11): o ruleset não é pendência agora; ele é criado quando a aplicação for provisionada. Consequência mantida: a M0a (o agente que abre PR) e qualquer automação que escreva no repositório esperam o ruleset;
   - a fatia de dado da Shopee de outubro, que roda já (P12);
   - o aceite do risco da chave do agente, revisto na M5 (P18).
 

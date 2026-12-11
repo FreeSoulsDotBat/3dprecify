@@ -210,7 +210,7 @@ Sobre as colunas:
 | # | O quê | Origem | Destrava |
 |---|---|---|---|
 | A0 | Abrir o PR `019-polish` → `develop` para o CI rodar nos commits que nunca passaram por ele. A mudança de código (CI em todo push) fica na FT-01 | TP-03a | a base de todo o resto |
-| CFG-1 | Ruleset em `develop` e `main`: revisão do Code Owner, sem bypass para robô, `ci-pass` obrigatório | ADR-0040 P17 + TP-03b | FT-48 (**dura**) |
+| CFG-1 | Ruleset em `develop` e `main`: revisão do Code Owner, sem bypass para robô, `ci-pass` obrigatório | ADR-0040 P17 + TP-03b | FT-48 (**dura**) — **adiado para o provisionamento** (dono, 2026-12-11): o ruleset não é pendência agora; ele é criado quando a aplicação for provisionada. Consequência mantida: a M0a (o agente que abre PR) e qualquer automação que escreva no repositório esperam o ruleset |
 | CFG-2 | GitHub App do robô (sem permissão `workflows`), com parecer do `seguranca` | TP-05b | FT-48 |
 | CFG-3 | Environments `uat`/`prod` com regra de branch, segredos no Secret Manager, WIF no Hosting e a chave JSON apagada | TP-04a/b/c | FT-10 |
 | CFG-4 | Buckets de log (30 dias regional; `access.record` por 183 dias, IAM só do dono) + confirmação jurídica (PJ, transferência internacional) | ADR-0038 | o 1º deploy |
