@@ -437,3 +437,21 @@ Dono: "como sugere". Ficou decidido:
 
 A ordem vai do menor custo de desenvolvimento para o maior, e os custos P/M/G são remedidos no `/speckit-plan` de cada
 feature.
+
+---
+
+## Achados da análise da PR #68 (2026-12-11)
+
+A PR #68 (`019-polish` → `develop`) teve o CI verde nos 9 jobs e uma revisão focada nos commits que mudam
+comportamento. Os dois primeiros achados foram conferidos no código pelo loop principal. Nenhum foi corrigido na PR:
+pela regra do dono, a correção entra pela feature indicada, pelo Spec Kit.
+
+| # | Achado | Sev. | Onde | Vai para |
+|---|---|---|---|---|
+| PR68-1 | **B1 mirou o lugar errado.** Um item que o motor recusa (formulário salvo que não valida) chega ao orçamento com `lines: []`; o `itemBaseTotal` devolve R$ 0,00 com `failed: false`, sem a frase `basePriceUnavailable`. O item é selecionável, aparece com subtotal R$ 0,00 na revisão e **sai do documento enviado**. No kit, a peça cujo `bomLineToInput` dá `null` é descartada (`continue`) e o kit é cotado **mais barato**, sem aviso. Correção: a falha nasce no `QuoteLineInputResult` (também por peça descartada) e bloqueia a seleção, como o `stopped` | **ALTA** | `apps/web/src/pages/history/quote-line-input.ts:42,59`; `features/history/quote-catalog-item.ts:39` | **FT-15** (cadeia 2: o que vai ao cliente é verdade). Por ser ALTA e barata isolada, pode sair antes como fatia própria: decisão do dono |
+| PR68-2 | **B12 recusa percentual com mais de 2 casas.** O motor calcula o abatimento com o percentual cru (ex.: 12,345%); o documento grava o percentual arredondado (`toMoneyString` → "12.35"); o servidor refaz a conta com o arredondado, não bate (123,50 × 123,45) e devolve 422 terminal **depois** de a tela dizer "enviado". O contrato de paridade (`contracts/discount-parity.json`) não tem caso PCT com mais de 2 casas. Correção: limitar o campo a 2 casas ou calcular com o valor já arredondado, e acrescentar o caso ao contrato | MÉDIA | `apps/web/src/entities/history/frozen-payload.ts:395`; `backend/app/api/history.py` (guarda PCT) | **FT-15** |
+| PR68-3 | O `Out` tipado (177b4fc2) valida o JSONB na leitura: uma linha gravada fora do formato atual (marketplace retirado do `Literal`, dinheiro acima do `CEIL_MONEY`) derruba com 500 a lista inteira do Catálogo ou dos Kits, não só o item. Sem dado de produção hoje | BAIXA | `backend/app/api/catalog_resolver.py:138`; `backend/app/api/boms.py:498` | **FT-14** |
+| PR68-4 | Dois comentários dizem que o site "não passa `shouldValidate`", o que deixou de ser verdade com o B2 | BAIXA | `apps/web/src/.../bom-line-editor.tsx:90`; `product-page.tsx:151` | **FT-03** |
+
+Já catalogado, não é achado novo: o log com `account_uid` cru, nomes digitados e `str(exc)`/parâmetros do SQL
+(`grant_writer.py`, `naming.py`, `observability.py`, engine sem `hide_parameters`) → **FT-09** (ADR-0038, TB-10e).
