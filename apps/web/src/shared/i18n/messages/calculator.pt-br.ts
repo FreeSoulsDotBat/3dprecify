@@ -311,7 +311,7 @@ export const calculator = {
     shopeeWarnings: {
         regressiveTitle: "A Shopee não publica a fórmula completa desta taxa",
         regressiveBody:
-            "Para vendedores CPF com mais de 450 pedidos nos últimos 90 dias, a Shopee cobra uma taxa adicional regressiva abaixo de R$ 12,00 — mas só divulga dois pontos: “um produto de R$10 tem uma taxa de R$6,50, enquanto um de R$8 terá taxa de R$6”. Sem a fórmula completa, não aplicamos nenhuma estimativa — informe a taxa manualmente se precisar calcular este preço.",
+            "Para vendedores CPF com mais de 450 pedidos nos últimos 90 dias, a taxa por item da Shopee é regressiva abaixo de R$ 12,00, e a fórmula não é publicada. O único exemplo está no artigo da Shopee sobre a comissão de vendedores CPF (lido em 12/12/2026): “um produto de R$10 tem uma taxa de R$6,50, enquanto um de R$8 terá taxa de R$6”. Sem a fórmula completa, não aplicamos nenhuma estimativa — informe a taxa manualmente se precisar calcular este preço.",
         measuredFreightTitle: "Frete aferido pode gerar cobrança retroativa",
         measuredFreightBody:
             "Se o peso ou as dimensões cadastrados forem menores que os aferidos pela transportadora, a Shopee pode recobrar a diferença depois da entrega. Isso não entra no cálculo — é um risco a considerar ao cadastrar o anúncio.",

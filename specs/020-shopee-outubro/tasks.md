@@ -88,10 +88,10 @@ cenários da US1 ao centavo, sobre o servido e sobre a semente.
 
 **Independent Test**: quickstart §3 (diffs e script de seções) + os testes "devem continuar verdes" do plano.
 
-- [ ] T018 [US3] Rodar o script de seções do quickstart §3 e gravar em `specs/020-shopee-outubro/evidence/depois.txt`: AMAZON e MERCADO_LIVRE com SHA-256 idêntico ao T003; na Shopee, `freightSubsidyInfo` e `optionalSurcharges` idênticos
-- [ ] T019 [US3] Provar diffs vazios: `git diff develop -- packages/pricing-core backend/app/api backend/alembic contracts apps/web/src/entities specs/005-* specs/017-* docs/adr` (SC-004 e escopo); `packages/fee-ingest` só com a linha removida de `EXCECOES_DATADAS`
-- [ ] T020 [US3] Rodar os existentes que devem continuar verdes sem edição (lista do plano §Testes: `seed-projection`, `artifact-fixed-point`, `band-dominance`, `freight-declared`, `frozen-payload`, `voucher-legacy-payload`, `use-fee-catalog*`, `backend/tests/test_fee_catalog.py`) e registrar o resultado em `specs/020-shopee-outubro/evidence/depois.txt`
-- [ ] T021 [US3] Varredura SC-006 com o escopo de research R7 (quickstart §5): nenhum requisito vivo cita R$ 8 ou R$ 4,00 como valor atual da Shopee; resultado em `specs/020-shopee-outubro/evidence/depois.txt`
+- [x] T018 [US3] Rodar o script de seções do quickstart §3 e gravar em `specs/020-shopee-outubro/evidence/depois.txt`: AMAZON e MERCADO_LIVRE com SHA-256 idêntico ao T003; na Shopee, `freightSubsidyInfo` e `optionalSurcharges` idênticos
+- [x] T019 [US3] Provar diffs vazios: `git diff develop -- packages/pricing-core backend/app/api backend/alembic contracts apps/web/src/entities specs/005-* specs/017-* docs/adr` (SC-004 e escopo); `packages/fee-ingest` só com a linha removida de `EXCECOES_DATADAS`
+- [x] T020 [US3] Rodar os existentes que devem continuar verdes sem edição (lista do plano §Testes: `seed-projection`, `artifact-fixed-point`, `band-dominance`, `freight-declared`, `frozen-payload`, `voucher-legacy-payload`, `use-fee-catalog*`, `backend/tests/test_fee_catalog.py`) e registrar o resultado em `specs/020-shopee-outubro/evidence/depois.txt`
+- [x] T021 [US3] Varredura SC-006 com o escopo de research R7 (quickstart §5): nenhum requisito vivo cita R$ 8 ou R$ 4,00 como valor atual da Shopee; resultado em `specs/020-shopee-outubro/evidence/depois.txt`
 
 **Checkpoint**: a fatia mexeu só no que devia.
 
@@ -103,8 +103,8 @@ cenários da US1 ao centavo, sobre o servido e sobre a semente.
 
 **Independent Test**: `pnpm vitest run apps/web/src/features/calculator/shopee-warnings.test.tsx apps/web/src/shared/i18n/copy-honesty.test.ts`.
 
-- [ ] T022 [US4] Asserções novas em `apps/web/src/features/calculator/shopee-warnings.test.tsx` (título 26839→18484; contém "artigo da Shopee sobre a comissão de vendedores CPF", "12/12/2026", "não aplicamos nenhuma estimativa", os dois pontos verbatim) → ver **vermelho**
-- [ ] T023 [US4] Trocar `shopeeWarnings.regressiveBody` em `apps/web/src/shared/i18n/messages/calculator.pt-br.ts` pelo texto aprovado no plano (research R6); atualizar a atribuição em `apps/web/src/shared/i18n/copy-honesty.test.ts:32–34` (26839→18484, mesmo número de linhas) → **verde**; commit `fix(copy)`
+- [x] T022 [US4] Asserções novas em `apps/web/src/features/calculator/shopee-warnings.test.tsx` (título 26839→18484; contém "artigo da Shopee sobre a comissão de vendedores CPF", "12/12/2026", "não aplicamos nenhuma estimativa", os dois pontos verbatim) → ver **vermelho**
+- [x] T023 [US4] Trocar `shopeeWarnings.regressiveBody` em `apps/web/src/shared/i18n/messages/calculator.pt-br.ts` pelo texto aprovado no plano (research R6); atualizar a atribuição em `apps/web/src/shared/i18n/copy-honesty.test.ts:32–34` (26839→18484, mesmo número de linhas) → **verde**; commit `fix(copy)`
 
 ---
 

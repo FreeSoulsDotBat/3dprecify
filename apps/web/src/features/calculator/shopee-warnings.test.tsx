@@ -31,7 +31,7 @@ afterEach(() => cleanup());
 const t = messages.calculator.shopeeWarnings;
 
 // 016/PR-F (T061, US17) — os dois avisos honestos, test-first. AC1: CPF < R$12 mostra os dois pontos
-// oficiais (verbatim art. 26839) + o contexto; a hipótese linear NÃO é aplicada em cálculo nenhum.
+// oficiais (verbatim art. 18484) + o contexto; a hipótese linear NÃO é aplicada em cálculo nenhum.
 // AC3: o aviso de frete aferido é informativo (não bloqueia, não fabrica número, não some ao editar).
 
 describe("ShopeeRegressiveFeeWarning — US17-AC1 (os dois pontos oficiais, nunca uma fórmula)", () => {
@@ -41,7 +41,7 @@ describe("ShopeeRegressiveFeeWarning — US17-AC1 (os dois pontos oficiais, nunc
         expect(alert).toBeInTheDocument();
     });
 
-    it("cita os DOIS pontos oficiais VERBATIM (art. 26839, T057)", () => {
+    it("cita os DOIS pontos oficiais VERBATIM (art. 18484, FONTE-002)", () => {
         render(<ShopeeRegressiveFeeWarning />);
         const alert = screen.getByTestId("shopee-regressive-fee-warning");
         expect(alert).toHaveTextContent("R$10 tem uma taxa de R$6,50");
@@ -53,6 +53,17 @@ describe("ShopeeRegressiveFeeWarning — US17-AC1 (os dois pontos oficiais, nunc
         const alert = screen.getByTestId("shopee-regressive-fee-warning");
         expect(alert).toHaveTextContent("450 pedidos");
         expect(alert).toHaveTextContent(t.regressiveTitle);
+    });
+
+    it("020/US4 — atribui o exemplo ao artigo de CPF, com a data da leitura, e não estima nada", () => {
+        render(<ShopeeRegressiveFeeWarning />);
+        const alert = screen.getByTestId("shopee-regressive-fee-warning");
+        expect(alert).toHaveTextContent("artigo da Shopee sobre a comissão de vendedores CPF");
+        expect(alert).toHaveTextContent("12/12/2026");
+        expect(alert).toHaveTextContent("não aplicamos nenhuma estimativa");
+        expect(alert).toHaveTextContent(
+            "“um produto de R$10 tem uma taxa de R$6,50, enquanto um de R$8 terá taxa de R$6”",
+        );
     });
 });
 
