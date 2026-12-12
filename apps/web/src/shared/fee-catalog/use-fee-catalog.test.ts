@@ -21,7 +21,13 @@ import {
     persistCatalog,
 } from "./use-fee-catalog";
 
-const newer: FeeCatalog = { ...FEE_CATALOG_SEED, catalogVersion: "2026-08-20.0" };
+// "Mais novo" é DERIVADO da semente (sequência + 1): uma data literal envelhece na próxima fatia de dado
+// (020: a semente passou de 2026-08-20) — a mesma classe da literal de versão que o ADR-0029 proíbe.
+const [seedDate, seedSeq] = FEE_CATALOG_SEED.catalogVersion.split(".");
+const newer: FeeCatalog = {
+    ...FEE_CATALOG_SEED,
+    catalogVersion: `${seedDate}.${Number(seedSeq) + 1}`,
+};
 const store = new Map<string, unknown>();
 
 beforeEach(() => {
@@ -88,7 +94,7 @@ describe("loadPersistedCatalog (R2 store)", () => {
     it("returns the validated catalog when one is stored", async () => {
         await persistCatalog(newer);
         const loaded = await loadPersistedCatalog();
-        expect(loaded?.catalogVersion).toBe("2026-08-20.0");
+        expect(loaded?.catalogVersion).toBe(newer.catalogVersion);
     });
 
     it("returns null (non-blocking) when the store read throws", async () => {
