@@ -23,9 +23,9 @@ dado mudar (TDD, como o hotfix A2).
 
 ## Phase 1: Setup
 
-- [ ] T001 Conferir a pré-condição do gerador: nenhum `*.verdict.json` pendente em `packages/fee-ingest/` (quickstart §0; risco 2 do plano) e `git status` limpo fora de `specs/020-shopee-outubro/`, `docs/fontes/`, `docs/product/020-*` e `docs/token-ledger.md`
-- [ ] T002 Rodar a linha de base: `pnpm vitest run apps/web/src/features/calculator apps/web/src/shared/fee-catalog packages/fee-ingest packages/pricing-core` e `pnpm gate:artifact` — anotar contagem de testes e verde (prova de que a base estava verde antes de qualquer mudança)
-- [ ] T003 Registrar o SHA-256 do `backend/app/data/catalog.json` e das seções AMAZON e MERCADO_LIVRE (script descartável do quickstart §3) em `specs/020-shopee-outubro/evidence/antes.txt`
+- [x] T001 Conferir a pré-condição do gerador: nenhum `*.verdict.json` pendente em `packages/fee-ingest/` (quickstart §0; risco 2 do plano) e `git status` limpo fora de `specs/020-shopee-outubro/`, `docs/fontes/`, `docs/product/020-*` e `docs/token-ledger.md`
+- [x] T002 Rodar a linha de base: `pnpm vitest run apps/web/src/features/calculator apps/web/src/shared/fee-catalog packages/fee-ingest packages/pricing-core` e `pnpm gate:artifact` — anotar contagem de testes e verde (prova de que a base estava verde antes de qualquer mudança)
+- [x] T003 Registrar o SHA-256 do `backend/app/data/catalog.json` e das seções AMAZON e MERCADO_LIVRE (script descartável do quickstart §3) em `specs/020-shopee-outubro/evidence/antes.txt`
 
 ---
 
@@ -34,7 +34,7 @@ dado mudar (TDD, como o hotfix A2).
 **Purpose**: pagar a exceção datada `EXCECOES_DATADAS` ANTES de mudar o dado, para que os re-baselines da Fase 3 já
 caiam nos arquivos `*.artifact.test.ts`. Mecânico: blocos movidos verbatim, nenhum valor esperado muda.
 
-- [ ] T004 Mover verbatim os blocos `describe` que leem o artefato de `apps/web/src/features/calculator/fee-prefill.test.ts` para o novo `apps/web/src/features/calculator/fee-prefill.artifact.test.ts`, e o bloco T046 de `apps/web/src/features/calculator/calculator-model.test.ts` para o novo `apps/web/src/features/calculator/calculator-model.artifact.test.ts` (imports mínimos; mesmos nomes de teste); remover as duas linhas de `EXCECOES_DATADAS` em `packages/fee-ingest/src/catalog-artifact.artifact.test.ts`; provar: mesma contagem total de testes que T002, todos verdes, meta-guarda verde; commit `test(extracao)`
+- [x] T004 Mover verbatim os blocos `describe` que leem o artefato de `apps/web/src/features/calculator/fee-prefill.test.ts` para o novo `apps/web/src/features/calculator/fee-prefill.artifact.test.ts`, e o bloco T046 de `apps/web/src/features/calculator/calculator-model.test.ts` para o novo `apps/web/src/features/calculator/calculator-model.artifact.test.ts` (imports mínimos; mesmos nomes de teste); remover as duas linhas de `EXCECOES_DATADAS` em `packages/fee-ingest/src/catalog-artifact.artifact.test.ts`; provar: mesma contagem total de testes que T002, todos verdes, meta-guarda verde; commit `test(extracao)`
 
 **Checkpoint**: base verde, extração isolada num commit.
 
@@ -49,7 +49,7 @@ cenários da US1 ao centavo, sobre o servido e sobre a semente.
 
 ### Tests for User Story 1 (escritos antes, vistos vermelhos)
 
-- [ ] T005 [US1] Criar `apps/web/src/features/calculator/shopee-outubro.artifact.test.ts` com os itens 1–4 de plan.md §Testes (taxa no preço sobre [servido, semente] · ida e volta pelo motor · sem degrau em R$ 9 com varredura 0,30–20,00 · mutação março→outubro 35,30→35,93 e 39,05→39,68 com fixture de março sem literal de `catalogVersion`); rodar e registrar que está **vermelho** contra o catálogo de março; commit `test(020)`
+- [x] T005 [US1] Criar `apps/web/src/features/calculator/shopee-outubro.artifact.test.ts` com os itens 1–4 de plan.md §Testes (taxa no preço sobre [servido, semente] · ida e volta pelo motor · sem degrau em R$ 9 com varredura 0,30–20,00 · mutação março→outubro 35,30→35,93 e 39,05→39,68 com fixture de março sem literal de `catalogVersion`); rodar e registrar que está **vermelho** contra o catálogo de março; commit `test(020)`
 
 ### Implementation for User Story 1
 
