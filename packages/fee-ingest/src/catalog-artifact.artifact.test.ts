@@ -147,15 +147,13 @@ describe("compor sobre o ARTEFATO REAL — ponto fixo (I9)", () => {
  * Testes que leem o artefato e ainda NÃO seguem a convenção. Lista DATADA, e cada linha carrega o
  * porquê — uma exceção sem prazo nem motivo é uma lista que só cresce (RA7).
  */
-const EXCECOES_DATADAS = [
+const EXCECOES_DATADAS: string[] = [
     // 2026-08-07 (017/T013) — os dois são suítes GRANDES de engine/prefill (900 e 780 linhas) em que o
     // artefato aparece dentro de UM ou TRÊS `describe`. Renomear o arquivo inteiro puxaria ~1.500
     // linhas de teste de motor para dentro do gate do job; extrair os blocos é a resposta certa e é
     // churn que não cabe nesta onda. Consequência ACEITA e declarada: a prova de que a curadoria
     // ATRAVESSA até o preço fica fora do `gate:artifact` e continua no `gate:all` (que é o portão do
     // merge humano). Dono: a fatia que mexer nesses arquivos por outro motivo.
-    "apps/web/src/features/calculator/calculator-model.test.ts",
-    "apps/web/src/features/calculator/fee-prefill.test.ts",
 ];
 
 /**
