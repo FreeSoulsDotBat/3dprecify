@@ -110,7 +110,7 @@ describe("016/US12 (T046) — byte-identical fixture: today's 3 marketplaces × 
             // co-financiado". A fonte atribui o subsídio à SHOPEE (art. 26839/23431), não ao vendedor, e
             // o catálogo passou a `freight: {kind:"NONE"}`. O ANÚNCIO não se move (o frete nunca foi
             // gross-upado): o que volta é a margem que nunca deveria ter saído. Re-baseline RODADO.
-            { seal: "reference", anuncioVarejo: 56.66, liquidoVarejo: 41.33 }, // Shopee catalog pre-fill
+            { seal: "reference", anuncioVarejo: 57.29, liquidoVarejo: 41.33 }, // Shopee catalog pre-fill
         ]);
     });
 });

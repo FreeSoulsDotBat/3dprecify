@@ -53,14 +53,14 @@ cenários da US1 ao centavo, sobre o servido e sobre a semente.
 
 ### Implementation for User Story 1
 
-- [ ] T006 [US1] Editar `backend/app/data/catalog.json` exatamente como data-model.md §1/§3/§4: entrada catch-all `[0,8)`→`[0,9)` (PCT_OF_PRICE 50) e `[8,80)` 4→`[9,80)` 4.5; entrada `CPF_ALTO_VOLUME` faixa `[12,80)` 7→7.5; `effectiveDate` `2026-10-01` e `lastReviewed` `2026-12-12` nas duas; `catalogVersion` `2026-12-12.0` e `generatedAt` conforme research (via `nextCatalogVersion`); nada mais
-- [ ] T007 [US1] Regenerar a semente com `pnpm fee:build` (nunca à mão) → `apps/web/src/shared/fee-catalog/seed.data.json`; conferir o desfecho impresso e que `seed-projection.artifact.test.ts` passa
-- [ ] T008 [P] [US1] Re-baseline em `apps/web/src/shared/fee-catalog/fee-catalog.artifact.test.ts` (describe Shopee: `[0,9)` · `[9,80)` · 4.5), com os valores antes→depois do quickstart §4
-- [ ] T009 [P] [US1] Re-baseline em `apps/web/src/features/calculator/fee-prefill.artifact.test.ts` (blocos Shopee US18/US17/A1 + `resolveSlot` movidos no T004)
-- [ ] T010 [P] [US1] Re-baseline em `apps/web/src/features/calculator/calculator-model.artifact.test.ts` (pin T046 56,66 → 57,29)
-- [ ] T011 [P] [US1] Re-baseline do e2e em `apps/web/tests/e2e/shopee-profile-volumoso.spec.ts` (35,30→35,93 · 39,05→39,68; o volumoso 109,58 fica)
-- [ ] T012 [P] [US1] Corrigir no lugar, mesmo número de linhas, os comentários que ficariam falsos: `apps/web/src/features/calculator/fee-prefill.ts:249–250` (R$ 8/R$ 4,00 → R$ 9/R$ 4,50) e `apps/web/src/features/calculator/calculator-model.ts:88` (R$ 8 → R$ 9)
-- [ ] T013 [US1] Rodar `shopee-outubro.artifact.test.ts` + os re-baselines → **verdes**; commit `fix(catalogo)` (dado + semente + re-baselines + comentários)
+- [x] T006 [US1] Editar `backend/app/data/catalog.json` exatamente como data-model.md §1/§3/§4: entrada catch-all `[0,8)`→`[0,9)` (PCT_OF_PRICE 50) e `[8,80)` 4→`[9,80)` 4.5; entrada `CPF_ALTO_VOLUME` faixa `[12,80)` 7→7.5; `effectiveDate` `2026-10-01` e `lastReviewed` `2026-12-12` nas duas; `catalogVersion` `2026-12-12.0` e `generatedAt` conforme research (via `nextCatalogVersion`); nada mais
+- [x] T007 [US1] Regenerar a semente com `pnpm fee:build` (nunca à mão) → `apps/web/src/shared/fee-catalog/seed.data.json`; conferir o desfecho impresso e que `seed-projection.artifact.test.ts` passa
+- [x] T008 [P] [US1] Re-baseline em `apps/web/src/shared/fee-catalog/fee-catalog.artifact.test.ts` (describe Shopee: `[0,9)` · `[9,80)` · 4.5), com os valores antes→depois do quickstart §4
+- [x] T009 [P] [US1] Re-baseline em `apps/web/src/features/calculator/fee-prefill.artifact.test.ts` (blocos Shopee US18/US17/A1 + `resolveSlot` movidos no T004)
+- [x] T010 [P] [US1] Re-baseline em `apps/web/src/features/calculator/calculator-model.artifact.test.ts` (pin T046 56,66 → 57,29)
+- [x] T011 [P] [US1] Re-baseline do e2e em `apps/web/tests/e2e/shopee-profile-volumoso.spec.ts` (35,30→35,93 · 39,05→39,68; o volumoso 109,58 fica)
+- [x] T012 [P] [US1] Corrigir no lugar, mesmo número de linhas, os comentários que ficariam falsos: `apps/web/src/features/calculator/fee-prefill.ts:249–250` (R$ 8/R$ 4,00 → R$ 9/R$ 4,50) e `apps/web/src/features/calculator/calculator-model.ts:88` (R$ 8 → R$ 9)
+- [x] T013 [US1] Rodar `shopee-outubro.artifact.test.ts` + os re-baselines → **verdes**; commit `fix(catalogo)` (dado + semente + re-baselines + comentários)
 
 **Checkpoint**: US1 entregue e provada; a fatia já é útil sozinha.
 

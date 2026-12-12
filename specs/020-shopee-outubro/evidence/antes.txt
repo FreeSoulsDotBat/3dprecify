@@ -1,0 +1,36 @@
+# 020 — evidência ANTES da mudança de dado (T003)
+# medido em 2026-12-12 sobre HEAD a0d66a4 (= develop + artefatos do Spec Kit; catalog.json idêntico a develop)
+# script descartável: SHA-256 do arquivo e de JSON.stringify(seção) (molde do quickstart §3)
+
+backend/app/data/catalog.json arquivo sha256=b9fd688bc796978153ee332be8b24bd7eae82aa2554f124302dd2a121bb5075d
+backend/app/data/catalog.json catalogVersion=2026-08-07.0 generatedAt=2026-08-07T00:00:00.000Z
+backend/app/data/catalog.json AMAZON secao sha256=f546e2e706b56532c7fd3cb53cbca7fb5abea1f344ffccaf31f069334b074875
+backend/app/data/catalog.json MERCADO_LIVRE secao sha256=28da292a1c77b9066cddeb03df5b1d12e554db8932c9a5c5faf498106f49ebd8
+backend/app/data/catalog.json SHOPEE secao sha256=e7685fc8e2c52ac6f143fb5c06bd5138db2be4476849748407bbfe7f6890d968
+backend/app/data/catalog.json SHOPEE.determinantsSchema sha256=89ae6b0bb4cec1a4da93931381f37d2dac66f7cc7485ef3ee19255149be873a4
+backend/app/data/catalog.json SHOPEE.feeAxes sha256=061859980b9fc89abdeceaf3ebc1a397cda52ec6d12ef901159e54316a404959
+backend/app/data/catalog.json SHOPEE.optionalSurcharges sha256=ab447397b7e8705b1e657d41ced2d89f1f25865d3216fd7d1ed64f3432c21edd
+backend/app/data/catalog.json SHOPEE.freightSubsidyInfo sha256=abc51ddac2e350a42261a474e5c0e8cbfe4fe3a0f0a71cd201096c9502e4d31b
+apps/web/src/shared/fee-catalog/seed.data.json arquivo sha256=4aacde86aae31d8548df9a3790f85704567b513dd45648b2dce9900a17f97dac
+apps/web/src/shared/fee-catalog/seed.data.json catalogVersion=2026-08-07.0 generatedAt=2026-08-07T00:00:00.000Z
+apps/web/src/shared/fee-catalog/seed.data.json AMAZON secao sha256=e816333f89d0d147a00c73102a66daf47c0968735cf5c21abf5b0ea22cb31565
+apps/web/src/shared/fee-catalog/seed.data.json MERCADO_LIVRE secao sha256=28da292a1c77b9066cddeb03df5b1d12e554db8932c9a5c5faf498106f49ebd8
+apps/web/src/shared/fee-catalog/seed.data.json SHOPEE secao sha256=e7685fc8e2c52ac6f143fb5c06bd5138db2be4476849748407bbfe7f6890d968
+apps/web/src/shared/fee-catalog/seed.data.json SHOPEE.determinantsSchema sha256=89ae6b0bb4cec1a4da93931381f37d2dac66f7cc7485ef3ee19255149be873a4
+apps/web/src/shared/fee-catalog/seed.data.json SHOPEE.feeAxes sha256=061859980b9fc89abdeceaf3ebc1a397cda52ec6d12ef901159e54316a404959
+apps/web/src/shared/fee-catalog/seed.data.json SHOPEE.optionalSurcharges sha256=ab447397b7e8705b1e657d41ced2d89f1f25865d3216fd7d1ed64f3432c21edd
+apps/web/src/shared/fee-catalog/seed.data.json SHOPEE.freightSubsidyInfo sha256=abc51ddac2e350a42261a474e5c0e8cbfe4fe3a0f0a71cd201096c9502e4d31b
+
+# linha de base (T002)
+vitest calculator+fee-catalog+fee-ingest+pricing-core: 61 arquivos, 970 testes, 970 verdes
+pnpm gate:artifact: 10 arquivos, 124 testes, 124 verdes
+
+# T005 — suíte nova VERMELHA contra o catálogo de março (antes do dado mudar)
+shopee-outubro.artifact.test.ts: 48 testes — 28 FALHAM, 20 passam (faixas que não mudam).
+Falhas, todas pelo VALOR de outubro (servido e semente iguais):
+  taxa CNPJ R$ 50: recebido 14 (esperado 14,5) · R$ 8,50: 5,7 (5,95) · R$ 9: 5,8 (6,3)
+  taxa CPF>450 R$ 50: 17 (17,5) · CPF<450 R$ 50/8,50: 14 / 5,7
+  ida e volta: base 35,50 → 49,38 (50) · 2,55 → 8,19 (8,5) · 2,70 → 8,38 (9) · CPF 32,50 → 49,38 (50)
+  base 52,80 → 71 (71,63)
+  R$ 8,99 cai em {minPrice 8, maxPrice 80} (esperado [0,9)); fixo/líquido 8,99×9,00
+  SC-005: fixture de MARÇO dá 35,30 e 39,05 (passa); servido dá 35,30 (esperado 35,93) e 39,05 (39,68)

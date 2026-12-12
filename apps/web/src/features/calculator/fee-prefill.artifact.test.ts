@@ -162,19 +162,19 @@ describe("016/PR-F — a curadoria chega ao PREÇO (artefato real → motor)", (
         });
     });
 
-    describe("Shopee US18 — a partição em R$ 8 atravessa o catálogo servido", () => {
+    describe("Shopee US18 — a partição em R$ 9 (FONTE-002) atravessa o catálogo servido", () => {
         const shopee = feesDe("SHOPEE", "PADRAO");
 
         it("a REGRA sobreviveu ao mapeamento (o campo não se perdeu no trajeto)", () => {
             expect(shopee.priceBands?.[0]?.fixedFeeRule).toEqual({ kind: "PCT_OF_PRICE", pct: 50 });
         });
 
-        it("abaixo de R$ 8 o adicional é metade do anúncio: base 1,50 → 5,00 (frete à parte)", () => {
+        it("abaixo de R$ 9 o adicional é metade do anúncio: base 1,50 → 5,00 (frete à parte)", () => {
             // L = 1,50 / (1 − 0,20 − 0,50) = 5,00. O voucher de frete co-financiado é deduzido DEPOIS,
             // então o líquido aqui vem abaixo da base — de propósito, e é o comportamento de hoje.
             const r = grossUp(1.5, shopee);
             expect(r.anuncio).toBe(5);
-            expect(r.appliedBand).toEqual([0, 8]);
+            expect(r.appliedBand).toEqual([0, 9]);
         });
 
         it("varredura do limiar: o anúncio é contínuo e a banda SEMPRE contém o anúncio", () => {
@@ -193,10 +193,10 @@ describe("016/PR-F — a curadoria chega ao PREÇO (artefato real → motor)", (
             expect(fora).toEqual([]);
         });
 
-        it("acima do limiar nada mudou: base 41,33 continua em R$ 56,66 na banda [8,80)", () => {
+        it("acima do limiar: base 41,33 anuncia em R$ 57,29 na banda [9,80) (R$ 4,50)", () => {
             const r = grossUp(41.33, shopee);
-            expect(r.anuncio).toBe(56.66);
-            expect(r.appliedBand).toEqual([8, 80]);
+            expect(r.anuncio).toBe(57.29);
+            expect(r.appliedBand).toEqual([9, 80]);
         });
     });
 
@@ -208,7 +208,7 @@ describe("016/PR-F — a curadoria chega ao PREÇO (artefato real → motor)", (
             const plausibleInput = resolveEntry(artefato, "SHOPEE", {
                 sellerProfile: "CPF_ALTO_VOLUME",
             })!;
-            expect(plausibleInput.priceBands?.[0]?.fixedFee).toBe(7);
+            expect(plausibleInput.priceBands?.[0]?.fixedFee).toBe(7.5);
             // E a entrada de hoje (sem perfil respondido) segue sendo a catch-all, intocada: é isso que
             // mantém byte-idêntico todo documento salvo (FR-926, última cláusula).
             expect(semPerfil.priceBands?.[0]?.fixedFee).toBe(0);
@@ -223,8 +223,8 @@ describe("016/PR-F — a curadoria chega ao PREÇO (artefato real → motor)", (
             expect(r.anuncio).toBeNull();
             expect(r.liquido).toBeNull();
             expect(r.appliedBand).toBeNull();
-            // E uma base que alcança precifica normalmente: (10 + 7) / 0,80 = 21,25.
-            expect(grossUp(10, fees).anuncio).toBe(21.25);
+            // E uma base que alcança precifica normalmente: (10 + 7,5) / 0,80 = 21,88.
+            expect(grossUp(10, fees).anuncio).toBe(21.88);
         });
     });
 
@@ -232,21 +232,21 @@ describe("016/PR-F — a curadoria chega ao PREÇO (artefato real → motor)", (
     // banda que o motor REALMENTE aplicou, lida de volta do MESMO array `priceBands` (nunca um segundo
     // preço calculado aqui).
     describe("appliedBandFees — a banda aplicada por trás do placeholder (A1)", () => {
-        it("Shopee catch-all: banda [8,80) → 20% e R$ 4,00 (base 41,33 → anúncio 56,66)", () => {
+        it("Shopee catch-all: banda [9,80) → 20% e R$ 4,50 (base 41,33 → anúncio 57,29)", () => {
             const fees = feesDe("SHOPEE", "PADRAO");
             const applied = appliedBandFees(fees, 41.33);
-            expect(applied).toEqual({ commissionPct: 20, fixedFee: 4, fixedFeeRulePct: null });
+            expect(applied).toEqual({ commissionPct: 20, fixedFee: 4.5, fixedFeeRulePct: null });
         });
 
-        it("Shopee CPF_ALTO_VOLUME: banda [12,80) → 20% e R$ 7,00 (base 10 → anúncio 21,25)", () => {
+        it("Shopee CPF_ALTO_VOLUME: banda [12,80) → 20% e R$ 7,50 (base 10 → anúncio 21,88)", () => {
             const fees = entryToChannelFees(
                 resolveEntry(artefato, "SHOPEE", { sellerProfile: "CPF_ALTO_VOLUME" })!,
             );
             const applied = appliedBandFees(fees, 10);
-            expect(applied).toEqual({ commissionPct: 20, fixedFee: 7, fixedFeeRulePct: null });
+            expect(applied).toEqual({ commissionPct: 20, fixedFee: 7.5, fixedFeeRulePct: null });
         });
 
-        it("abaixo de R$ 8: o fixo RESOLVIDO é metade do anúncio, não a regra crua (base 1,50 → anúncio 5,00 → fixo 2,50)", () => {
+        it("abaixo de R$ 9: o fixo RESOLVIDO é metade do anúncio, não a regra crua (base 1,50 → anúncio 5,00 → fixo 2,50)", () => {
             const fees = feesDe("SHOPEE", "PADRAO");
             const applied = appliedBandFees(fees, 1.5);
             expect(applied).toEqual({ commissionPct: 20, fixedFee: 2.5, fixedFeeRulePct: 50 });
@@ -281,10 +281,10 @@ describe("resolveSlot — sellerType/highVolume chegam ao resolvedor (US17)", ()
         ),
     );
 
-    it("CPF + SIM resolve a entrada CPF_ALTO_VOLUME (bandas em R$ 7 de fixo)", () => {
+    it("CPF + SIM resolve a entrada CPF_ALTO_VOLUME (bandas em R$ 7,50 de fixo)", () => {
         const r = resolveSlot(artefato, "SHOPEE", "", undefined, "CPF", "SIM");
         expect(r.entry?.determinants).toEqual({ sellerProfile: "CPF_ALTO_VOLUME" });
-        expect(r.entry?.priceBands?.[0]?.fixedFee).toBe(7);
+        expect(r.entry?.priceBands?.[0]?.fixedFee).toBe(7.5);
     });
 
     it("CNPJ + SIM (o eixo não existe para CNPJ) resolve o catch-all — byte-idêntico", () => {
