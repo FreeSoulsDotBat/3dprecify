@@ -70,6 +70,27 @@ decisões de dados tomadas em 2026-08-05 sobre Amazon/ML/Shopee."
   escolha) e Q3 (peso das gramas + ajuste) **permanecem válidas como desenho** para quando o ML
   voltar — não são reabertas, só adiadas com a story. O ADR-0025 fica Proposed para esse momento.
 
+### Session 2026-12-12 — a Shopee de 01/10/2026 (spec 020, FT-13; ADR-0040 P12)
+
+- Q: A Shopee mudou a tabela em 01/10/2026. O FR-927 e a US18 continuam valendo como estão? → A: **A regra fica; os
+  números mudam.** Releitura em navegador real em 2026-12-12 (FONTE-002; evidência em
+  `docs/fontes/shopee-26839-2026-12-12/`): a "metade do preço" vale **abaixo de R$ 9** ("Para produtos com preço abaixo
+  de R$9, o adicional por item é equivalente a metade do preço do produto", art. 26839) e a taxa fixa até R$ 79,99 é
+  **R$ 4,50** ("Até R$79,99 · 20% + R$4,50", tabela do art. 26839); o CPF com mais de 450 pedidos paga **R$ 7,50**
+  (R$ 4,50 + R$ 3). A comissão de 20% continua; em R$ 9 as duas regras dão R$ 4,50 (sem degrau). Vigência registrada
+  2026-10-01 ("Última atualização: 01 de outubro de 2026"; ~85%). A cláusula "a partir de R$ 8 o comportamento atual
+  permanece byte-idêntico" era a guarda de regressão do 016 e está superada: a partir de R$ 9 vale a tabela nova.
+- Q: "A regra NÃO se aplica a CPF" — qual CPF? → A: **Só o CPF com mais de 450 pedidos/90 dias**, que abaixo de R$ 12 tem
+  a taxa regressiva não publicada (US17). O CPF com menos de 450 pedidos segue a tabela do CNPJ, **inclusive a metade do
+  preço abaixo de R$ 9** (decisão do dono P3; arts. 18483 e 18484; ~85%; a confirmação com o suporte de vendedor da
+  Shopee é verificação opcional do dono, não débito). É o que o catálogo já fazia: a entrada catch-all atende os dois.
+- Q: Os dois pontos da regressiva (US17-AC1) ainda são "verbatim, art. 26839"? → A: **O exemplo continua oficial, o
+  artigo é outro.** O art. 26839 relido não traz números na frase da regressiva; "um produto de R$10 tem uma taxa de
+  R$6,50, enquanto um de R$8 terá taxa de R$6" está no **art. 18484** (atualizado em 27/11/2026). O aviso passa a
+  atribuir o exemplo a esse artigo, com a data da leitura (spec 020, US4).
+- Efeito no texto desta spec: FR-927 e SC-909 tiveram os valores antigos **riscados e substituídos no lugar** (o padrão
+  da FR-111a da spec 005); a US18 ganhou uma linha com os números novos no topo. Nada mais muda no 016.
+
 ---
 
 ## Verificação inicial V0 *(pré-condição — NÃO é user story)*
@@ -484,6 +505,9 @@ nenhuma fórmula não publicada é aplicada em lugar nenhum.
 
 ### User Story 18 - Item barato CNPJ na Shopee: a regra publicada entra na conta (Priority: P3)
 
+> **Números de 01/10/2026 (Clarification 2026-12-12):** onde esta US diz ~~R$ 8~~ leia **R$ 9**, e
+> ~~"20% + R$ 4"~~ leia **"20% + R$ 4,50"**; o AC3 ("perfil CPF") é o CPF com **mais** de 450 pedidos.
+
 > **⚠ Escalação opus obrigatória (ADR-0022)** — regra de preço no domínio de pricing.
 > **Nasceu no clarify (Q8, 2026-08-05)** — diferente da regressiva CPF (US17, não publicada), esta
 > regra É oficial e determinística; hoje superestimamos o item barato CNPJ.
@@ -612,10 +636,12 @@ byte-idêntico ao de hoje.
   CPF, o volume (> 450 pedidos/90 dias); quando CPF + volume, o cálculo MUST somar R$ 3,00/item
   (fonte oficial art. 26839); as perguntas aparecem SÓ no canal Shopee (campos dirigidos); perfil
   ausente em documento salvo antigo = comportamento de hoje (byte-idêntico).
-- **FR-927** *(clarify Q8)*: Para canal Shopee com perfil CNPJ e preço abaixo de R$ 8, o adicional
-  fixo MUST ser metade do preço do produto (regra oficial publicada, art. 26839); a partir de R$ 8 o
-  comportamento atual permanece byte-idêntico; a regra NÃO se aplica a CPF (US17 cobre esse caso
-  como aviso). **Pré-condição de implementação (achado do arquiteto)**: a forma exata da regra
+- **FR-927** *(clarify Q8; números de 01/10/2026 — Clarification 2026-12-12)*: Para canal Shopee com
+  perfil CNPJ e preço abaixo de ~~R$ 8~~ **R$ 9**, o adicional fixo MUST ser metade do preço do produto
+  (regra oficial publicada, art. 26839); ~~a partir de R$ 8 o comportamento atual permanece
+  byte-idêntico~~ **a partir de R$ 9 vale "20% + R$ 4,50"**; ~~a regra NÃO se aplica a CPF (US17 cobre
+  esse caso como aviso)~~ **a regra vale também para o CPF com menos de 450 pedidos/90 dias; não se
+  aplica ao CPF com mais de 450 (abaixo de R$ 12, US17 cobre como aviso)**. **Pré-condição de implementação (achado do arquiteto)**: a forma exata da regra
   (o percentual incide junto? o fixo some?) MUST ser conferida verbatim no art. 26839 ANTES de
   gravar qualquer número — as duas fontes internas divergem na leitura.
 - **FR-928** *(achado do arquiteto, defeito latente)*: Uma faixa de preço cujo `fixedFee` é nulo
@@ -666,7 +692,7 @@ byte-idêntico ao de hoje.
   marketplace (Shopee sem categoria; Amazon lista de 38; ML permanece o comportamento de hoje —
   parte ML adiada) — verificado por screenshot dos três; para toda combinação já suportada,
   resultado byte-idêntico (exceto US14/US16/US18 e FR-926, cujas diferenças são exatamente as
-  decididas: R$ 2,00/item, R$ 50,00 condicional, metade-do-preço < R$ 8 CNPJ, +R$ 3/item CPF de
+  decididas: R$ 2,00/item, R$ 50,00 condicional, metade-do-preço < ~~R$ 8~~ **R$ 9** CNPJ (Clarification 2026-12-12), +R$ 3/item CPF de
   volume).
 - **SC-910**: Nenhum número de tarifa sem fonte oficial datada aparece sob selo de referência —
   auditado sobre o catálogo servido e sobre a UI (avisos Shopee, "sem referência — informe" ML).

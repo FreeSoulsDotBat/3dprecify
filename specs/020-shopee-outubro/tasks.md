@@ -73,10 +73,10 @@ cenários da US1 ao centavo, sobre o servido e sobre a semente.
 **Independent Test**: abrir `docs/fontes-verbatim.md` FONTE-002 e conferir cada número contra
 `docs/fontes/shopee-26839-2026-12-12/` (SHA256SUMS confere).
 
-- [ ] T014 [P] [US2] Escrever `## FONTE-002` em `docs/fontes-verbatim.md` a partir do Anexo A do plano (URLs 26839/18483/18484/23431, leitura 2026-12-12 em navegador real, tabelas em imagem, citações literais por número, vigência inferida ~85%, regra do CPF < 450 com evidência ~85%, contradição interna do 18484, seção "Onde isso vive no código"); marcar os itens 1–3 do FONTE-001 "superado por FONTE-002 em 2026-12-12" sem reescrever citações
-- [ ] T015 [P] [US2] Trocar a âncora de `apps/web/src/shared/fee-catalog/seed.ts:5` para `@doc FONTE-002` (≤ 100 colunas) e as linhas `apps/web/src/shared/i18n/messages/calculator.pt-br.ts:310–311` por uma âncora `@doc FONTE-002`; `:250` "R$ 8"→"R$ 9" no lugar
-- [ ] T016 [P] [US2] Acrescentar `### Session 2026-12-12` em `specs/016-correcao-homologacao/spec.md` (Anexo B do plano): FR-927 e SC-909 com o valor antigo riscado ao lado do novo (molde da FR-111a do 005), limiar R$ 9, regra vale para CPF < 450, uma linha no topo da US18
-- [ ] T017 [US2] Conferir `docs/fontes/shopee-26839-2026-12-12/SHA256SUMS` (`sha256sum -c`) e rodar `pnpm vitest run packages/repo-audit` (FONTE-002 citado, nenhuma âncora morta, densidade não sobe); commit `docs(fonte)`
+- [x] T014 [P] [US2] Escrever `## FONTE-002` em `docs/fontes-verbatim.md` a partir do Anexo A do plano (URLs 26839/18483/18484/23431, leitura 2026-12-12 em navegador real, tabelas em imagem, citações literais por número, vigência inferida ~85%, regra do CPF < 450 com evidência ~85%, contradição interna do 18484, seção "Onde isso vive no código"); marcar os itens 1–3 do FONTE-001 "superado por FONTE-002 em 2026-12-12" sem reescrever citações
+- [x] T015 [P] [US2] Trocar a âncora de `apps/web/src/shared/fee-catalog/seed.ts:5` para `@doc FONTE-002` (≤ 100 colunas) e as linhas `apps/web/src/shared/i18n/messages/calculator.pt-br.ts:310–311` por uma âncora `@doc FONTE-002`; `:250` "R$ 8"→"R$ 9" no lugar
+- [x] T016 [P] [US2] Acrescentar `### Session 2026-12-12` em `specs/016-correcao-homologacao/spec.md` (Anexo B do plano): FR-927 e SC-909 com o valor antigo riscado ao lado do novo (molde da FR-111a do 005), limiar R$ 9, regra vale para CPF < 450, uma linha no topo da US18
+- [x] T017 [US2] Conferir `docs/fontes/shopee-26839-2026-12-12/SHA256SUMS` (`sha256sum -c`) e rodar `pnpm vitest run packages/repo-audit` (FONTE-002 citado, nenhuma âncora morta, densidade não sobe); commit `docs(fonte)`
 
 **Checkpoint**: todo número novo é rastreável.
 

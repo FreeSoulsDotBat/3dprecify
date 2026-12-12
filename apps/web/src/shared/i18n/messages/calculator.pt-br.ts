@@ -247,7 +247,7 @@ export const calculator = {
         // fixa mostram a banda REALMENTE aplicada ao preço da tela (nunca a mesma banda para todo
         // preço) — esta legenda avisa que o número muda se o preço mudar de faixa.
         bandedFeesCaption: "Tabela por faixa de preço — valores da faixa do seu anúncio.",
-        // O fixo de algumas faixas é uma REGRA (% do preço, ex.: Shopee abaixo de R$ 8 — 50% do
+        // O fixo de algumas faixas é uma REGRA (% do preço, ex.: Shopee abaixo de R$ 9 — 50% do
         // anúncio, ou seja metade), não uma constante — o placeholder mostra o valor JÁ RESOLVIDO
         // para este anúncio, com este sufixo para nunca ser lido como um valor fixo que por acaso não
         // mudou. Genérico em `{pct}` (não hardcoded em "metade") porque a regra publicada é um
@@ -307,8 +307,7 @@ export const calculator = {
             provenance: "Fonte: {source}, vigente desde {date}.",
         },
     },
-    // 016/US17 (FR-924, T057) — onde a Shopee não publica a regra, a tela diz isso — nunca aplica
-    // uma hipótese. Os dois pontos são VERBATIM do art. 26839 (T057, dod-evidence §PR-F).
+    // @doc FONTE-002 — os dois pontos são verbatim do art. 18484 (lido 2026-12-12).
     shopeeWarnings: {
         regressiveTitle: "A Shopee não publica a fórmula completa desta taxa",
         regressiveBody:
