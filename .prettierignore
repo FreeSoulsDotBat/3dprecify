@@ -29,3 +29,6 @@ apps/web/src/shared/fee-catalog/seed.data.json
 # packages/fee-ingest/src/workflow-audit.test.ts pina a indentação de 2 espaços do YAML.
 # A Onda 1 do chore de legibilidade (tabWidth 4) os reformatou e quebrou a auditoria — ficam fora.
 .github/**
+
+# 020/T027 — payloads da API guardados BYTE A BYTE como prova (o SHA-256 do relatório é sobre estes bytes)
+specs/020-shopee-outubro/evidence/homologacao/05-*-payload.json

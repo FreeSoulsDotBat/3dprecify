@@ -113,8 +113,9 @@ pnpm e2e          # antes: matar órfãos em :4173, :8100, :8200 (memória do pr
 1. **Mutação** (padrão hotfix A2): simulação Shopee salva ANTES da fatia; interceptar `GET /api/v1/fee-catalog` com o
    catálogo antigo → número de março; liberar o novo → número de outubro, intenção intacta. Armadilha conhecida: a
    SEMENTE responde a primeira pintura — esperar o valor MUTADO, não o primeiro número que aparece.
-2. **Congelado**: um registro do Histórico/Orçamento gravado antes — SHA-256 do PDF/CSV exportado idêntico antes e
-   depois; o número mostrado é o de março.
+2. **Congelado**: um registro do Histórico/Orçamento gravado antes — SHA-256 do payload da API e do CSV exportado
+   idêntico antes e depois; o PDF idêntico **fora de `/CreationDate`, `/ModDate` e `/ID`** (carimbados na hora do
+   export — achado F-01 da homologação T027); o número mostrado é o de março.
 3. **Aviso da regressiva**: CPF > 450, base que cai abaixo de R$ 12 — screenshot a 360 px e 1280 px; geometria lida do
    DOM (sem estouro horizontal); o texto cita "artigo da Shopee sobre a comissão de vendedores CPF (lido em
    12/12/2026)" e "não aplicamos nenhuma estimativa".

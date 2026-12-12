@@ -113,7 +113,7 @@ cenários da US1 ao centavo, sobre o servido e sobre a semente.
 - [x] T024 `pnpm gate:all` verde (com Docker ligado; Postgres pelo testcontainers) — 2198/2198 front + 643 back, 6 contratos mantidos (2026-12-12), depois do 6º commit: `use-fee-catalog.test.ts` tinha a literal `catalogVersion "2026-08-20.0"` (classe do ADR-0029) e passou a derivar a versão da semente
 - [x] T025 Rodar o e2e afetado: `pnpm e2e -- shopee-profile-volumoso` (servidores órfãos de :4173/:8100/:8200 mortos antes — memória `e2e-orphaned-preview-server`)
 - [x] T026 Percorrer o quickstart inteiro e marcar cada valor esperado como conferido em `specs/020-shopee-outubro/evidence/depois.txt`
-- [ ] T027 Homologação visual pelo `qa-produto` (quickstart §7): mutação no navegador, congelado com SHA-256 idêntico, aviso a 360/1280 px com geometria do DOM, selo "atualizada em 12/12/2026" — sai como **CORREÇÃO DECLARADA** (Rodada 1 aberta)
+- [x] T027 Homologação visual pelo `qa-produto` (quickstart §7): mutação no navegador, congelado com SHA-256 idêntico, aviso a 360/1280 px com geometria do DOM, selo "atualizada em 12/12/2026" — sai como **CORREÇÃO DECLARADA** (Rodada 1 aberta) — PASS COM RESSALVAS 93%, 28 capturas, 6/6 itens ao centavo (`evidence/homologacao/RELATORIO.md`); F-01 (critério do PDF) corrigido no quickstart
 - [ ] T028 Linha do `docs/token-ledger.md` com o custo real da implementação; marcar a FT-13 como entregue em `docs/homologacao/tecnica/familias-e-backlog.md`; push + PR para `develop` (merge do dono)
 
 ---
