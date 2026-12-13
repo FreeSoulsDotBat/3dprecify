@@ -105,7 +105,7 @@ describe("016/PR-F — a curadoria desta fatia no artefato servido", () => {
         });
     });
 
-    describe("Shopee — a banda partida em R$ 8 (US18) e o perfil (US17)", () => {
+    describe("Shopee — a banda partida em R$ 9 (US18, FONTE-002) e o perfil (US17)", () => {
         const shopee = mk("SHOPEE");
         const catchAll = shopee.entries.find((e) => e.determinants === null)!;
         const cpf = shopee.entries.find(
@@ -117,18 +117,18 @@ describe("016/PR-F — a curadoria desta fatia no artefato servido", () => {
             expect(shopee.determinantsSchema).toEqual({ sellerProfile: ["CPF_ALTO_VOLUME"] });
         });
 
-        it("a banda [0,80) virou [0,8) com a regra + [8,80) com os R$ 4 constantes", () => {
+        it("as bandas de outubro: [0,9) com a regra + [9,80) com os R$ 4,50 constantes", () => {
             expect(catchAll.priceBands?.slice(0, 2)).toEqual([
                 {
                     minPrice: 0,
-                    maxPrice: 8,
+                    maxPrice: 9,
                     commissionPct: 20,
                     fixedFee: 0,
                     fixedFeeRule: { kind: "PCT_OF_PRICE", pct: 50 },
                 },
-                { minPrice: 8, maxPrice: 80, commissionPct: 20, fixedFee: 4 },
+                { minPrice: 9, maxPrice: 80, commissionPct: 20, fixedFee: 4.5 },
             ]);
-            // A comissão de 20% CONTINUA incidindo abaixo de R$ 8 — é a leitura verbatim do art. 26839
+            // A comissão de 20% CONTINUA incidindo abaixo de R$ 9 — é a leitura verbatim do art. 26839
             // (T057) e o oposto do que o OBTENCAO-DINAMICA §8 dizia ("50% sem fixo"), que estava errado.
             expect(catchAll.priceBands?.[0]?.commissionPct).toBe(20);
         });
@@ -142,16 +142,16 @@ describe("016/PR-F — a curadoria desta fatia no artefato servido", () => {
         });
 
         it("CPF alto volume = a tabela do catch-all com +R$ 3,00 no fixo de CADA banda", () => {
-            const acima8 = catchAll.priceBands!.filter((b) => b.minPrice >= 8);
-            expect(cpf.priceBands).toHaveLength(acima8.length);
+            const acima9 = catchAll.priceBands!.filter((b) => b.minPrice >= 9);
+            expect(cpf.priceBands).toHaveLength(acima9.length);
             cpf.priceBands!.forEach((b, i) => {
-                expect(b.commissionPct).toBe(acima8[i]!.commissionPct);
-                expect(b.fixedFee).toBe(acima8[i]!.fixedFee! + 3);
+                expect(b.commissionPct).toBe(acima9[i]!.commissionPct);
+                expect(b.fixedFee).toBe(acima9[i]!.fixedFee! + 3);
             });
         });
 
-        it("as bandas do CPF começam em R$ 12 e NÃO herdam a partição de R$ 8 (§9.5)", () => {
-            // A tabela + R$ 3 daria R$ 7,00 de taxa num item de R$ 9, e a fonte publica R$ 6,00 num de
+        it("as bandas do CPF começam em R$ 12 e NÃO herdam a partição de R$ 9 (§9.5)", () => {
+            // A tabela + R$ 3 daria R$ 7,50 de taxa num item de R$ 9, e a fonte publica R$ 6,00 num de
             // R$ 8 — a regressiva existe e a fórmula NÃO é publicada. Precificar ali mentiria sob selo.
             expect(cpf.priceBands?.[0]?.minPrice).toBe(12);
             expect(cpf.priceBands?.some((b) => b.fixedFeeRule != null)).toBe(false);

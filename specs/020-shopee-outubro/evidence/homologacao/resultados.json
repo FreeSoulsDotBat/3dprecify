@@ -1,0 +1,322 @@
+{
+    "started": "2026-12-12T22:19:27.957Z",
+    "A_conta": "homolog020-a-1797113968304@…",
+    "A6_marco": {
+        "amazon": {
+            "ok": true,
+            "ms": 3,
+            "text": "Amazon · Profissional Preço para anunciar R$ 28,52 Recebido líquido R$ 24,24"
+        },
+        "amazonSeal": "Comissão Tabela de comissões da Amazon — Outros (comissão sobre base que inclui frete) atualizada em 07/08/2026 categoria não informada — usando a maior alíquota da tabela pode estar desatualizada Ver fonte",
+        "ml": "Mercado Livre · Clássico Informe a comissão do marketplace para ver os preços.",
+        "mlSeal": "sem referência — informe as taxas"
+    },
+    "A6_slots_apos_remover": 1,
+    "A1_marco_CNPJ": {
+        "primeiraLeitura": "Shopee Preço para anunciar R$ 35,30 Recebido líquido R$ 24,24",
+        "esperado": "R$ 35,30",
+        "ok": true,
+        "ms": 3,
+        "text": "Shopee Preço para anunciar R$ 35,30 Recebido líquido R$ 24,24",
+        "hits": ["marco:2026-08-07.0", "marco:2026-08-07.0"]
+    },
+    "A3_selo_marco": "Comissão Central de Educação do Vendedor Shopee — Política de Comissão 2026, vendedor CNPJ (e CPF com menos de 450 pedidos/90 dias) atualizada em 06/08/2026 pode estar desatualizada Ver fonte",
+    "A1_marco_CPF450": {
+        "esperado": "R$ 39,05",
+        "ok": true,
+        "ms": 3,
+        "text": "Shopee Preço para anunciar R$ 39,05 Recebido líquido R$ 24,24"
+    },
+    "A5_payload_antes": {
+        "url": "http://localhost:8100/api/v1/history?clientSnapshotId=525ce277-16d3-414f-b5c8-c2079fe63067",
+        "sha256": "4b226899724fbaa9c50c1c24d15d74dbb84f741325353770cbfa4f1c8b8f367d"
+    },
+    "A5_detalhe_antes_trecho": "ORÇAMENTOS O que você cotou, com a data. Os valores ficam congelados como estavam no dia. Novo orçamento Buscar por rótulo Tudo 30 dias 90 dias Período… Cálculo avulso Cotado em 12/12/2026 · Peça única Valor cotado R$ 24,24 preço de varejo Cotado em 12/12/2026 às 19:20 Valor cotado R$ 24,24 preço de varejo Editar rótulo Excluir Valores congelados em 12/12/2026 DETALHAMENTO Material R$ 10,00 Energia R$ 0,60 Máquina R$ 5,56 Falha / perdas R$ 0,00 Acabamento R$ 0,00 Mão de obra R$ 0,00 Custo total R$ 16,16 PREÇOS POR MARKETPLACE Shopee Preço para anunciar · Varejo R$ 35,30 Recebido líquido · Vare",
+    "A5_export_antes": {
+        "pdf": {
+            "bytes": 1888,
+            "sha256": "8c9bff3796c7a2c78a80f40c4940ca352e7e8aa3e7c0e35f99ea16e8bcbd2631",
+            "creationDate": "D:20261212192003-03'00'"
+        },
+        "csv": {
+            "bytes": 114,
+            "sha256": "964bc9b949577d5247dcc06cec36706f673ea2d7b909a90c3aa898319375b388"
+        }
+    },
+    "B1_outubro_CNPJ_reaberta": {
+        "primeiraLeitura": "Shopee Preço para anunciar R$ 35,93 Recebido líquido R$ 24,24",
+        "esperado": "R$ 35,93",
+        "ok": true,
+        "ms": 10,
+        "text": "Shopee Preço para anunciar R$ 35,93 Recebido líquido R$ 24,24",
+        "intencao": {
+            "marketplace": "SHOPEE",
+            "perfil": "CNPJ"
+        },
+        "hits": [
+            "marco:2026-08-07.0",
+            "marco:2026-08-07.0",
+            "marco:2026-08-07.0",
+            "outubro:2026-12-12.0"
+        ]
+    },
+    "B3_selo_outubro": "Comissão Central de Educação do Vendedor Shopee — Política de Comissão 2026, vendedor CNPJ (e CPF com menos de 450 pedidos/90 dias) atualizada em 12/12/2026 Ver fonte",
+    "B1_outubro_CPF450_reaberta": {
+        "esperado": "R$ 39,68",
+        "ok": true,
+        "ms": 2,
+        "text": "Shopee Preço para anunciar R$ 39,68 Recebido líquido R$ 24,24",
+        "intencao": {
+            "perfil": "CPF",
+            "volume": "SIM"
+        }
+    },
+    "B5_payload_depois": {
+        "url": "http://localhost:8100/api/v1/history?clientSnapshotId=525ce277-16d3-414f-b5c8-c2079fe63067",
+        "sha256": "4b226899724fbaa9c50c1c24d15d74dbb84f741325353770cbfa4f1c8b8f367d",
+        "identico": true
+    },
+    "B5_detalhe_depois_trecho": "ORÇAMENTOS O que você cotou, com a data. Os valores ficam congelados como estavam no dia. Novo orçamento Buscar por rótulo Tudo 30 dias 90 dias Período… Cálculo avulso Cotado em 12/12/2026 · Peça única Valor cotado R$ 24,24 preço de varejo Cotado em 12/12/2026 às 19:20 Valor cotado R$ 24,24 preço de varejo Editar rótulo Excluir Valores congelados em 12/12/2026 DETALHAMENTO Material R$ 10,00 Energia R$ 0,60 Máquina R$ 5,56 Falha / perdas R$ 0,00 Acabamento R$ 0,00 Mão de obra R$ 0,00 Custo total R$ 16,16 PREÇOS POR MARKETPLACE Shopee Preço para anunciar · Varejo R$ 35,30 Recebido líquido · Vare",
+    "B5_detalhe_mostra_35_30": true,
+    "B5_detalhe_mostra_35_93": false,
+    "B5_export_depois": {
+        "pdf": {
+            "bytes": 1888,
+            "sha256": "4ac7a1981b73b275fa1c9b094f02052c4bc94c2c09d87d8c8974b37d502668b3",
+            "creationDate": "D:20261212192008-03'00'"
+        },
+        "csv": {
+            "bytes": 114,
+            "sha256": "964bc9b949577d5247dcc06cec36706f673ea2d7b909a90c3aa898319375b388"
+        },
+        "csvIdentico": true,
+        "pdfIdentico": false
+    },
+    "B5_csv_texto": "label,kind,deviceQuotedAt,headlineBasis,headlineTotal\n,SINGLE,2026-12-12T19:20:02.209000-03:00,PRECO_VAREJO,24.24\n",
+    "C6_outubro": {
+        "amazon": {
+            "ok": true,
+            "ms": 60,
+            "text": "Amazon · Profissional Preço para anunciar R$ 28,52 Recebido líquido R$ 24,24"
+        },
+        "amazonSeal": "Comissão Tabela de comissões da Amazon — Outros (comissão sobre base que inclui frete) atualizada em 07/08/2026 categoria não informada — usando a maior alíquota da tabela pode estar desatualizada Ver fonte",
+        "ml": "Mercado Livre · Clássico Informe a comissão do marketplace para ver os preços.",
+        "mlSeal": "sem referência — informe as taxas",
+        "hits": ["outubro:2026-12-12.0", "outubro:2026-12-12.0"]
+    },
+    "C2_faixas": [
+        {
+            "rolo": "355,00",
+            "anuncioEsperado": "R$ 50,00",
+            "liquidoEsperado": "R$ 35,50",
+            "ok": true,
+            "texto": "Shopee Preço para anunciar R$ 50,00 Recebido líquido R$ 35,50",
+            "placeholders": [
+                {
+                    "label": "Comissão opcional",
+                    "ph": "20",
+                    "v": ""
+                },
+                {
+                    "label": "Taxa fixa opcional",
+                    "ph": "4,50",
+                    "v": ""
+                },
+                {
+                    "label": "Frete opcional",
+                    "ph": "0,00",
+                    "v": ""
+                }
+            ]
+        },
+        {
+            "rolo": "25,50",
+            "anuncioEsperado": "R$ 8,50",
+            "liquidoEsperado": "R$ 2,55",
+            "ok": true,
+            "texto": "Shopee Preço para anunciar R$ 8,50 Recebido líquido R$ 2,55",
+            "placeholders": [
+                {
+                    "label": "Comissão opcional",
+                    "ph": "20",
+                    "v": ""
+                },
+                {
+                    "label": "Taxa fixa opcional",
+                    "ph": "4,25",
+                    "v": ""
+                },
+                {
+                    "label": "Frete opcional",
+                    "ph": "0,00",
+                    "v": ""
+                }
+            ]
+        },
+        {
+            "rolo": "27,00",
+            "anuncioEsperado": "R$ 9,00",
+            "liquidoEsperado": "R$ 2,70",
+            "ok": true,
+            "texto": "Shopee Preço para anunciar R$ 9,00 Recebido líquido R$ 2,70",
+            "placeholders": [
+                {
+                    "label": "Comissão opcional",
+                    "ph": "20",
+                    "v": ""
+                },
+                {
+                    "label": "Taxa fixa opcional",
+                    "ph": "4,50",
+                    "v": ""
+                },
+                {
+                    "label": "Frete opcional",
+                    "ph": "0,00",
+                    "v": ""
+                }
+            ]
+        },
+        {
+            "rolo": "325,00 CPF>450",
+            "anuncioEsperado": "R$ 50,00",
+            "liquidoEsperado": "R$ 32,50",
+            "ok": true,
+            "texto": "Shopee Preço para anunciar R$ 50,00 Recebido líquido R$ 32,50",
+            "placeholders": [
+                {
+                    "label": "Comissão opcional",
+                    "ph": "20",
+                    "v": ""
+                },
+                {
+                    "label": "Taxa fixa opcional",
+                    "ph": "7,50",
+                    "v": ""
+                },
+                {
+                    "label": "Frete opcional",
+                    "ph": "0,00",
+                    "v": ""
+                }
+            ]
+        }
+    ],
+    "D4_aviso": {
+        "360": {
+            "geom": {
+                "box": {
+                    "left": 37,
+                    "right": 323,
+                    "top": 191.5625,
+                    "bottom": 607.5625,
+                    "width": 286,
+                    "height": 416
+                },
+                "viewport": {
+                    "w": 360,
+                    "h": 800
+                },
+                "dentroDoViewportX": true,
+                "cabeNoViewportY": true,
+                "clipped": [],
+                "oclusao": {
+                    "amostras": 25,
+                    "ocluidas": []
+                },
+                "pagina": {
+                    "scrollW": 360,
+                    "clientW": 360,
+                    "scrollH": 5061,
+                    "clientH": 800
+                },
+                "texto": "A Shopee não publica a fórmula completa desta taxa\n\nPara vendedores CPF com mais de 450 pedidos nos últimos 90 dias, a taxa por item da Shopee é regressiva abaixo de R$ 12,00, e a fórmula não é publicada. O único exemplo está no artigo da Shopee sobre a comissão de vendedores CPF (lido em 12/12/2026): “um produto de R$10 tem uma taxa de R$6,50, enquanto um de R$8 terá taxa de R$6”. Sem a fórmula completa, não aplicamos nenhuma estimativa — informe a taxa manualmente se precisar calcular este preço."
+            },
+            "pagina": {
+                "scrollW": 360,
+                "clientW": 360,
+                "scrollH": 5061,
+                "clientH": 800,
+                "innerW": 360,
+                "innerH": 800
+            },
+            "preco": "Shopee Sem tarifa publicada para a faixa de preço deste anúncio — informe a comissão do marketplace para precificar.",
+            "vizinhoCPFmenos450": {
+                "avisos": 0,
+                "preco": "Shopee Preço para anunciar R$ 3,33 Recebido líquido R$ 1,00"
+            },
+            "paginaVizinho": {
+                "scrollW": 360,
+                "clientW": 360,
+                "scrollH": 4996,
+                "clientH": 800,
+                "innerW": 360,
+                "innerH": 800
+            }
+        },
+        "1280": {
+            "geom": {
+                "box": {
+                    "left": 621,
+                    "right": 883,
+                    "top": 220.734375,
+                    "bottom": 678.734375,
+                    "width": 262,
+                    "height": 458
+                },
+                "viewport": {
+                    "w": 1280,
+                    "h": 900
+                },
+                "dentroDoViewportX": true,
+                "cabeNoViewportY": true,
+                "clipped": [],
+                "oclusao": {
+                    "amostras": 25,
+                    "ocluidas": []
+                },
+                "pagina": {
+                    "scrollW": 1280,
+                    "clientW": 1280,
+                    "scrollH": 3380,
+                    "clientH": 900
+                },
+                "texto": "A Shopee não publica a fórmula completa desta taxa\n\nPara vendedores CPF com mais de 450 pedidos nos últimos 90 dias, a taxa por item da Shopee é regressiva abaixo de R$ 12,00, e a fórmula não é publicada. O único exemplo está no artigo da Shopee sobre a comissão de vendedores CPF (lido em 12/12/2026): “um produto de R$10 tem uma taxa de R$6,50, enquanto um de R$8 terá taxa de R$6”. Sem a fórmula completa, não aplicamos nenhuma estimativa — informe a taxa manualmente se precisar calcular este preço."
+            },
+            "pagina": {
+                "scrollW": 1280,
+                "clientW": 1280,
+                "scrollH": 3380,
+                "clientH": 900,
+                "innerW": 1280,
+                "innerH": 900
+            },
+            "preco": "Shopee Sem tarifa publicada para a faixa de preço deste anúncio — informe a comissão do marketplace para precificar.",
+            "vizinhoCPFmenos450": {
+                "avisos": 0,
+                "preco": "Shopee Preço para anunciar R$ 3,33 Recebido líquido R$ 1,00"
+            },
+            "paginaVizinho": {
+                "scrollW": 1280,
+                "clientW": 1280,
+                "scrollH": 3417,
+                "clientH": 900,
+                "innerW": 1280,
+                "innerH": 900
+            }
+        }
+    },
+    "console_errors": [
+        "A: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "A: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "A: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "C: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "C: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "C: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "D360: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "D360: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "D1280: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "D1280: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "D1280: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ]
+}

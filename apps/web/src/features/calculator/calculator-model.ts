@@ -85,7 +85,7 @@ export interface ChannelSlotOutcome {
      *  a flat reference needs no such caveat, and showing it there would be noise, not honesty. */
     appliedFeesFromBand: boolean;
     /** 016/PR-F homologação (A1) — the `fixedFeeRule.pct` `appliedFees.fixedFee` was RESOLVED from
-     *  (Shopee "50% do preço" abaixo de R$ 8), or `null` for a plain constant fee. The UI appends an
+     *  (Shopee "50% do preço" abaixo de R$ 9), or `null` for a plain constant fee. The UI appends an
      *  honest "(= {pct}% do preço)" suffix so the number is never read as a flat fee that happens not
      *  to move. */
     appliedFixedFeeRulePct: number | null;

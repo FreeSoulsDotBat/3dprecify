@@ -247,7 +247,7 @@ export function entryToChannelFees(entry: FeeEntry): ResolvedChannelFees {
                   // abaixo, e ADR-0027 §5 nomeia ESTE como o risco real da mudança: não é errar a
                   // aritmética (linear, testada em três regimes), é um trajeto PERDER o campo e degradar
                   // em silêncio para a constante antiga. Aqui isso trocaria "metade do preço abaixo de
-                  // R$ 8" pelo R$ 4,00 da faixa de cima — e o padrão justificaria o número errado.
+                  // R$ 9" pelo R$ 4,50 da faixa de cima — e o padrão justificaria o número errado.
                   ...(b.fixedFeeRule ? { fixedFeeRule: b.fixedFeeRule } : {}),
               }))
             : undefined,

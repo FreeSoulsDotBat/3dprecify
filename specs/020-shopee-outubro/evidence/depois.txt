@@ -1,0 +1,181 @@
+# 020 — evidência DEPOIS da mudança de dado
+# medido em 2026-12-12 sobre HEAD 3375d67
+
+## T018 — script de seções do quickstart §3
+# backend/app/data/catalog.json (develop → working tree)
+AMAZON IDÊNTICA
+MERCADO_LIVRE IDÊNTICA
+SHOPEE.determinantsSchema IDÊNTICO
+SHOPEE.feeAxes IDÊNTICO
+SHOPEE.optionalSurcharges IDÊNTICO
+SHOPEE.freightSubsidyInfo IDÊNTICO
+# apps/web/src/shared/fee-catalog/seed.data.json (develop → working tree)
+AMAZON IDÊNTICA
+MERCADO_LIVRE IDÊNTICA
+SHOPEE.determinantsSchema IDÊNTICO
+SHOPEE.feeAxes IDÊNTICO
+SHOPEE.optionalSurcharges IDÊNTICO
+SHOPEE.freightSubsidyInfo IDÊNTICO
+
+## T018 — hashes (mesmo script do antes.txt)
+backend/app/data/catalog.json arquivo sha256=0eff07c42d0ff6231debe7f9c7e713978fcb6d3a7d08bcc0aed4710568c5e8c7
+backend/app/data/catalog.json catalogVersion=2026-12-12.0 generatedAt=2026-12-12T00:00:00.000Z
+backend/app/data/catalog.json AMAZON secao sha256=f546e2e706b56532c7fd3cb53cbca7fb5abea1f344ffccaf31f069334b074875
+backend/app/data/catalog.json MERCADO_LIVRE secao sha256=28da292a1c77b9066cddeb03df5b1d12e554db8932c9a5c5faf498106f49ebd8
+backend/app/data/catalog.json SHOPEE secao sha256=7438b3a0ca6ac230e575f7da676f900aa0b532262d85dcdc8691b71654bd8790
+backend/app/data/catalog.json SHOPEE.determinantsSchema sha256=89ae6b0bb4cec1a4da93931381f37d2dac66f7cc7485ef3ee19255149be873a4
+backend/app/data/catalog.json SHOPEE.feeAxes sha256=061859980b9fc89abdeceaf3ebc1a397cda52ec6d12ef901159e54316a404959
+backend/app/data/catalog.json SHOPEE.optionalSurcharges sha256=ab447397b7e8705b1e657d41ced2d89f1f25865d3216fd7d1ed64f3432c21edd
+backend/app/data/catalog.json SHOPEE.freightSubsidyInfo sha256=abc51ddac2e350a42261a474e5c0e8cbfe4fe3a0f0a71cd201096c9502e4d31b
+apps/web/src/shared/fee-catalog/seed.data.json arquivo sha256=d9e76a9808785da55f9ee97ab1ae3879dbde2396d43ec0af99c01b2594b05197
+apps/web/src/shared/fee-catalog/seed.data.json catalogVersion=2026-12-12.0 generatedAt=2026-12-12T00:00:00.000Z
+apps/web/src/shared/fee-catalog/seed.data.json AMAZON secao sha256=e816333f89d0d147a00c73102a66daf47c0968735cf5c21abf5b0ea22cb31565
+apps/web/src/shared/fee-catalog/seed.data.json MERCADO_LIVRE secao sha256=28da292a1c77b9066cddeb03df5b1d12e554db8932c9a5c5faf498106f49ebd8
+apps/web/src/shared/fee-catalog/seed.data.json SHOPEE secao sha256=7438b3a0ca6ac230e575f7da676f900aa0b532262d85dcdc8691b71654bd8790
+apps/web/src/shared/fee-catalog/seed.data.json SHOPEE.determinantsSchema sha256=89ae6b0bb4cec1a4da93931381f37d2dac66f7cc7485ef3ee19255149be873a4
+apps/web/src/shared/fee-catalog/seed.data.json SHOPEE.feeAxes sha256=061859980b9fc89abdeceaf3ebc1a397cda52ec6d12ef901159e54316a404959
+apps/web/src/shared/fee-catalog/seed.data.json SHOPEE.optionalSurcharges sha256=ab447397b7e8705b1e657d41ced2d89f1f25865d3216fd7d1ed64f3432c21edd
+apps/web/src/shared/fee-catalog/seed.data.json SHOPEE.freightSubsidyInfo sha256=abc51ddac2e350a42261a474e5c0e8cbfe4fe3a0f0a71cd201096c9502e4d31b
+
+Comparação com antes.txt: AMAZON e MERCADO_LIVRE (servido e semente) e SHOPEE.{determinantsSchema,feeAxes,optionalSurcharges,freightSubsidyInfo} com SHA-256 IGUAL; a seção SHOPEE inteira mudou (esperado) e é idêntica entre servido e semente.
+
+## T019 — diffs de escopo (git diff develop --stat)
+packages/pricing-core: VAZIO
+backend/app/api: VAZIO
+backend/app/models: VAZIO
+backend/alembic: VAZIO
+contracts: VAZIO
+apps/web/src/entities: VAZIO
+apps/web/tests/homologacao: VAZIO
+specs/005-*: VAZIO
+specs/017-*: VAZIO
+docs/adr: VAZIO
+packages/fee-ingest:
+  -const EXCECOES_DATADAS = [
+  +const EXCECOES_DATADAS: string[] = [
+  -    "apps/web/src/features/calculator/calculator-model.test.ts",
+  -    "apps/web/src/features/calculator/fee-prefill.test.ts",
+
+Arquivos tocados no ramo (develop..HEAD):
+ 38 files changed, 3245 insertions(+), 462 deletions(-)
+  .specify/feature.json
+  apps/web/src/features/calculator/calculator-model.artifact.test.ts
+  apps/web/src/features/calculator/calculator-model.test.ts
+  apps/web/src/features/calculator/calculator-model.ts
+  apps/web/src/features/calculator/fee-prefill.artifact.test.ts
+  apps/web/src/features/calculator/fee-prefill.test.ts
+  apps/web/src/features/calculator/fee-prefill.ts
+  apps/web/src/features/calculator/shopee-outubro.artifact.test.ts
+  apps/web/src/shared/fee-catalog/fee-catalog.artifact.test.ts
+  apps/web/src/shared/fee-catalog/seed.data.json
+  apps/web/src/shared/fee-catalog/seed.ts
+  apps/web/src/shared/i18n/messages/calculator.pt-br.ts
+  apps/web/tests/e2e/shopee-profile-volumoso.spec.ts
+  backend/app/data/catalog.json
+  docs/fontes-verbatim.md
+  docs/fontes/shopee-26839-2026-12-12/SHA256SUMS
+  docs/fontes/shopee-26839-2026-12-12/art-18483.png
+  docs/fontes/shopee-26839-2026-12-12/art-18483.txt
+  docs/fontes/shopee-26839-2026-12-12/art-18484.png
+  docs/fontes/shopee-26839-2026-12-12/art-18484.txt
+  docs/fontes/shopee-26839-2026-12-12/art-23431.txt
+  docs/fontes/shopee-26839-2026-12-12/art-26839-tabela-cnpj.png
+  docs/fontes/shopee-26839-2026-12-12/art-26839-tabela-cpf.png
+  docs/fontes/shopee-26839-2026-12-12/art-26839.txt
+  docs/product/020-shopee-outubro-brief.md
+  docs/token-ledger.md
+  packages/fee-ingest/src/catalog-artifact.artifact.test.ts
+  specs/016-correcao-homologacao/spec.md
+  specs/020-shopee-outubro/checklists/money-data.md
+  specs/020-shopee-outubro/checklists/requirements.md
+  specs/020-shopee-outubro/contracts/README.md
+  specs/020-shopee-outubro/data-model.md
+  specs/020-shopee-outubro/evidence/antes.txt
+  specs/020-shopee-outubro/plan.md
+  specs/020-shopee-outubro/quickstart.md
+  specs/020-shopee-outubro/research.md
+  specs/020-shopee-outubro/spec.md
+  specs/020-shopee-outubro/tasks.md
+
+## T020 — os existentes que devem continuar verdes SEM edição
+vitest (12 arquivos, 136 testes): 135 verdes, 1 VERMELHO —
+  apps/web/src/shared/fee-catalog/use-fee-catalog.test.ts
+    › freshest — resolution precedence › prefers the higher catalogVersion regardless of argument order
+  Causa: o teste fabrica a versão "mais nova" com a LITERAL "2026-08-20.0" (`newer`, linha 24) e
+  assume que a semente é mais velha que ela. Com a semente em 2026-12-12.0, `newer` virou a mais
+  velha. Defeito latente do teste (a classe de literal de versão do ADR-0029), não do código:
+  `freshest` está correto. NÃO editado nesta fatia (fora da lista de arquivos do plano) —
+  reportado ao coordenador. Os outros 11 arquivos verdes: seed-projection, artifact-fixed-point
+  (Amazon ponto fixo), catalog-artifact (meta-guarda + cobertura de bandas), slice, slice-exhaustive,
+  band-dominance (a tabela publicada NOVA, sem edição), freight-declared, frozen-payload,
+  voucher-legacy-payload, use-fee-catalog-latch, copy-honesty.
+backend/tests/test_fee_catalog.py: 6 passed.
+
+## T021 — varredura SC-006 (escopo de research R7)
+Padrão: R\$ ?8\b|R\$ ?8,00|R\$ ?4,00|R\$ ?7,00|\+ R\$ ?4\b|\+ R\$ ?7\b em specs/**/spec.md (sem 020).
+IN, todos tratados:
+  016 FR-927 (:640–642)  → valores riscados (~~R$ 8~~) ao lado do novo + Clarification 2026-12-12
+  016 SC-909 (:695)      → ~~R$ 8~~ **R$ 9** (Clarification 2026-12-12)
+  016 US18 (:515–523)    → sob a linha "Números de 01/10/2026 (Clarification 2026-12-12)" (:508–509)
+OUT (histórico por natureza, R7):
+  016 :41, :43           → Clarification de 2026-08-05 (registro datado)
+  016 :79–89             → a própria Clarification 2026-12-12 (cita o antigo como antigo)
+  016 :497 US17-AC1      → é o exemplo regressivo "R$ 8 → R$ 6,00" (ainda publicado, 18484), não o
+                           limiar; a atribuição 26839→18484 está na Clarification 2026-12-12
+  016 :741, :762         → "fora de escopo" / pergunta resolvida (registro)
+  005 :161               → tabela de fontes datada "Effective 01/03/2026"
+  005 :319               → vetor ilustrativo SC-101 (não tarifa vigente)
+  017 :198–200 US5-AC2   → âncoras do leitor futuro (M3), R8 opção A
+Resultado: nenhum requisito vivo cita R$ 8 ou R$ 4,00 como valor atual da Shopee.
+
+## T022/T023 — o aviso da regressiva (US4/FR-011)
+T022 VERMELHO antes do texto mudar: shopee-warnings.test.tsx 12 testes — 1 falha
+  (020/US4: "Expected element to have text content: artigo da Shopee sobre a comissão de
+  vendedores CPF"), 11 passam (os dois pontos verbatim e "450 pedidos" já estavam no texto antigo).
+T023 VERDE depois: shopee-warnings.test.tsx + copy-honesty.test.ts — 15/15.
+Texto antigo ainda presente só em docs/design/prompts/inferidos/** (OUT por R7, histórico).
+
+## T024 — pnpm gate:all  → VERMELHO por 1 teste (o mesmo do T020)
+gate:fe: format:check ✓ · eslint ✓ · depcruise ✓ (698 módulos, 0 violações) · typecheck ✓ (4 pacotes)
+  · vitest --coverage: 2197/2198 — falha só use-fee-catalog.test.ts › freshest "prefers the higher
+  catalogVersion…" (literal "2026-08-20.0", ver T020). Por isso o `&&` não chegou ao gate:be.
+Rodados à parte para medir o resto:
+  - vitest --coverage com SÓ esse teste excluído por nome: 192 arquivos, 2197 passed | 1 skipped;
+    All files 90,05% stmts / 86,09% branches / 88,18% funcs / 91,41% lines — limiares OK (exit 0).
+  - pnpm gate:be: ruff ✓ · ruff format ✓ · basedpyright 0 erros · pytest 643 passed, 1 skipped,
+    cobertura 85,21% (mín. 82%) · import-linter 6 contratos mantidos (exit 0).
+(Docker respondeu 500 antes do gate; reiniciado o Docker Desktop, conforme a memória do projeto.)
+
+## T025 — e2e shopee-profile-volumoso (stack real; emulador de auth em 19099 via --config fora do repo)
+14 passed (chromium + mobile), 0 retry: catch-all R$ 35,93 · CPF > 450 R$ 39,68 com líquido 24,24 ·
+CNPJ = catch-all 35,93 · CPF < 450 = 35,93 sem aviso · aviso da regressiva com os dois pontos e
+"450 pedidos" · volumoso R$ 109,58 + líquido 24,24 · Amazon INDIVIDUAL. Nenhum servidor órfão depois.
+
+## T026 — o quickstart percorrido
+§0 pré-condição: packages/fee-ingest/artifacts ausente, 0 *.verdict.json ✓
+§1 dado: 10 valores, toda linha +/- em catalog.json :2, :4, :1889, :1898, :1901, :1927–1928,
+   :1941, :1967–1968 (dentro de :2–4 e :1882–1969) ✓
+§2 semente: 1º fee:build "SEM PR … vereditos lidos: 0" mudou a semente (os mesmos 10 valores);
+   2º run: `git diff --exit-code` limpo (ponto fixo) ✓
+§3 forma: pricing-core, entities, api, models, alembic, contracts VAZIOS; script de seções: 6×
+   IDÊNTICA/IDÊNTICO no servido e 6× na semente ✓ (T018/T019)
+§4 valores (todos PINADOS pelo teste rodado, nenhum ajustado; todos = calculado à mão):
+   taxa CNPJ 50→14,50 · 8,50→5,95 · 9→6,30 · 7→4,90 · 80/150/600→27,20/41,00/110,00 ·
+   CPF>450 50→17,50 · CPF>450 11→null · CPF<450 50/8,50→14,50/5,95 (servido E semente) ✓
+   ida e volta: 35,50→50 · 2,55→8,50 · 2,70→9,00 · 2,10→7,00 · 109→150 · 490→600 ·
+   CPF 32,50→50 · 52,80→71,63 ✓
+   re-baselines: base 1,50 → 5,00 em [0,9] ✓ · 41,33 → 57,29 em [9,80] fixo 4,5 ✓ ·
+   CPF base 10 → 21,88 fixo 7,5 ✓ · T046 Shopee 57,29 / 41,33 ✓ · e2e 35,93 / 39,68 / 109,58 / 24,24 ✓
+   mutação SC-005: março 35,30 → outubro 35,93; CPF+SIM 39,05 → 39,68; líquido 24,24; intenção igual ✓
+   gate:artifact, shopee-warnings, copy-honesty, repo-audit (11/11) verdes ✓
+§5 SC-006: ver T021 ✓
+§6 portão: gate:all VERMELHO por 1 teste fora do escopo (T024); e2e verde (T025)
+§7 homologação: NÃO feita aqui (T027, coordenador)
+§8 docs: FONTE-002 com "Onde isso vive no código" ✓; FONTE-001 itens 1–3 marcados, aspas
+   intocadas ✓; spec 016 "### Session 2026-12-12" ✓; sha256sum -c SHA256SUMS 8/8 OK (disco e blobs) ✓
+
+== T024 (loop principal, 2026-12-12) ==
+6º commit: use-fee-catalog.test.ts — `newer` derivado da semente (sequência + 1) nas duas asserções que tinham
+a literal "2026-08-20.0"; catalog-artifact.artifact.test.ts — o comentário de 6 linhas sobre a lista vazia virou
+uma linha datada. pnpm gate:all: exit 0 — front 2198 passed (2198); back 643 passed, 1 skipped; import-linter
+6 kept, 0 broken.

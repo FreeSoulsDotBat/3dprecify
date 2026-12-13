@@ -28,11 +28,11 @@ test.describe("Shopee seller profile + volumoso (premium)", () => {
         await slot.getByLabel(t.channels.marketplace, { exact: true }).selectOption("SHOPEE");
     });
 
-    test("sem resposta ao perfil: preço é o catch-all de hoje (R$ 35,30 varejo)", async ({
+    test("sem resposta ao perfil: preço é o catch-all de hoje (R$ 35,93 varejo)", async ({
         page,
     }) => {
         const price = page.getByTestId("channel-price").first();
-        await expect(price).toContainText("R$ 35,30");
+        await expect(price).toContainText("R$ 35,93");
     });
 
     test("CPF + mais de 450 pedidos: o anúncio sobe pelo R$ 3,00/banda publicado — o líquido NÃO muda", async ({
@@ -47,7 +47,7 @@ test.describe("Shopee seller profile + volumoso (premium)", () => {
             .selectOption({ label: t.channels.sellerProfile.highVolumeOptions.SIM });
 
         const price = page.getByTestId("channel-price").first();
-        // catch-all 35,30 → CPF_ALTO_VOLUME 39,05 (o fixo sobe R$ 3,00 e o gross-up multiplica por
+        // catch-all 35,93 → CPF_ALTO_VOLUME 39,68 (o fixo sobe R$ 3,00 e o gross-up multiplica por
         // 1/(1-20%) = 1,25 ⇒ +R$ 3,75 no anúncio); o líquido continua IGUAL entre os dois perfis (a
         // fonte publica o adicional já somado — o seller RECEBE o mesmo, o COMPRADOR paga a diferença).
         //
@@ -55,7 +55,7 @@ test.describe("Shopee seller profile + volumoso (premium)", () => {
         // "voucher co-financiado" saíam do bolso do vendedor por uma conta que a fonte não publica
         // (o subsídio é da Shopee). O ANÚNCIO não se move: frete nunca foi gross-upado. Re-baseline
         // RODADO com `grossUp` sobre o catálogo commitado, não estimado.
-        await expect(price).toContainText("R$ 39,05");
+        await expect(price).toContainText("R$ 39,68");
         await expect(price).toContainText("R$ 24,24");
     });
 
@@ -70,7 +70,7 @@ test.describe("Shopee seller profile + volumoso (premium)", () => {
         await expect(slot.getByLabel(t.channels.sellerProfile.highVolumeLabel)).toHaveCount(0);
 
         const price = page.getByTestId("channel-price").first();
-        await expect(price).toContainText("R$ 35,30");
+        await expect(price).toContainText("R$ 35,93");
     });
 
     test("CPF sem alto volume: a fonte diz que o adicional NÃO se aplica — catch-all, não a regressiva", async ({
@@ -85,7 +85,7 @@ test.describe("Shopee seller profile + volumoso (premium)", () => {
             .selectOption({ label: t.channels.sellerProfile.highVolumeOptions.NAO });
 
         const price = page.getByTestId("channel-price").first();
-        await expect(price).toContainText("R$ 35,30");
+        await expect(price).toContainText("R$ 35,93");
         await expect(page.getByTestId("shopee-regressive-fee-warning")).toHaveCount(0);
     });
 
@@ -142,7 +142,7 @@ test.describe("Shopee seller profile + volumoso (premium)", () => {
         await expect(slot.getByText(/o preço do anúncio sobe MAIS que isso/)).toBeVisible();
         await expect(slot.getByText(/somado inteiro nesta unidade/i)).toBeVisible();
 
-        // catch-all 35,30 → +volumoso 109,58 (o R$ 50 soma ao gross-up E é deduzido do líquido — a
+        // catch-all 35,93 → +volumoso 109,58 (o R$ 50 soma ao gross-up E é deduzido do líquido — a
         // conta é do motor, não desta tela). O anúncio é o MESMO de antes do hotfix 016/A2: o frete
         // nunca foi gross-upado, então tirar o voucher não moveu um dígito aqui. O que mudou é o
         // líquido, que era NEGATIVO (−R$ 5,76) e voltou a ser R$ 24,24 — era esse o achado A2.

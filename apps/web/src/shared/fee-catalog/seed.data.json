@@ -1,7 +1,7 @@
 {
-  "catalogVersion": "2026-08-07.0",
+  "catalogVersion": "2026-12-12.0",
   "schemaVersion": "1",
-  "generatedAt": "2026-08-07T00:00:00.000Z",
+  "generatedAt": "2026-12-12T00:00:00.000Z",
   "marketplaces": [
     {
       "marketplace": "MERCADO_LIVRE",
@@ -90,7 +90,7 @@
           "priceBands": [
             {
               "minPrice": 0,
-              "maxPrice": 8,
+              "maxPrice": 9,
               "commissionPct": 20,
               "fixedFee": 0,
               "fixedFeeRule": {
@@ -99,10 +99,10 @@
               }
             },
             {
-              "minPrice": 8,
+              "minPrice": 9,
               "maxPrice": 80,
               "commissionPct": 20,
-              "fixedFee": 4
+              "fixedFee": 4.5
             },
             {
               "minPrice": 80,
@@ -128,8 +128,8 @@
           },
           "source": "Central de Educação do Vendedor Shopee — Política de Comissão 2026, vendedor CNPJ (e CPF com menos de 450 pedidos/90 dias)",
           "sourceUrl": "https://seller.shopee.com.br/edu/article/26839",
-          "effectiveDate": "2026-03-01",
-          "lastReviewed": "2026-08-06"
+          "effectiveDate": "2026-10-01",
+          "lastReviewed": "2026-12-12"
         },
         {
           "determinants": {
@@ -142,7 +142,7 @@
               "minPrice": 12,
               "maxPrice": 80,
               "commissionPct": 20,
-              "fixedFee": 7
+              "fixedFee": 7.5
             },
             {
               "minPrice": 80,
@@ -168,8 +168,8 @@
           },
           "source": "Central de Educação do Vendedor Shopee — Política de Comissão 2026, vendedor CPF com mais de 450 pedidos em 90 dias (taxa adicional de R$ 3,00 por item)",
           "sourceUrl": "https://seller.shopee.com.br/edu/article/26839",
-          "effectiveDate": "2026-03-01",
-          "lastReviewed": "2026-08-06"
+          "effectiveDate": "2026-10-01",
+          "lastReviewed": "2026-12-12"
         }
       ]
     }
