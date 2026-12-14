@@ -227,7 +227,7 @@ Uma feature barata que depende de uma cara vai **depois** dela; esses casos est�
 
 | # | FT | Custo | Por que aqui |
 |---|---|---|---|
-| 1 | FT-13 Shopee de outubro | P | Exceção declarada ao desempate: o dono mandou "já" (ADR-0040 P12). Não tem ponto da homologação |
+| 1 | ~~FT-13 Shopee de outubro~~ **ENTREGUE** (PR #69, `0c49584`, 2026-12-13; CORREÇÃO DECLARADA até a segunda passada do dono) | P | Exceção declarada ao desempate: o dono mandou "já" (ADR-0040 P12). Não tem ponto da homologação |
 | 2 | FT-01 Gate e CI honestos | P | Destrava a FT-04, a FT-10 e a FT-26 (o Docker no gate); todo PR seguinte passa a ter prova |
 | 3 | FT-19 Sessão expirada | P | 3 OBRIGATÓRIA (TF-15c, 19f, 37a) |
 | 4 | FT-09 Logs que bloqueiam o deploy | P | 2 OBRIGATÓRIA, antes do deploy; abre o trilho do ADR-0038 |
