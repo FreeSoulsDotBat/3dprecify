@@ -123,18 +123,10 @@ jobs:
 
   # Single roll-up status for the convention-only merge gate (ADR-0001). Make THIS the required check.
   # @doc ADR-0042 §3 — só `success` conta; a regra vive em scripts/ci-verdict.mjs, vigiada por teste.
-  # TEMPORÁRIO (T047, 021): job sempre pulado, só para provar que o ci-pass fica vermelho com `skipped`.
-  sonda-pulada:
-    name: Sonda pulada (T047, temporária)
-    runs-on: ubuntu-latest
-    if: false
-    steps:
-      - run: echo nunca roda
-
   ci-pass:
     name: CI pass
     runs-on: ubuntu-latest
-    needs: [gate, build, contract-drift, e2e, docker, migration-guard, action-pins, secret-scan, sonda-pulada]
+    needs: [gate, build, contract-drift, e2e, docker, migration-guard, action-pins, secret-scan]
     if: always()
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
