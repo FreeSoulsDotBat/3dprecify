@@ -1,0 +1,91 @@
+..FFF                                                                    [100%]
+================================== FAILURES ===================================
+__________________ test_seed_grant_de_zero_hora_vence_agora ___________________
+
+migrated_db = 'postgresql+psycopg://test:test@localhost:4855/test'
+
+    def test_seed_grant_de_zero_hora_vence_agora(migrated_db: str) -> None:
+        """`expires_delta_h=0` quer dizer "vence agora" — não "ilimitado" (0 é falso em Python, e o
+        `if expires_delta_h` antigo o tratava como `None`). Só `None` é sem vencimento."""
+        import sqlalchemy as sa
+    
+        from tests.helpers import seed_grant
+    
+        seed_grant(migrated_db, "infra-zero-h", expires_delta_h=0)
+        seed_grant(migrated_db, "infra-sem-vencimento")
+        engine = sa.create_engine(migrated_db)
+        with engine.connect() as conn:
+            linhas = dict(
+                conn.execute(
+                    sa.text(
+                        "SELECT account_uid, expires_at FROM entitlement_grants"
+                        " WHERE account_uid IN ('infra-zero-h', 'infra-sem-vencimento')"
+                    )
+                ).all()
+            )
+        engine.dispose()
+>       assert linhas["infra-zero-h"] is not None
+E       assert None is not None
+
+tests\test_suite_infra.py:75: AssertionError
+---------------------------- Captured stderr setup ----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, e2 full schema
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, e3 boms + bom_lines
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, e4 snapshots (frozen document + immutability trigger)
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, e5 scenarios (mutable intent document — the deliberate opposite of an E4 snapshot)
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, e6 billing (the PSP mirror + the exactly-once inbox + the additive payment-grant extension)
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, 015/A9 ([F05-001] + [F07-001]) — a exclusão de conta ganha um caminho AUDITÁVEL, e o caminho
+destrutivo deixa de ser o único disponível.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, 016/US10 (ADR-0026) — pricing-core 4.0.0: `wasteGrams` DROPS from the schema.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, 019/PR-D (ADR-0033) — observação de preço, preço fixado pelo vendedor e unicidade de nome.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, 019/PR-E (ADR-0034 §2) — o orçamento enviado congela na tabela que já existe.
+_______________________ test_seed_grant_aceita_a_origem _______________________
+
+migrated_db = 'postgresql+psycopg://test:test@localhost:4855/test'
+
+    def test_seed_grant_aceita_a_origem(migrated_db: str) -> None:
+        import sqlalchemy as sa
+    
+        from tests.helpers import seed_grant
+    
+>       seed_grant(migrated_db, "infra-origem", source="payment")
+E       TypeError: seed_grant() got an unexpected keyword argument 'source'
+
+tests\test_suite_infra.py:84: TypeError
+____________________ test_client_nao_herda_p3d_do_terminal ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001C643AC6840>
+request = <FixtureRequest for <Function test_client_nao_herda_p3d_do_terminal>>
+
+    def test_client_nao_herda_p3d_do_terminal(
+        monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest
+    ) -> None:
+        """Um `P3D_*` exportado no terminal de quem roda a suíte não pode mudar o app do teste."""
+        monkeypatch.setenv("P3D_CORS_ORIGINS", '["https://herdado.example"]')
+        c = request.getfixturevalue("client")
+        resposta = c.options(
+            "/health",
+            headers={"Origin": "https://herdado.example", "Access-Control-Request-Method": "GET"},
+        )
+>       assert resposta.headers.get("access-control-allow-origin") != "https://herdado.example"
+E       AssertionError: assert 'https://herdado.example' != 'https://herdado.example'
+E        +  where 'https://herdado.example' = get('access-control-allow-origin')
+E        +    where get = Headers({'vary': 'Origin', 'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE', 'access-control-max-age': ...-control-allow-origin': 'https://herdado.example', 'content-length': '2', 'content-type': 'text/plain; charset=utf-8'}).get
+E        +      where Headers({'vary': 'Origin', 'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE', 'access-control-max-age': ...-control-allow-origin': 'https://herdado.example', 'content-length': '2', 'content-type': 'text/plain; charset=utf-8'}) = <Response [200 OK]>.headers
+
+tests\test_suite_infra.py:104: AssertionError
+---------------------------- Captured stdout call -----------------------------
+{"billing_configured": false, "app_env": "dev", "event": "billing_config_status", "level": "info", "ts": "2026-12-14T19:25:08.021327Z"}
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\projects\3dprecify\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_suite_infra.py::test_seed_grant_de_zero_hora_vence_agora - ...
+FAILED tests/test_suite_infra.py::test_seed_grant_aceita_a_origem - TypeError...
+FAILED tests/test_suite_infra.py::test_client_nao_herda_p3d_do_terminal - Ass...
+3 failed, 2 passed, 1 warning in 7.59s

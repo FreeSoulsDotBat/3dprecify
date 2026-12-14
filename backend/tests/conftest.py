@@ -1,4 +1,5 @@
 import asyncio
+import os
 import sys
 from collections.abc import Iterator
 from functools import lru_cache
@@ -21,10 +22,17 @@ if sys.platform == "win32":  # pragma: no cover - platform-specific
 
 
 @pytest.fixture
-def client() -> Iterator[TestClient]:
+def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
+    # @doc ADR-0042 §8 — o app do teste não herda `P3D_*` exportado no terminal de quem roda.
+    from app.settings import get_settings
+
+    for chave in [k for k in os.environ if k.startswith("P3D_")]:
+        monkeypatch.delenv(chave)
+    get_settings.cache_clear()
     app = create_app(Settings(app_env="dev"))
     with TestClient(app, raise_server_exceptions=False) as test_client:
         yield test_client
+    get_settings.cache_clear()
 
 
 # --- Infraestrutura dos testes de banco (E2, ADR-0013; pulo e modo gate: ADR-0042 §2) ------------

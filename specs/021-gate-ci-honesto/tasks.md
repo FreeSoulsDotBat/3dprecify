@@ -114,10 +114,10 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
   - mutação: um arquivo novo na pasta recebe o stub sem lista.
 
   Corrigir `docs/MAPA_DO_CODIGO.md:298`. `pnpm gate:all` verde → commit `refactor(testes): a cobrança numa pasta própria com o simulador por pasta (US8)`
-- [ ] T022 [US8] Em `backend/tests/test_suite_infra.py`, ver **vermelhos** e gravar:
+- [x] T022 [US8] Em `backend/tests/test_suite_infra.py`, ver **vermelhos** e gravar:
   - `seed_grant(..., expires_delta_h=0)` vence agora;
   - `client` com `P3D_APP_ENV=prod` exportado não herda.
-- [ ] T023 [US8] Ajustar a base:
+- [x] T023 [US8] Ajustar a base:
   - `backend/tests/helpers.py`: `if expires_delta_h is not None` e `source: str = "beta"`;
   - `backend/tests/conftest.py` `client`: `monkeypatch.delenv` de todo `P3D_*` e `get_settings.cache_clear()` antes e depois;
   - docstring do `migrated_db`: "até a última migração (`head`)".
