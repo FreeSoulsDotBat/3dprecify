@@ -206,17 +206,17 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 
 **Goal**: FR-020/021. **Independent Test**: quickstart §9.
 
-- [ ] T041 [US9] Ver **vermelho** e gravar: com o `graphify` fora do PATH, `pnpm graph:query x` dá o erro cru do shell
-- [ ] T042 [US9] Criar `scripts/graphify.mjs` conforme contracts §6: repassa os argumentos e o código de saída, ou sai 1 nomeando o `graphify` e apontando `docs/environments.md`. `package.json` `graph:update` e `graph:query` passam pelo wrapper. Acrescentar o caso "sem graphify" a `gate-scripts.test.ts`
-- [ ] T043 [US9] `scripts/graph-refresh.sh`: o conselho deixa de ser circular ("instale o graphify — veja docs/environments.md") e continua não bloqueando
-- [ ] T044 [US9] `docs/environments.md`, seção nova "Ferramentas locais":
+- [x] T041 [US9] Ver **vermelho** e gravar: com o `graphify` fora do PATH, `pnpm graph:query x` dá o erro cru do shell
+- [x] T042 [US9] Criar `scripts/graphify.mjs` conforme contracts §6: repassa os argumentos e o código de saída, ou sai 1 nomeando o `graphify` e apontando `docs/environments.md`. `package.json` `graph:update` e `graph:query` passam pelo wrapper. Acrescentar o caso "sem graphify" a `gate-scripts.test.ts`
+- [x] T043 [US9] `scripts/graph-refresh.sh`: o conselho deixa de ser circular ("instale o graphify — veja docs/environments.md") e continua não bloqueando
+- [x] T044 [US9] `docs/environments.md`, seção nova "Ferramentas locais":
   - Docker Desktop: o gate exige; como ligar; o que fazer quando ele trava;
   - graphify: `uv tool install graphifyy` + `graphify hook install`, citando o ADR-0014/0022 sem copiar.
-- [ ] T045 Em `docs/homologacao/tecnica/familias-e-backlog.md`, registrar as pendências nominais:
+- [x] T045 Em `docs/homologacao/tecnica/familias-e-backlog.md`, registrar as pendências nominais:
   - FT-10/FT-48 adotam a composta em `deploy.yml` e `fee-refresh.yml`;
   - FT-21 cuida do `backend/.env` herdado pelo `client`;
   - FT-10 lida com o detalhe do commit de merge do `pull_request`.
-- [ ] T046 [US9] `pnpm gate:all` verde → commit `fix(ferramentas): o graphify avisa e a instrução vive num lugar só (US9)`
+- [x] T046 [US9] `pnpm gate:all` verde → commit `fix(ferramentas): o graphify avisa e a instrução vive num lugar só (US9)`
 
 ---
 

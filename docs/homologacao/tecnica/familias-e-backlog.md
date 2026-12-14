@@ -455,3 +455,15 @@ pela regra do dono, a correção entra pela feature indicada, pelo Spec Kit.
 
 Já catalogado, não é achado novo: o log com `account_uid` cru, nomes digitados e `str(exc)`/parâmetros do SQL
 (`grant_writer.py`, `naming.py`, `observability.py`, engine sem `hide_parameters`) → **FT-09** (ADR-0038, TB-10e).
+
+## Pendências nominais deixadas pela FT-01 (021, 2026-12-14)
+
+A FT-01 criou a ação composta `.github/actions/preparar-ambiente` e deixou de fora, de propósito (ADR-0042 §Consequências),
+o que não é dela. Cada item tem dono:
+
+- **FT-10 e FT-48** adotam a ação composta em `deploy.yml` (`node-version: 24`, linha 82) e em `fee-refresh.yml`
+  (`node-version: 24`, linhas 62 e 108). Hoje esses dois workflows ainda digitam a versão do Node.
+- **FT-10** lida com o detalhe do commit de merge: o `pull_request` testa o commit de merge (`refs/pull/N/merge`) e
+  publica o status no SHA da ponta do PR. O "veredito por SHA exato" do deploy (TP-04b) precisa saber disso.
+- **FT-21** cuida do `backend/.env` herdado: a fixture `client` já não herda `P3D_*` do terminal, mas o
+  `Settings` ainda lê o `backend/.env` de quem roda (TB-06b, fonte única de configuração).

@@ -21,8 +21,8 @@
         "gate:all": "node scripts/check-docker.mjs && pnpm gate:fe && pnpm gate:be",
         "fee:build": "node packages/fee-ingest/src/build.mjs",
         "gate:artifact": "vitest run .artifact.test.",
-        "graph:update": "graphify update .",
-        "graph:query": "graphify query",
+        "graph:update": "node scripts/graphify.mjs update .",
+        "graph:query": "node scripts/graphify.mjs query",
         "prepare": "lefthook install"
     },
     "devDependencies": {

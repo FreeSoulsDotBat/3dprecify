@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { createServer, type Server } from "node:net";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -131,4 +131,35 @@ describe("scripts/ci-verdict.mjs", () => {
         const ausente = await rodar("ci-verdict.mjs", [], { NEEDS_JSON: undefined });
         expect(ausente.status).toBe(1);
     });
+});
+
+describe("scripts/graphify.mjs", () => {
+    it("sem o graphify: sai 1, nomeia a ferramenta e aponta o documento", async () => {
+        const vazio = mkdtempSync(join(tmpdir(), "sem-graphify-"));
+        temporarios.push(vazio);
+        const r = await rodar("graphify.mjs", ["query", "x"], { PATH: vazio });
+        expect(r.status).toBe(1);
+        expect(r.saida).toContain("graphify");
+        expect(r.saida).toContain("docs/environments.md");
+        // o comando de instalação vive só no documento
+        expect(r.saida).not.toContain("uv tool install");
+    });
+
+    it("com o graphify: repassa os argumentos e o código de saída", async () => {
+        const dir = mkdtempSync(join(tmpdir(), "com-graphify-"));
+        temporarios.push(dir);
+        const falso = join(dir, process.platform === "win32" ? "graphify.exe" : "graphify");
+        // Um `graphify` de mentira: o próprio node, que executa `-e` e devolve o código pedido.
+        if (process.platform === "win32") copyFileSync(process.execPath, falso);
+        else symlinkSync(process.execPath, falso);
+        const r = await rodar(
+            "graphify.mjs",
+            ["-e", "console.log('recebi', process.argv.length); process.exit(7)"],
+            {
+                PATH: dir,
+            },
+        );
+        expect(r.status).toBe(7);
+        expect(r.saida).toContain("recebi");
+    }, 30_000);
 });

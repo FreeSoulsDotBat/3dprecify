@@ -1,0 +1,9 @@
+
+ RUN  v4.1.9 D:/projects/3dprecify
+
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  16:59:39
+   Duration  2.98s (transform 42ms, setup 0ms, import 81ms, tests 2.71s, environment 0ms)
+
