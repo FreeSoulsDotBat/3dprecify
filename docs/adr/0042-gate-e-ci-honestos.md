@@ -111,6 +111,12 @@ suíte não é prova. O resto dos pontos é da mesma família, F-13 ("guarda que
   declaração da raiz era código morto. Com `1` em `apps/web/vitest.config.ts`, 1006 testes estouraram o tempo. Fica
   só a de `apps/web`, com o teto de 20 s: as páginas pesadas passam de 5 s sob a suíte completa com cobertura
   (medido em 2026-08-31), e 20 s não mascara um travamento de verdade. Evidência: `evidence/73` e `evidence/74`.
+- **Achado no push do T048 (2026-12-14):** a mesma medição mostra que os três pacotes (`pricing-core`, `fee-ingest`,
+  `repo-audit`) **nunca** tiveram os 20 s. Rodavam no padrão de 5 s, e a varredura de `band-convergence` (≈1,2 s
+  isolada) estourou os 5 s com a máquina carregada. **Decisão do dono: corrigir nesta fatia.** O número passa a viver
+  num lugar só, `vitest.shared.ts` (`TEMPO_LIMITE_TESTE_MS`), importado pela configuração de cada projeto. A raiz
+  continua sem `testTimeout`, porque não alcança os projetos. Prova por mutação: com o valor em 1 ms, os quatro projetos
+  ficam vermelhos (`evidence/75`); antes, o `pricing-core` ignorava a raiz e passava inteiro (`evidence/76`).
 
 ### §8 Base da suíte do servidor
 - **Os 10 arquivos de teste da cobrança** vão para `backend/tests/billing/` (com `git mv`). O conftest dessa pasta

@@ -12,7 +12,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
     test: {
         projects: ["packages/*", "apps/web"],
-        // @doc ADR-0042 §7 — sem `testTimeout` aqui: na v4 o projeto não herda da raiz; ele vive em apps/web.
+        // @doc ADR-0042 §7 — sem `testTimeout` aqui: na v4 o projeto não herda da raiz; cada projeto importa o de vitest.shared.ts.
         coverage: {
             provider: "v8",
             reporter: ["text", "json-summary"],

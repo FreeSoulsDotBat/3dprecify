@@ -227,6 +227,7 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
   - o `.nvmrc` com a versão exata local.
 
   Empurrar e gravar o link: o `ci-pass` fica **vermelho** nomeando `sonda-pulada (skipped)`, e o log do setup-node mostra a versão do `.nvmrc`. Gravar também que o `action-pins` imprime "os N arquivos parseiam" no modo CI (risco 4; recuo `PYTHON=` se não imprimir)
+- [x] T047a Achado no push do T048, corrigido por decisão do dono (2026-12-14): os pacotes rodavam no padrão de 5 s porque nunca herdaram o tempo-limite da raiz. Agora há um só `TEMPO_LIMITE_TESTE_MS` em `vitest.shared.ts`, importado por `apps/web` e pelos três pacotes. Mutação em `evidence/75`, estado anterior em `evidence/76`, decisão no ADR-0042 §7
 - [ ] T048 Reverter o T047 (commit `revert`). Com a autorização do dono para o push: execução **toda verde** (SC-009), link gravado
 
 ---

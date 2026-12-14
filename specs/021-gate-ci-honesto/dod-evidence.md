@@ -50,6 +50,7 @@ no `pnpm gate:all` com o Docker ligado.
 | Pins em ações | `uses: actions/checkout@v4` numa ação passava (EXIT 0), agora reprova (EXIT 1); ação sem `runs.using` reprova | `61-pins-acao-sem-sha-antes.txt` → `61-pins-acao-sem-sha.txt`, `61b-acao-sem-runs.txt` |
 | Modo CI sem PyYAML / sem python | EXIT 0 antes, EXIT 1 agora; local: AVISO e EXIT 0 | `50-*-antes.txt` → `51`, `53`; `52-local-sem-pyyaml.txt` |
 | `testTimeout` | raiz `1 ms`: 2218 passam (declaração morta); `apps/web` `1 ms`: 1006 estouram (declaração viva) | `73-raiz-1ms.txt`, `74-web-1ms.txt` |
+| `testTimeout` dos pacotes (achado no push do T048) | antes: com a raiz em `1 ms`, o `pricing-core` passa inteiro, porque roda no padrão de 5 s, e a varredura `band-convergence` estourou os 5 s sob carga. Depois: um só `TEMPO_LIMITE_TESTE_MS` em `vitest.shared.ts`; em `1 ms`, os 4 projetos ficam vermelhos (pricing-core 61, fee-ingest 37, repo-audit 26, web 1001) | `75-tempo-limite-1ms-todos.txt`, `76-pricing-core-antes.txt` |
 | `graphify` ausente | erro cru do `cmd` antes; agora EXIT 1 nomeando o `graphify` e o documento | `90-graph-sem-graphify-antes.txt` → `90-graph-sem-graphify.txt`, `91-graphify-caixa-preta.txt` |
 | `pnpm test` = `test:coverage` | 194 arquivos e 2218 testes nos dois | `71-pnpm-test.txt`, `72-test-coverage.txt` |
 
