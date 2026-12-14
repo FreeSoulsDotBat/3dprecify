@@ -1,6 +1,6 @@
 # DoD Evidence — 021 · Gate e CI honestos (FT-01)
 
-Status: **implementação local pronta; falta a prova real no CI (T047/T048) e a segunda passada do dono.** A fatia sai em
+Status: **pronta, com a prova real no CI feita (PR #70, T047/T048); falta só a segunda passada do dono.** A fatia sai em
 CORREÇÃO DECLARADA. Todas as saídas citadas estão em `specs/021-gate-ci-honesto/evidence/`. Cada commit abaixo passou
 no `pnpm gate:all` com o Docker ligado.
 
@@ -26,10 +26,10 @@ no `pnpm gate:all` com o Docker ligado.
 | SC-003 | Sem Docker, à mão: **0 ERROR**, EXIT 0 (189 passam, 456 pulados com "DOCKER INDISPONÍVEL"). Antes: 1 ERROR (`test_entitlement_gate.py:143`) | `00-entitlement-gate-sem-docker.txt`, `21-manual-sem-docker.txt` |
 | SC-004 | Modo gate com Docker ligado: **1** pulo, o E6-01 (`billing/test_billing_security.py`). `requires_db`: 0 ocorrências | `25-gate-skips.txt` |
 | SC-005 | Os 644 ids de antes são coletados todos (`24-sumiram.txt` vazio). Novos: só os testes da fatia (5 em `test_suite_infra.py`). Cobrança idêntica: 107 coletados, 106 passam, 1 pulado, antes e depois | `00-pytest-ids-antes.txt`, `24-*`, `00-cobranca-antes.txt`, `81-cobranca-depois.txt` |
-| SC-006 | `ci-verdict`: success 0, failure 1, cancelled 1, skipped 1 (nomeia `e2e (skipped)`), vazio 1, inválido 1. Regra de hoje dá 0 em `skipped` (vermelho-antes). **A execução real no CI é T047/T048, pendente** | `40-regra-de-hoje-skipped.txt`, `41-verdict-*.txt` |
+| SC-006 | `ci-verdict`: success 0, failure 1, cancelled 1, skipped 1 (nomeia `e2e (skipped)`), vazio 1, inválido 1. Regra de hoje dá 0 em `skipped` (vermelho-antes). **No CI real (T047, `8b5f377`):** "CI pass: VERMELHO — 1 de 9 não terminaram com sucesso: sonda-pulada (skipped)" (https://github.com/FreeSoulsDotBat/3dprecify/actions/runs/49406160098) | `40-regra-de-hoje-skipped.txt`, `41-verdict-*.txt` |
 | SC-007 | `node-version`/`python-version` no `ci.yml`: **0** (antes: 8); preparação em **1** lugar (a composta). W6/W7 vigiam | `62-um-lugar-so.txt`, `63-mut-node-version-no-ci.txt` |
 | SC-008 | Tabela abaixo | — |
-| SC-009 | **Pendente**: depende do push e do CI (T048) | — |
+| SC-009 | **Feito.** Execução final toda verde, 10/10, sobre `76eb03c` (revert do T047 + T047a): https://github.com/FreeSoulsDotBat/3dprecify/actions/runs/49412951217. Primeira execução (T005, `dd231c6`), também 10/10: https://github.com/FreeSoulsDotBat/3dprecify/actions/runs/49398825025 | CI: "CI pass: verde — as 8 verificações terminaram com sucesso" |
 
 ## Vermelho-antes e mutações (SC-008)
 
@@ -67,10 +67,15 @@ no `pnpm gate:all` com o Docker ligado.
 backend/alembic .github/workflows/{deploy,fee-refresh,auto-pr}.yml` está **vazio** (`A1-forma.txt`, 0 bytes). Em
 `apps/web` só `vitest.config.ts` muda (R7).
 
-## O que falta (coordenador e dono)
+## Provas que só o CI dava (T005, T047, T048)
 
-- T005, T047, T048: push, PR em rascunho e as duas execuções reais do CI (SC-006 real, SC-009, log do `setup-node` com a
-  versão do `.nvmrc`, `action-pins` imprimindo "ok - os N arquivos parseiam" no modo CI; recuo `PYTHON=` se não
-  imprimir).
-- T051: ledger, PR fora de rascunho, ADR-0042 para Accepted no merge.
+- **T005:** PR #70 em rascunho para `develop`. Primeira execução 10/10 verde (https://github.com/FreeSoulsDotBat/3dprecify/actions/runs/49398825025).
+- **`setup-node` lê o `.nvmrc`:** "Resolved .nvmrc as 24" na T005; com o `.nvmrc` temporário em `24.14.0` (T047), "Resolved .nvmrc as 24.14.0" e download dessa versão exata.
+- **`action-pins` no modo CI:** imprime "ok - os 5 arquivos parseiam". O PyYAML foi achado, e o recuo `PYTHON=` não foi preciso.
+- **`ci-pass` vermelho com um job pulado (T047):** ver SC-006. **Toda verde depois do revert (T048):** ver SC-009.
+- **Achado no push do T048 (T047a):** os pacotes rodavam no tempo-limite padrão de 5 s. Corrigido com decisão do dono; ver a linha `testTimeout` dos pacotes e o ADR-0042 §7.
+
+## O que falta (dono)
+
+- Merge da PR #70; o ADR-0042 vira Accepted no gate de merge.
 - Segunda passada do dono: empurrar com o Docker desligado e ler a mensagem.

@@ -43,7 +43,7 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 ## Phase 2: Foundational — o ADR (commit 1) e o PR em rascunho
 
 - [x] T004 Commitar `docs/adr/0042-gate-e-ci-honestos.md` + a linha do índice em `docs/adr/README.md`, junto com os artefatos da spec, o brief e as linhas do ledger, que estão pendentes de commit (commit `docs(021): spec, plano e ADR-0042 (Proposed)`). **Autorização do dono para o commit; NÃO empurrar sem autorização separada**
-- [ ] T005 Com a autorização do dono: conferir o Docker, empurrar e abrir a PR **em rascunho** para `develop` (o CI só roda em PR, P2). Anotar o link em `evidence/`
+- [x] T005 Com a autorização do dono: conferir o Docker, empurrar e abrir a PR **em rascunho** para `develop` (o CI só roda em PR, P2). Anotar o link em `evidence/`
 
 **Checkpoint**: PR rascunho aberto; CI de base verde.
 
@@ -222,13 +222,13 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 
 ## Phase 10: Provas reais no CI (commits 10 e 11 — temporários)
 
-- [ ] T047 Com a autorização do dono para o push, fazer o commit **temporário** com:
+- [x] T047 Com a autorização do dono para o push, fazer o commit **temporário** com:
   - um job `sonda-pulada` com `if: false`, incluído no `needs` do `ci-pass`;
   - o `.nvmrc` com a versão exata local.
 
   Empurrar e gravar o link: o `ci-pass` fica **vermelho** nomeando `sonda-pulada (skipped)`, e o log do setup-node mostra a versão do `.nvmrc`. Gravar também que o `action-pins` imprime "os N arquivos parseiam" no modo CI (risco 4; recuo `PYTHON=` se não imprimir)
 - [x] T047a Achado no push do T048, corrigido por decisão do dono (2026-12-14): os pacotes rodavam no padrão de 5 s porque nunca herdaram o tempo-limite da raiz. Agora há um só `TEMPO_LIMITE_TESTE_MS` em `vitest.shared.ts`, importado por `apps/web` e pelos três pacotes. Mutação em `evidence/75`, estado anterior em `evidence/76`, decisão no ADR-0042 §7
-- [ ] T048 Reverter o T047 (commit `revert`). Com a autorização do dono para o push: execução **toda verde** (SC-009), link gravado
+- [x] T048 Reverter o T047 (commit `revert`). Com a autorização do dono para o push: execução **toda verde** (SC-009), link gravado
 
 ---
 
@@ -236,7 +236,7 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 
 - [x] T049 Prova por forma (quickstart §10): `git diff develop --stat` sem `backend/app/**`, `apps/web/src/**`, `packages/*/src/**`, `contracts/**`, `backend/alembic/**`, nem `.github/workflows/{deploy,fee-refresh,auto-pr}.yml`
 - [x] T050 Escrever `specs/021-gate-ci-honesto/dod-evidence.md`: cada SC com a evidência (arquivo em `evidence/` ou link do CI), cada guarda com o vermelho-antes ou a mutação (SC-008), e as contagens antes e depois. Commit `docs(021): evidência`
-- [ ] T051 Marcar as tarefas feitas neste arquivo, registrar a linha da implementação no `docs/token-ledger.md`, tirar a PR de rascunho e avisar o dono. Merge só pelo dono; o ADR-0042 vira Accepted no gate de merge. A fatia sai em **CORREÇÃO DECLARADA**; a segunda passada do dono é empurrar com o Docker desligado e ler a mensagem
+- [x] T051 Marcar as tarefas feitas neste arquivo, registrar a linha da implementação no `docs/token-ledger.md`, tirar a PR de rascunho e avisar o dono. Merge só pelo dono; o ADR-0042 vira Accepted no gate de merge. A fatia sai em **CORREÇÃO DECLARADA**; a segunda passada do dono é empurrar com o Docker desligado e ler a mensagem
 
 ---
 
