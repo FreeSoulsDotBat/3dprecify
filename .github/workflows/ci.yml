@@ -18,17 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
-        with:
-          python-version: "3.12"
-      - run: pnpm install --frozen-lockfile
-      - run: uv sync --frozen
-        working-directory: backend
+      - uses: ./.github/actions/preparar-ambiente
       - run: pnpm gate:all
 
   # The Vite production build check the former Frontend job carried (analyze I1): kept as its own
@@ -39,12 +29,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: ./.github/actions/preparar-ambiente
         with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          python: "false"
       - run: pnpm --filter @3dprecify/web build
 
   contract-drift:
@@ -52,17 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
-        with:
-          python-version: "3.12"
-      - run: pnpm install --frozen-lockfile
-      - run: uv sync --frozen
-        working-directory: backend
+      - uses: ./.github/actions/preparar-ambiente
       - name: Regenerate OpenAPI + client
         run: |
           cd backend && PYTHONPATH=. uv run python scripts/export_openapi.py && cd ..
@@ -75,26 +52,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      # O emulador do Firebase Auth (subido pelo `pnpm e2e`) roda na JVM — por isso o Java.
+      # E2 T025 — o e2e do catálogo usa o backend REAL: o global-setup do Playwright sobe o Postgres
+      # do compose e aplica todas as migrações até a última, o webServer do backend roda `uv run …` e
+      # o spec do laço premium concede pelo CLI de operador (`uv run python -m app.scripts.…`).
+      # Por isso uv e o venv do backend são necessários (o Docker Compose vem no runner ubuntu).
+      - uses: ./.github/actions/preparar-ambiente
         with:
-          node-version: 24
-          cache: pnpm
-      # The Firebase Auth emulator (started by `pnpm e2e`) runs on the JVM.
-      - uses: actions/setup-java@d7793b545071e98d581d3bf084a51c3213318a07 # v4
-        with:
-          distribution: temurin
-          java-version: "21"
-      # E2 T025 — the catalog e2e drives the REAL backend: the Playwright global-setup brings up
-      # the compose Postgres + applies migration 0001, the backend webServer runs `uv run …`, and
-      # the premium-loop spec grants via the operator CLI (`uv run python -m app.scripts.…`).
-      # uv + the backend venv are therefore required (Docker Compose ships on the ubuntu runner).
-      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
-        with:
-          python-version: "3.12"
-      - run: pnpm install --frozen-lockfile
-      - run: uv sync --frozen
-        working-directory: backend
+          java: "true"
       - run: pnpm --filter @3dprecify/web exec playwright install --with-deps chromium
       # Shell + authenticated calculator + full-stack catalog premium loop, all under the emulator.
       - run: pnpm e2e
@@ -118,11 +83,9 @@ jobs:
           fetch-depth: 0
       # T052 (013 audit remediation, finding P-03): the single-head check added to this script
       # needs `uv run alembic heads` (metadata-only, no DB) — the backend venv, not frontend.
-      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+      - uses: ./.github/actions/preparar-ambiente
         with:
-          python-version: "3.12"
-      - run: uv sync --frozen
-        working-directory: backend
+          node: "false"
       - run: sh scripts/check-migrations.sh
 
   # 015/A4 ([F09-001], SEC-014-02) — uma tag e um ponteiro MUTAVEL. Quem controla o repositorio da
@@ -135,7 +98,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - run: sh scripts/check-action-pins.sh
+      - uses: ./.github/actions/preparar-ambiente
+        with:
+          node: "false"
+          dependencias: "false"
+      - run: uv run --no-project --with-requirements scripts/requirements-ci.txt sh scripts/check-action-pins.sh
 
   secret-scan:
     name: Secret scan (gitleaks + trufflehog)
@@ -163,9 +130,10 @@ jobs:
     if: always()
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: ./.github/actions/preparar-ambiente
         with:
-          node-version: 24
+          python: "false"
+          dependencias: "false"
       - name: Verify all gates passed
         run: node scripts/ci-verdict.mjs
         env:

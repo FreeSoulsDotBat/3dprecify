@@ -10,16 +10,27 @@ type Mapa = Record<string, unknown>;
 
 const OFICIAIS = ["develop", "main", "release"];
 const CI = join(ROOT, ".github/workflows/ci.yml");
+const COMPOSTA = join(ROOT, ".github/actions/preparar-ambiente/action.yml");
+const PREPARACAO = [
+    "actions/setup-node",
+    "astral-sh/setup-uv",
+    "pnpm/action-setup",
+    "actions/setup-java",
+];
 
 function carregar(): Mapa {
     return parse(readFileSync(CI, "utf8")) as Mapa;
 }
 
+function carregarComposta(): Mapa {
+    return parse(readFileSync(COMPOSTA, "utf8")) as Mapa;
+}
+
 const mapa = (v: unknown): Mapa => (typeof v === "object" && v !== null ? (v as Mapa) : {});
 const lista = (v: unknown): string[] => (Array.isArray(v) ? v.map(String) : []);
 
-/** Devolve as violações dos invariantes W1–W5 (contracts §4); lista vazia = o workflow está certo. */
-function invariantes(doc: Mapa): string[] {
+/** Devolve as violações dos invariantes W1–W7 (contracts §4); lista vazia = o workflow está certo. */
+function invariantes(doc: Mapa, composta: Mapa = carregarComposta()): string[] {
     const falhas: string[] = [];
     const on = mapa(doc.on);
 
@@ -79,11 +90,38 @@ function invariantes(doc: Mapa): string[] {
         falhas.push("W5: `env.NEEDS_JSON` não é `${{ toJSON(needs) }}`");
     }
 
+    // W6 — nenhuma versão digitada e nenhuma ação de preparação fora da composta (SC-007).
+    for (const [id, job] of Object.entries(jobs)) {
+        const passosDoJob = Array.isArray(mapa(job).steps) ? (mapa(job).steps as unknown[]) : [];
+        for (const passo of passosDoJob.map(mapa)) {
+            const usa = String(passo.uses ?? "");
+            const com = mapa(passo.with);
+            if (PREPARACAO.some((a) => usa.startsWith(`${a}@`))) {
+                falhas.push(`W6: o job ${id} usa ${usa.split("@")[0]} fora da composta`);
+            }
+            for (const chave of ["node-version", "python-version"]) {
+                if (chave in com) falhas.push(`W6: o job ${id} digita \`${chave}\``);
+            }
+        }
+    }
+
+    // W7 — a composta lê o Node do .nvmrc e deixa o Python por conta do requires-python.
+    const passosComposta = (
+        Array.isArray(mapa(composta.runs).steps) ? (mapa(composta.runs).steps as unknown[]) : []
+    ).map(mapa);
+    const leNvmrc = passosComposta.some((p) => mapa(p.with)["node-version-file"] === ".nvmrc");
+    if (!leNvmrc) falhas.push("W7: a composta não usa `node-version-file: .nvmrc`");
+    if (passosComposta.some((p) => "python-version" in mapa(p.with))) {
+        falhas.push(
+            "W7: a composta declara `python-version` (passaria por cima do requires-python)",
+        );
+    }
+
     return falhas;
 }
 
 describe(".github/workflows/ci.yml", () => {
-    it("cumpre os invariantes W1–W5", () => {
+    it("cumpre os invariantes W1–W7", () => {
         expect(invariantes(carregar())).toEqual([]);
     });
 
@@ -133,5 +171,33 @@ describe(".github/workflows/ci.yml", () => {
         };
         expect(mutar((d) => (passoFinal(d).run = "echo ok")).join()).toContain("W5");
         expect(mutar((d) => delete mapa(passoFinal(d).env).NEEDS_JSON).join()).toContain("W5");
+    });
+
+    it("W6: reprova versão digitada e ação de preparação fora da composta", () => {
+        const passosDe = (d: Mapa, job: string): Mapa[] => mapa(mapa(d.jobs)[job]).steps as Mapa[];
+        expect(
+            mutar((d) => passosDe(d, "gate").push({ with: { "node-version": 24 } })).join(),
+        ).toContain("W6");
+        expect(
+            mutar((d) => passosDe(d, "gate").push({ with: { "python-version": "3.12" } })).join(),
+        ).toContain("W6");
+        expect(
+            mutar((d) => passosDe(d, "build").push({ uses: "actions/setup-node@abc" })).join(),
+        ).toContain("W6");
+    });
+
+    it("W7: reprova a composta sem .nvmrc ou com python-version", () => {
+        const falhasCom = (f: (c: Mapa) => void): string => {
+            const composta = carregarComposta();
+            f(composta);
+            return invariantes(carregar(), composta).join();
+        };
+        const passos = (c: Mapa): Mapa[] => mapa(c.runs).steps as Mapa[];
+        expect(
+            falhasCom((c) => passos(c).forEach((p) => delete mapa(p.with)["node-version-file"])),
+        ).toContain("W7");
+        expect(falhasCom((c) => passos(c).push({ with: { "python-version": "3.12" } }))).toContain(
+            "W7",
+        );
     });
 });

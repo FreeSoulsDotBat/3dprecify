@@ -1,0 +1,42 @@
+# @doc ADR-0042 §5 — preparação do CI num lugar só: Node do .nvmrc, pnpm do packageManager, Python do requires-python.
+name: Preparar ambiente
+description: Prepara pnpm, Node, Java, uv e as dependências. O checkout fica no job (uma ação local só existe depois dele).
+
+inputs:
+  node:
+    description: Liga pnpm e Node (a versão vem do .nvmrc)
+    default: "true"
+  python:
+    description: Liga o uv (o Python vem do requires-python do backend/pyproject.toml)
+    default: "true"
+  java:
+    description: Liga o Java (o emulador do Firebase Auth roda na JVM)
+    default: "false"
+  dependencias:
+    description: Instala as dependências do que estiver ligado
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - if: inputs.node == 'true'
+      uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+    - if: inputs.node == 'true'
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+    - if: inputs.java == 'true'
+      uses: actions/setup-java@d7793b545071e98d581d3bf084a51c3213318a07 # v4
+      with:
+        distribution: temurin
+        java-version: "21"
+    - if: inputs.python == 'true'
+      uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+    - if: inputs.dependencias == 'true' && inputs.node == 'true'
+      shell: bash
+      run: pnpm install --frozen-lockfile
+    - if: inputs.dependencias == 'true' && inputs.python == 'true'
+      shell: bash
+      run: uv sync --frozen
+      working-directory: backend

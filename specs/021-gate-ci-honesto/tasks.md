@@ -161,29 +161,29 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 
 **Goal**: FR-012/013/014/015, SC-007. **Independent Test**: quickstart §5 e §6.
 
-- [ ] T030 [US6] Ver **vermelhos** e gravar:
+- [x] T030 [US6] Ver **vermelhos** e gravar:
   - um `uses:` sem SHA num `.github/actions/x/action.yml` de rascunho passa no `check-action-pins.sh` de hoje;
   - com `CI=true` e um python sem PyYAML, o script sai 0 hoje.
-- [ ] T031 [US6] Criar `.github/actions/preparar-ambiente/action.yml` conforme contracts §5:
+- [x] T031 [US6] Criar `.github/actions/preparar-ambiente/action.yml` conforme contracts §5:
   - inputs `node`, `python`, `java` e `dependencias`;
   - `pnpm/action-setup` sem `version`;
   - `setup-node` com `node-version-file: .nvmrc` e `cache: pnpm`;
   - `setup-uv` **sem** `python-version`;
   - `setup-java` temurin 21 só com `java: "true"`;
   - os mesmos SHAs de hoje.
-- [ ] T032 [US6] Refatorar `.github/workflows/ci.yml` para usar a composta em `gate`, `build`, `contract-drift`, `e2e`, `migration-guard`, `action-pins` e `ci-pass` (as combinações estão no research R5). Os `name:` e os ids dos jobs não mudam (FR-015). Trocar o comentário do e2e por "aplica todas as migrações até a última" (US9-5)
-- [ ] T033 [US5] [US6] Em `scripts/check-action-pins.sh`:
+- [x] T032 [US6] Refatorar `.github/workflows/ci.yml` para usar a composta em `gate`, `build`, `contract-drift`, `e2e`, `migration-guard`, `action-pins` e `ci-pass` (as combinações estão no research R5). Os `name:` e os ids dos jobs não mudam (FR-015). Trocar o comentário do e2e por "aplica todas as migrações até a última" (US9-5)
+- [x] T033 [US5] [US6] Em `scripts/check-action-pins.sh`:
   - ler também `.github/actions/*/action.y*ml` (laço, contagem e validação Python que exige `runs.using` para ação);
   - modo estrito com `CI=true`: sem python ou sem PyYAML, sai 1 com "ERRO … (modo CI)"; localmente, aviso e 0.
 
   Âncora `# @doc ADR-0042 §5/§6 — …`, sem migrar a prosa antiga (FT-03)
-- [ ] T034 [US5] Criar `scripts/requirements-ci.txt` (`pyyaml==6.0.4`). O job `action-pins` prepara uv pela composta (`node: "false"`, `dependencias: "false"`) e roda `uv run --no-project --with-requirements scripts/requirements-ci.txt sh scripts/check-action-pins.sh`
-- [ ] T035 [US6] Acrescentar a `ci-workflow.test.ts` a guarda "um lugar só":
+- [x] T034 [US5] Criar `scripts/requirements-ci.txt` (`pyyaml==6.0.4`). O job `action-pins` prepara uv pela composta (`node: "false"`, `dependencias: "false"`) e roda `uv run --no-project --with-requirements scripts/requirements-ci.txt sh scripts/check-action-pins.sh`
+- [x] T035 [US6] Acrescentar a `ci-workflow.test.ts` a guarda "um lugar só":
   - o `ci.yml` não tem `node-version`, `python-version`, nem `uses:` de `setup-node`, `setup-uv`, `pnpm/action-setup` ou `setup-java`;
   - a composta usa `node-version-file: .nvmrc` e não declara `python-version`.
 
   Mutação: pôr `node-version: 24` no `ci.yml` → vermelho; gravar
-- [ ] T036 [US5] [US6] Provar:
+- [x] T036 [US5] [US6] Provar:
   - os vermelhos de T030 agora reprovam;
   - modo local sem PyYAML avisa e sai 0.
 

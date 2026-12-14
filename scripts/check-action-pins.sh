@@ -16,8 +16,11 @@
 # com `id-token: write` e as credenciais WIF de producao. Um SHA e imutavel.
 set -eu
 
+# @doc ADR-0042 §5/§6 — lê também .github/actions/*/action.y[a]ml; com CI=true a validação YAML não se desliga.
+arquivos_ci=".github/workflows/*.yml .github/actions/*/action.yml .github/actions/*/action.yaml"
+
 falhas=0
-for arquivo in .github/workflows/*.yml; do
+for arquivo in $arquivos_ci; do
     [ -e "$arquivo" ] || continue
     # `uses: ./algo` e `uses: docker://` nao sao actions de repositorio e nao tem SHA a fixar.
     linhas=$(grep -nE "^[[:space:]]*(-[[:space:]]+)?uses:[[:space:]]" "$arquivo" \
@@ -49,7 +52,12 @@ fi
 
 # `awk` e nao `bc`: este script roda em Git Bash no Windows, onde `bc` nao existe — e um
 # guarda que quebra no caminho de SUCESSO nao guarda nada.
-total=$(grep -rhE "uses:[[:space:]]" .github/workflows/*.yml | wc -l | tr -d " ")
+total=0
+for arquivo in $arquivos_ci; do
+    [ -e "$arquivo" ] || continue
+    n=$(grep -cE "uses:[[:space:]]" "$arquivo" || true)
+    total=$((total + n))
+done
 echo "ok — todas as ${total} referencias estao fixadas por SHA"
 
 # 015/A4, e este bloco existe porque um YAML quebrado passou por mim: escrevi
@@ -62,24 +70,40 @@ for candidato in python3 python; do
     if command -v "$candidato" >/dev/null 2>&1; then py="$candidato"; break; fi
 done
 if [ -z "$py" ]; then
+    if [ "${CI:-}" = "true" ]; then
+        echo "ERRO: sem python no PATH — a validacao de sintaxe YAML NAO rodou (modo CI)." >&2
+        exit 1
+    fi
     echo "AVISO: sem python no PATH — a validacao de sintaxe YAML NAO rodou." >&2
     exit 0
 fi
 "$py" - <<'PYEOF' || exit 1
-import glob, sys
+import glob, os, sys
 try:
     import yaml
 except ImportError:
+    if os.environ.get("CI") == "true":
+        print("ERRO: PyYAML ausente - validacao de sintaxe YAML NAO rodou (modo CI).", file=sys.stderr)
+        sys.exit(1)
     print("AVISO: PyYAML ausente - validacao de sintaxe YAML NAO rodou.", file=sys.stderr)
     sys.exit(0)
 falhou = False
-arquivos = sorted(glob.glob(".github/workflows/*.yml"))
+arquivos = sorted(
+    glob.glob(".github/workflows/*.yml")
+    + glob.glob(".github/actions/*/action.yml")
+    + glob.glob(".github/actions/*/action.yaml")
+)
 for f in arquivos:
     try:
         d = yaml.safe_load(open(f, encoding="utf-8"))
     except yaml.YAMLError as exc:
         print(f"{f}: YAML invalido -> {exc}", file=sys.stderr)
         falhou = True
+        continue
+    if "/actions/" in f.replace("\\", "/"):
+        if not isinstance(d, dict) or not (d.get("runs") or {}).get("using"):
+            print(f"{f}: parseia, mas nao declara `runs.using` - acao vazia?", file=sys.stderr)
+            falhou = True
         continue
     if not isinstance(d, dict) or not d.get("jobs"):
         print(f"{f}: parseia, mas nao declara `jobs` - workflow vazio?", file=sys.stderr)
@@ -92,7 +116,7 @@ if not falhou:
     # tres estados. E a mesma classe de defeito que o proprio guarda existe para pegar: uma
     # AFIRMACAO QUE NAO ACOMPANHA O SISTEMA. Aqui o dano e so cosmetico; a licao de 014/US4 e que
     # ninguem descobre pela prosa qual das duas afirmacoes do relatorio e a que envelheceu.
-    plural = "workflow parseia" if len(arquivos) == 1 else "workflows parseiam"
-    print(f"ok - os {len(arquivos)} {plural} e declaram jobs")
+    plural = "arquivo parseia" if len(arquivos) == 1 else "arquivos parseiam"
+    print(f"ok - os {len(arquivos)} {plural}")
 sys.exit(1 if falhou else 0)
 PYEOF
