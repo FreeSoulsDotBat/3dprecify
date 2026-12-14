@@ -1,0 +1,2 @@
+ok — todas as 41 referencias estao fixadas por SHA
+ok - os 4 workflows parseiam e declaram jobs

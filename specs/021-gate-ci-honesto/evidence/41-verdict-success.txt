@@ -1,0 +1,3 @@
+  gate: success
+  e2e: success
+CI pass: verde — as 2 verificações terminaram com sucesso.

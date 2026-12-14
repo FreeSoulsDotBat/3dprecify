@@ -1,0 +1,3 @@
+  gate: success
+  e2e: skipped
+CI pass: VERMELHO — 1 de 2 não terminaram com sucesso: e2e (skipped)

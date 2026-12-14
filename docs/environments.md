@@ -30,6 +30,9 @@ Branch flow: `feature/* → develop → main → release` (convention-only; do n
 - **Deploys are manual**: run the `Deploy` workflow (`workflow_dispatch`) and pick `uat` or `prod`. `develop`
   is the UAT source, `release` the prod source. Each target is inert until its GitHub Environment sets
   `DEPLOY_ENABLED=true`. Prod ships only at launch.
+- **Regra (ADR-0042 §4):** código só entra num branch oficial (`develop`, `main`, `release`) por PR com o CI
+  verde, isto é, com o `CI pass` verde. Quem vai impor isso pelo GitHub é o ruleset, que espera o
+  provisionamento (CFG-1); até lá, a regra vale por convenção.
 
 ## Local `.env` (not committed)
 Create `apps/web/.env.local` and `backend/.env` from the field lists above. For pure-local work the Firebase

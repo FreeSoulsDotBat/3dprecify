@@ -97,3 +97,38 @@ describe("scripts/check-docker.mjs", () => {
         expect(parado.saida).not.toMatch(/\d\s*%/);
     });
 });
+
+describe("scripts/ci-verdict.mjs", () => {
+    const ok = { result: "success", outputs: {} };
+    const com = (resultado: string): string =>
+        JSON.stringify({ gate: ok, e2e: { result: resultado, outputs: {} } });
+
+    it("todos success: sai 0", async () => {
+        const r = await rodar("ci-verdict.mjs", [], { NEEDS_JSON: com("success") });
+        expect(r.status).toBe(0);
+        expect(r.saida).toContain("verde");
+    });
+
+    it.each(["failure", "cancelled", "skipped"])(
+        "%s reprova: sai 1 e nomeia o job e o resultado",
+        async (resultado) => {
+            const r = await rodar("ci-verdict.mjs", [], { NEEDS_JSON: com(resultado) });
+            expect(r.status).toBe(1);
+            expect(r.saida).toContain(`e2e (${resultado})`);
+        },
+    );
+
+    it("lista vazia reprova: um resumo sem nada para resumir não prova nada", async () => {
+        const r = await rodar("ci-verdict.mjs", [], { NEEDS_JSON: "{}" });
+        expect(r.status).toBe(1);
+        expect(r.saida).toContain("nenhuma verificação recebida");
+    });
+
+    it("JSON inválido ou ausente reprova", async () => {
+        const invalido = await rodar("ci-verdict.mjs", [], { NEEDS_JSON: "não é json" });
+        expect(invalido.status).toBe(1);
+        expect(invalido.saida).toContain("NEEDS_JSON ausente ou inválido");
+        const ausente = await rodar("ci-verdict.mjs", [], { NEEDS_JSON: undefined });
+        expect(ausente.status).toBe(1);
+    });
+});

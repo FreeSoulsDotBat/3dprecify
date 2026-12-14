@@ -1,0 +1,33 @@
+
+ RUN  v4.1.9 D:/projects/3dprecify
+
+ ❯ |@3dprecify/repo-audit| tests/gate-scripts.test.ts (12 tests | 1 failed) 2025ms
+     × skipped reprova: sai 1 e nomeia o job e o resultado 52ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@3dprecify/repo-audit| tests/gate-scripts.test.ts > scripts/ci-verdict.mjs > skipped reprova: sai 1 e nomeia o job e o resultado
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/gate-scripts.test.ts:116:30
+    114|         async (resultado) => {
+    115|             const r = await rodar("ci-verdict.mjs", [], { NEEDS_JSON: …
+    116|             expect(r.status).toBe(1);
+       |                              ^
+    117|             expect(r.saida).toContain(`e2e (${resultado})`);
+    118|         },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  16:33:54
+   Duration  2.30s (transform 36ms, setup 0ms, import 80ms, tests 2.03s, environment 0ms)
+

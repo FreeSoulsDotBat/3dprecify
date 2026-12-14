@@ -130,14 +130,14 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 
 **Goal**: FR-007/008/009/010/011, SC-006. **Independent Test**: quickstart §3 e §4.
 
-- [ ] T024 [US4] Em `packages/repo-audit/tests/gate-scripts.test.ts`, parte do `ci-verdict.mjs`, cobrir quatro estados mais os casos de borda:
+- [x] T024 [US4] Em `packages/repo-audit/tests/gate-scripts.test.ts`, parte do `ci-verdict.mjs`, cobrir quatro estados mais os casos de borda:
   - `success` → 0;
   - `failure`, `cancelled` e `skipped` → 1, nomeando o job e o resultado;
   - lista vazia e JSON inválido → 1.
 
   **Vermelho-antes**: rodar o teste contra uma versão rascunho que copia a regra de hoje (`failure||cancelled`), ver o caso `skipped` vermelho e gravar (o rascunho não é commitado)
-- [ ] T025 [US4] Criar `scripts/ci-verdict.mjs` conforme contracts §3 (lê `NEEDS_JSON`). Âncora `// @doc ADR-0042 §3 — …`
-- [ ] T026 [P] [US3] [US4] Adicionar `yaml@2.9.0` como devDependency de `packages/repo-audit/package.json` (`pnpm install` só atualiza o importer) e criar `packages/repo-audit/tests/ci-workflow.test.ts` com os invariantes W1–W7 de contracts §4:
+- [x] T025 [US4] Criar `scripts/ci-verdict.mjs` conforme contracts §3 (lê `NEEDS_JSON`). Âncora `// @doc ADR-0042 §3 — …`
+- [x] T026 [P] [US3] [US4] Adicionar `yaml@2.9.0` como devDependency de `packages/repo-audit/package.json` (`pnpm install` só atualiza o importer) e criar `packages/repo-audit/tests/ci-workflow.test.ts` com os invariantes W1–W7 de contracts §4:
   - o gatilho `pull_request` não some nem é estreitado (`branches` sem os oficiais, `paths`, `types`);
   - `push.branches` == {develop, main, release}, sem `tags`;
   - o `needs` do `ci-pass` == todos os jobs menos ele;
@@ -145,9 +145,9 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
   - o passo final roda `node scripts/ci-verdict.mjs` com `NEEDS_JSON: ${{ toJSON(needs) }}` em `env`.
 
   Atualizar o comentário do carimbo em `packages/repo-audit/tsconfig.json` (R9)
-- [ ] T027 [US4] Em `.github/workflows/ci.yml` `ci-pass`: checkout, Node (pela composta, quando existir; até o commit 7, o passo `setup-node` de hoje com SHA), `NEEDS_JSON` em `env` e `node scripts/ci-verdict.mjs`. Fica `if: always()`. Âncora `# @doc ADR-0042 §3 — …`
-- [ ] T028 [US3] Escrever a regra "código só entra num branch oficial por PR com CI verde; a imposição pelo ruleset espera o provisionamento (CFG-1)" em `docs/environments.md` §Promotion
-- [ ] T029 [US3] [US4] Provar por mutação, gravando cada caso:
+- [x] T027 [US4] Em `.github/workflows/ci.yml` `ci-pass`: checkout, Node (pela composta, quando existir; até o commit 7, o passo `setup-node` de hoje com SHA), `NEEDS_JSON` em `env` e `node scripts/ci-verdict.mjs`. Fica `if: always()`. Âncora `# @doc ADR-0042 §3 — …`
+- [x] T028 [US3] Escrever a regra "código só entra num branch oficial por PR com CI verde; a imposição pelo ruleset espera o provisionamento (CFG-1)" em `docs/environments.md` §Promotion
+- [x] T029 [US3] [US4] Provar por mutação, gravando cada caso:
   - job fora do `needs` → `ci-workflow.test.ts` vermelho;
   - `pull_request` removido → vermelho;
   - `pull_request.paths` → vermelho;
