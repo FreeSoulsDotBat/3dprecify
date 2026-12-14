@@ -107,9 +107,9 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 
 **Goal**: FR-017/018/019, US8-1..7. **Independent Test**: quickstart §8.
 
-- [ ] T019 [US8] Fazer `git mv` dos 10 `backend/tests/test_billing_*.py` para `backend/tests/billing/` e criar `backend/tests/billing/__init__.py` e `backend/tests/billing/conftest.py`, com o `mp_stub` autouse, mesmo corpo e mesma condição "pede `migrated_db`", sem lista. Âncora `# @doc ADR-0042 §8 — …`
-- [ ] T020 [US8] Em `backend/tests/conftest.py`: sai `_BILLING_TEST_MODULES` e a introspecção por `co_varnames`, e fica um `mp_stub` não-autouse que faz `pytest.fail("… mova o arquivo para tests/billing/")`. Acrescentar a `test_suite_infra.py` o teste "fora da pasta, pedir `mp_stub` falha com o conserto"
-- [ ] T021 [US8] Provar (quickstart §8):
+- [x] T019 [US8] Fazer `git mv` dos 10 `backend/tests/test_billing_*.py` para `backend/tests/billing/` e criar `backend/tests/billing/__init__.py` e `backend/tests/billing/conftest.py`, com o `mp_stub` autouse, mesmo corpo e mesma condição "pede `migrated_db`", sem lista. Âncora `# @doc ADR-0042 §8 — …`
+- [x] T020 [US8] Em `backend/tests/conftest.py`: sai `_BILLING_TEST_MODULES` e a introspecção por `co_varnames`, e fica um `mp_stub` não-autouse que faz `pytest.fail("… mova o arquivo para tests/billing/")`. Acrescentar a `test_suite_infra.py` o teste "fora da pasta, pedir `mp_stub` falha com o conserto"
+- [x] T021 [US8] Provar (quickstart §8):
   - coletados, passados e pulados da cobrança iguais aos de T002 (risco 5: se mudar, investigar antes de seguir; nunca ajustar teste para passar);
   - mutação: um arquivo novo na pasta recebe o stub sem lista.
 

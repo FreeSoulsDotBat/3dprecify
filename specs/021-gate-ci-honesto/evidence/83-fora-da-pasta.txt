@@ -1,0 +1,26 @@
+E                                                                        [100%]
+=================================== ERRORS ====================================
+__________________ ERROR at setup of test_recebe_o_simulador __________________
+a fixture `mp_stub` só existe para testes em tests/billing/ — mova o arquivo para lá
+---------------------------- Captured stderr setup ----------------------------
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, e2 full schema
+INFO  [alembic.runtime.migration] Running upgrade 0001 -> 0002, e3 boms + bom_lines
+INFO  [alembic.runtime.migration] Running upgrade 0002 -> 0003, e4 snapshots (frozen document + immutability trigger)
+INFO  [alembic.runtime.migration] Running upgrade 0003 -> 0004, e5 scenarios (mutable intent document — the deliberate opposite of an E4 snapshot)
+INFO  [alembic.runtime.migration] Running upgrade 0004 -> 0005, e6 billing (the PSP mirror + the exactly-once inbox + the additive payment-grant extension)
+INFO  [alembic.runtime.migration] Running upgrade 0005 -> 0006, 015/A9 ([F05-001] + [F07-001]) — a exclusão de conta ganha um caminho AUDITÁVEL, e o caminho
+destrutivo deixa de ser o único disponível.
+INFO  [alembic.runtime.migration] Running upgrade 0006 -> 0007, 016/US10 (ADR-0026) — pricing-core 4.0.0: `wasteGrams` DROPS from the schema.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, 019/PR-D (ADR-0033) — observação de preço, preço fixado pelo vendedor e unicidade de nome.
+INFO  [alembic.runtime.migration] Running upgrade 0008 -> 0009, 019/PR-E (ADR-0034 §2) — o orçamento enviado congela na tabela que já existe.
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\projects\3dprecify\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR tests/test_tmp_fora.py::test_recebe_o_simulador - Failed: a fixture `mp...
+1 warning, 1 error in 4.26s
