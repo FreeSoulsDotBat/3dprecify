@@ -48,9 +48,6 @@ import app as app_pkg
 from app.main import create_app
 from app.scripts.grant_premium import GrantError, grant
 from app.settings import Settings, get_settings
-from tests.conftest import requires_db
-
-pytestmark = requires_db
 
 # A LOCAL test secret — never a real MP secret (the owner provisions later, T002). Signs the
 # fixtures with MP's real manifest so the verifier is genuinely exercised once it lands.

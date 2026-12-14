@@ -35,7 +35,6 @@ from app.services.quote_render import (
     _BASIS_CAPTION,  # pyright: ignore[reportPrivateUsage]
     _BASIS_TOTAL,  # pyright: ignore[reportPrivateUsage]
 )
-from tests.conftest import requires_db
 
 # Os três valores que o produto conhece hoje. Escrito à mão de propósito: derivar deste conjunto a
 # partir de um dos espelhos faria o teste concordar com o erro.
@@ -89,7 +88,6 @@ def test_the_kind_and_basis_literals_match_the_MODEL_checks() -> None:
     assert _model_check_values("ck_snapshots_headline_basis_enum") == EXPECTED_BASIS
 
 
-@requires_db
 def test_the_DATABASE_agrees_with_both_literals(migrated_db: str) -> None:
     """O 5º espelho, e o único que a aplicação não consegue contradizer sem um 500: os `CHECK`
     vivos. Um `Literal` mais largo que o `CHECK` é um `IntegrityError` no INSERT — 500 num POST que

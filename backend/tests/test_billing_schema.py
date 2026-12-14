@@ -25,11 +25,6 @@ import re
 
 import sqlalchemy as sa
 
-from tests.conftest import requires_db
-
-pytestmark = requires_db
-
-
 # --- Introspection helpers (raw catalog reads — no ORM, so a missing table is an honest empty) ----
 
 

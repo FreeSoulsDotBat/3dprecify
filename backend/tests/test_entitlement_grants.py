@@ -17,9 +17,6 @@ import sqlalchemy as sa
 
 from app.entitlement import read_entitlement_state
 from app.scripts.grant_premium import GrantError, grant, list_grants, revoke
-from tests.conftest import requires_db
-
-pytestmark = requires_db
 
 
 @pytest.fixture

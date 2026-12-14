@@ -42,10 +42,6 @@ from sqlalchemy.exc import DatabaseError, IntegrityError
 from alembic import command
 from app.db import reset_engine_for_tests
 from app.settings import get_settings
-from tests.conftest import requires_db
-
-pytestmark = requires_db
-
 
 # O documento congelado de um orçamento (data-model §4). Todo dinheiro é STRING decimal — inclusive
 # `discount.value` —, porque `json.loads` devolveria float e a precisão morreria no serializador.
@@ -292,65 +288,61 @@ def test_MUTATION_without_the_PRECO_ORCAMENTO_branch_the_check_silently_PASSES(
 # --- (c) 0008 ↔ 0009 em container PRÓPRIO --------------------------------------------------------
 
 
-def test_0008_refuses_a_QUOTE_and_the_downgrade_fails_by_design_when_one_exists() -> None:
+def test_0008_refuses_a_QUOTE_and_the_downgrade_fails_by_design_when_one_exists(
+    postgres_isolado: str,
+) -> None:
     """Três fatos que a fixture de sessão (nascida em `head`) não consegue medir."""
-    os.environ.setdefault("TESTCONTAINERS_RYUK_DISABLED", "true")
-    from testcontainers.postgres import PostgresContainer
+    url = postgres_isolado
+    old = os.environ.get("P3D_DATABASE_URL")
+    os.environ["P3D_DATABASE_URL"] = url
+    get_settings.cache_clear()
+    reset_engine_for_tests()
+    engine = sa.create_engine(url)
+    try:
+        cfg = Config("alembic.ini")
+        command.upgrade(cfg, "0008")
+        with engine.begin() as conn:
+            conn.execute(sa.text("INSERT INTO accounts (account_uid) VALUES ('owner-q')"))
+        # 1. Em 0008 o orçamento é ILEGAL — a migração é o que o torna representável.
+        # A alternância no `match` é honesta, não frouxa: `kind` E `headline_basis` são
+        # ilegais em 0008, e a ORDEM em que o Postgres avalia dois CHECKs violados na mesma
+        # linha não é contratual.
+        with (
+            pytest.raises(IntegrityError, match=r"ck_snapshots_(kind|headline_basis)_enum"),
+            engine.begin() as conn,
+        ):
+            conn.execute(_INSERT_SNAPSHOT, _row("owner-q"))
 
-    with PostgresContainer("postgres:17-alpine", driver="psycopg") as pg:
-        url = pg.get_connection_url()
-        old = os.environ.get("P3D_DATABASE_URL")
-        os.environ["P3D_DATABASE_URL"] = url
+        command.upgrade(cfg, "0009")
+
+        # 2. Sem QUOTE gravado, o downgrade CONCLUI e restaura os três CHECKs.
+        command.downgrade(cfg, "0008")
+        with engine.connect() as conn:
+            assert "'QUOTE'" not in _check_src(conn, "ck_snapshots_kind_enum")
+            assert "'PRECO_ORCAMENTO'" not in _check_src(conn, "ck_snapshots_headline_basis_enum")
+            assert "'precoOrcamento'" not in _check_src(
+                conn, "ck_snapshots_headline_matches_totals"
+            )
+        command.upgrade(cfg, "0009")
+
+        # 3. COM um QUOTE gravado o downgrade falha por DESENHO: o `ADD CONSTRAINT` valida as
+        #    linhas existentes, e a linha não pode ser removida antes porque
+        #    `trg_snapshots_forbid_delete` (0006) recusa qualquer DELETE. É irreversível, e a
+        #    migração declara isso no próprio docstring.
+        with engine.begin() as conn:
+            conn.execute(_INSERT_SNAPSHOT, _row("owner-q"))
+        with pytest.raises(IntegrityError, match=r"ck_snapshots_(kind|headline_basis)_enum"):
+            command.downgrade(cfg, "0008")
+        with (
+            pytest.raises(DatabaseError, match="never hard-deleted"),
+            engine.begin() as conn,
+        ):
+            conn.execute(sa.text("DELETE FROM snapshots WHERE kind = 'QUOTE'"))
+    finally:
+        engine.dispose()
+        if old is None:
+            os.environ.pop("P3D_DATABASE_URL", None)
+        else:
+            os.environ["P3D_DATABASE_URL"] = old
         get_settings.cache_clear()
         reset_engine_for_tests()
-        engine = sa.create_engine(url)
-        try:
-            cfg = Config("alembic.ini")
-            command.upgrade(cfg, "0008")
-            with engine.begin() as conn:
-                conn.execute(sa.text("INSERT INTO accounts (account_uid) VALUES ('owner-q')"))
-            # 1. Em 0008 o orçamento é ILEGAL — a migração é o que o torna representável.
-            # A alternância no `match` é honesta, não frouxa: `kind` E `headline_basis` são
-            # ilegais em 0008, e a ORDEM em que o Postgres avalia dois CHECKs violados na mesma
-            # linha não é contratual.
-            with (
-                pytest.raises(IntegrityError, match=r"ck_snapshots_(kind|headline_basis)_enum"),
-                engine.begin() as conn,
-            ):
-                conn.execute(_INSERT_SNAPSHOT, _row("owner-q"))
-
-            command.upgrade(cfg, "0009")
-
-            # 2. Sem QUOTE gravado, o downgrade CONCLUI e restaura os três CHECKs.
-            command.downgrade(cfg, "0008")
-            with engine.connect() as conn:
-                assert "'QUOTE'" not in _check_src(conn, "ck_snapshots_kind_enum")
-                assert "'PRECO_ORCAMENTO'" not in _check_src(
-                    conn, "ck_snapshots_headline_basis_enum"
-                )
-                assert "'precoOrcamento'" not in _check_src(
-                    conn, "ck_snapshots_headline_matches_totals"
-                )
-            command.upgrade(cfg, "0009")
-
-            # 3. COM um QUOTE gravado o downgrade falha por DESENHO: o `ADD CONSTRAINT` valida as
-            #    linhas existentes, e a linha não pode ser removida antes porque
-            #    `trg_snapshots_forbid_delete` (0006) recusa qualquer DELETE. É irreversível, e a
-            #    migração declara isso no próprio docstring.
-            with engine.begin() as conn:
-                conn.execute(_INSERT_SNAPSHOT, _row("owner-q"))
-            with pytest.raises(IntegrityError, match=r"ck_snapshots_(kind|headline_basis)_enum"):
-                command.downgrade(cfg, "0008")
-            with (
-                pytest.raises(DatabaseError, match="never hard-deleted"),
-                engine.begin() as conn,
-            ):
-                conn.execute(sa.text("DELETE FROM snapshots WHERE kind = 'QUOTE'"))
-        finally:
-            engine.dispose()
-            if old is None:
-                os.environ.pop("P3D_DATABASE_URL", None)
-            else:
-                os.environ["P3D_DATABASE_URL"] = old
-            get_settings.cache_clear()
-            reset_engine_for_tests()

@@ -27,7 +27,6 @@ from sqlalchemy import text
 
 from app.main import create_app
 from app.settings import Settings, get_settings
-from tests.conftest import requires_db
 
 CHECKOUT_PLAY = "/api/v1/billing/checkout/play"
 RTDN_PLAY = "/api/v1/billing/webhook/play-rtdn"
@@ -104,7 +103,6 @@ def play_db(migrated_db: str, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestC
     get_settings.cache_clear()
 
 
-@requires_db
 def test_a_verified_play_purchase_reaches_the_SAME_grant_writer(
     play_db: TestClient, migrated_db: str
 ) -> None:

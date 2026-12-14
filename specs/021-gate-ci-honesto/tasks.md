@@ -79,8 +79,8 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 
 **Goal**: FR-004/005/006, SC-003/004/005. **Independent Test**: quickstart §2.
 
-- [ ] T011 [US2] Criar `backend/tests/test_suite_infra.py` com a guarda "`PostgresContainer` só aparece em `conftest.py`", que varre `tests/**/*.py`. Ver **vermelho** (os 3 testes de migração abrem container no corpo) e gravar
-- [ ] T012 [US2] Em `backend/tests/conftest.py`:
+- [x] T011 [US2] Criar `backend/tests/test_suite_infra.py` com a guarda "`PostgresContainer` só aparece em `conftest.py`", que varre `tests/**/*.py`. Ver **vermelho** (os 3 testes de migração abrem container no corpo) e gravar
+- [x] T012 [US2] Em `backend/tests/conftest.py`:
   - `pytest_addoption("--require-db")`;
   - fixture de sessão `docker_disponivel`: sem Docker, `skip` com motivo que nomeia o Docker, ou `fail(pytrace=False)` com a opção;
   - `postgres_url` passa a depender de `docker_disponivel`;
@@ -89,17 +89,17 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
   - docstrings tocadas em pt-BR com acento.
 
   Âncora `# @doc ADR-0042 §2 — …`
-- [ ] T013 [US2] Remover os 69 usos de `requires_db` em 30 arquivos (import, `pytestmark` e decoradores; lista no research R2) e reescrever a menção em prosa de `backend/tests/test_discount_parity_mirror.py:16`
-- [ ] T014 [US2] `backend/tests/test_migrations.py`, `test_migration_0008.py` e `test_migration_0009.py`: trocar o `with PostgresContainer(...)` do corpo pela fixture `postgres_isolado`, sem mudar asserção nenhuma
-- [ ] T015 [US2] `backend/tests/test_entitlement_gate.py:143`: o teste perde o parâmetro `migrated_db`
-- [ ] T016 [US2] Em `package.json` `gate:be`: acrescentar `--require-db` ao pytest
-- [ ] T017 [US2] Provar (quickstart §2.1–§2.5) e gravar:
+- [x] T013 [US2] Remover os 69 usos de `requires_db` em 30 arquivos (import, `pytestmark` e decoradores; lista no research R2) e reescrever a menção em prosa de `backend/tests/test_discount_parity_mirror.py:16`
+- [x] T014 [US2] `backend/tests/test_migrations.py`, `test_migration_0008.py` e `test_migration_0009.py`: trocar o `with PostgresContainer(...)` do corpo pela fixture `postgres_isolado`, sem mudar asserção nenhuma
+- [x] T015 [US2] `backend/tests/test_entitlement_gate.py:143`: o teste perde o parâmetro `migrated_db`
+- [x] T016 [US2] Em `package.json` `gate:be`: acrescentar `--require-db` ao pytest
+- [x] T017 [US2] Provar (quickstart §2.1–§2.5) e gravar:
   - sem Docker, à mão: 0 ERROR. Se aparecer ERROR, o teste passa a pedir `migrated_db` (risco 1 do plano); nunca ganha marca;
   - mutação: teste novo com `migrated_db` sem marca → SKIPPED à mão e vermelho com `--require-db`;
   - mutação da guarda `PostgresContainer`;
   - com o Docker ligado, o conjunto de ids antigo é coletado inteiro (comparar com T002 por `comm`);
   - modo gate: 0 pulos de banco, além do E6-01.
-- [ ] T018 [US2] `pnpm gate:all` verde → commit `fix(testes): o pulo sem Docker mora na fixture e é proibido no gate (US2)`
+- [x] T018 [US2] `pnpm gate:all` verde → commit `fix(testes): o pulo sem Docker mora na fixture e é proibido no gate (US2)`
 
 ---
 

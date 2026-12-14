@@ -31,9 +31,6 @@ from sqlalchemy.exc import IntegrityError
 from alembic import command
 from app.db import reset_engine_for_tests
 from app.settings import get_settings
-from tests.conftest import requires_db
-
-pytestmark = requires_db
 
 _CATALOG_TABLES = ("filaments", "printers", "products", "boms")
 
@@ -266,79 +263,71 @@ def _seed_0007(conn: sa.Connection, owner: str) -> None:
         )
 
 
-def test_backfill_over_legacy_rows_then_downgrade() -> None:
+def test_backfill_over_legacy_rows_then_downgrade(postgres_isolado: str) -> None:
     """Guarda de mutação (o que este teste existe para pegar): criar o índice único ANTES do
     backfill, ou desempatar sem excluir os apagados, deixa o `upgrade` VERMELHO aqui — e é
     exatamente o passo que só quebraria num banco com histórico."""
-    os.environ.setdefault("TESTCONTAINERS_RYUK_DISABLED", "true")
-    from testcontainers.postgres import PostgresContainer
+    url = postgres_isolado
+    old = os.environ.get("P3D_DATABASE_URL")
+    os.environ["P3D_DATABASE_URL"] = url
+    get_settings.cache_clear()
+    reset_engine_for_tests()
+    engine = sa.create_engine(url)
+    try:
+        cfg = Config("alembic.ini")
+        command.upgrade(cfg, "0007")
+        with engine.begin() as conn:
+            assert "name_norm" not in {c["name"] for c in sa.inspect(conn).get_columns("products")}
+            _seed_0007(conn, "owner-a")
+            _seed_0007(conn, "owner-b")
 
-    with PostgresContainer("postgres:17-alpine", driver="psycopg") as pg:
-        url = pg.get_connection_url()
-        old = os.environ.get("P3D_DATABASE_URL")
-        os.environ["P3D_DATABASE_URL"] = url
+        command.upgrade(cfg, "0008")  # o passo que precisava concluir sobre legado colidente
+
+        for table in _CATALOG_TABLES:
+            with engine.connect() as conn:
+                rows = conn.execute(
+                    sa.text(
+                        f"SELECT name, name_norm, deleted_at FROM {table}"  # noqa: S608 - tabela literal deste teste, nunca entrada de usuário
+                        " WHERE owner_uid = 'owner-a' ORDER BY created_at"
+                    )
+                ).all()
+            nomes = [r.name for r in rows]
+            norms = [r.name_norm for r in rows]
+            # NADA descartado e o `name` legado INTOCADO (R6).
+            assert nomes == ["Gancho", "gancho ", "GANCHO", _LONG], table
+            # Vivos desempatam em silêncio; o APAGADO não desempata (o índice o ignora).
+            assert norms[0] == "gancho", table
+            assert norms[1] == "gancho (2)", table
+            assert norms[2] == "gancho", table
+            # `left(norm, 200)` — o índice btree cabe sem CHECK de comprimento no banco.
+            assert norms[3] == "a" * 200, table
+            assert len(rows[3].name) == 5000, table
+            # A conta B é um universo à parte: "por conta + tipo" (Q5).
+            with engine.connect() as conn:
+                outro = conn.execute(
+                    sa.text(
+                        f"SELECT name_norm FROM {table} WHERE owner_uid = 'owner-b'"  # noqa: S608 - tabela literal deste teste, nunca entrada de usuário
+                        " ORDER BY created_at LIMIT 1"
+                    )
+                ).scalar_one()
+            assert outro == "gancho", table
+
+        command.downgrade(cfg, "0007")
+        insp = sa.inspect(engine)
+        assert insp.get_table_names().count("price_observations") == 0
+        for table in _CATALOG_TABLES:
+            assert "name_norm" not in {c["name"] for c in insp.get_columns(table)}
+            assert f"uq_{table}_owner_name_norm" not in {i["name"] for i in insp.get_indexes(table)}
+        produtos = {c["name"] for c in insp.get_columns("products")}
+        assert "seller_fixed_price" not in produtos and "seller_fixed_at" not in produtos
+        # O que sobreviveu ao downgrade: as LINHAS de catálogo (o `name` nunca foi tocado).
+        with engine.connect() as conn:
+            assert conn.execute(sa.text("SELECT count(*) FROM products")).scalar_one() == 8
+    finally:
+        engine.dispose()
+        if old is None:
+            os.environ.pop("P3D_DATABASE_URL", None)
+        else:
+            os.environ["P3D_DATABASE_URL"] = old
         get_settings.cache_clear()
         reset_engine_for_tests()
-        engine = sa.create_engine(url)
-        try:
-            cfg = Config("alembic.ini")
-            command.upgrade(cfg, "0007")
-            with engine.begin() as conn:
-                assert "name_norm" not in {
-                    c["name"] for c in sa.inspect(conn).get_columns("products")
-                }
-                _seed_0007(conn, "owner-a")
-                _seed_0007(conn, "owner-b")
-
-            command.upgrade(cfg, "0008")  # o passo que precisava concluir sobre legado colidente
-
-            for table in _CATALOG_TABLES:
-                with engine.connect() as conn:
-                    rows = conn.execute(
-                        sa.text(
-                            f"SELECT name, name_norm, deleted_at FROM {table}"  # noqa: S608 - tabela literal deste teste, nunca entrada de usuário
-                            " WHERE owner_uid = 'owner-a' ORDER BY created_at"
-                        )
-                    ).all()
-                nomes = [r.name for r in rows]
-                norms = [r.name_norm for r in rows]
-                # NADA descartado e o `name` legado INTOCADO (R6).
-                assert nomes == ["Gancho", "gancho ", "GANCHO", _LONG], table
-                # Vivos desempatam em silêncio; o APAGADO não desempata (o índice o ignora).
-                assert norms[0] == "gancho", table
-                assert norms[1] == "gancho (2)", table
-                assert norms[2] == "gancho", table
-                # `left(norm, 200)` — o índice btree cabe sem CHECK de comprimento no banco.
-                assert norms[3] == "a" * 200, table
-                assert len(rows[3].name) == 5000, table
-                # A conta B é um universo à parte: "por conta + tipo" (Q5).
-                with engine.connect() as conn:
-                    outro = conn.execute(
-                        sa.text(
-                            f"SELECT name_norm FROM {table} WHERE owner_uid = 'owner-b'"  # noqa: S608 - tabela literal deste teste, nunca entrada de usuário
-                            " ORDER BY created_at LIMIT 1"
-                        )
-                    ).scalar_one()
-                assert outro == "gancho", table
-
-            command.downgrade(cfg, "0007")
-            insp = sa.inspect(engine)
-            assert insp.get_table_names().count("price_observations") == 0
-            for table in _CATALOG_TABLES:
-                assert "name_norm" not in {c["name"] for c in insp.get_columns(table)}
-                assert f"uq_{table}_owner_name_norm" not in {
-                    i["name"] for i in insp.get_indexes(table)
-                }
-            produtos = {c["name"] for c in insp.get_columns("products")}
-            assert "seller_fixed_price" not in produtos and "seller_fixed_at" not in produtos
-            # O que sobreviveu ao downgrade: as LINHAS de catálogo (o `name` nunca foi tocado).
-            with engine.connect() as conn:
-                assert conn.execute(sa.text("SELECT count(*) FROM products")).scalar_one() == 8
-        finally:
-            engine.dispose()
-            if old is None:
-                os.environ.pop("P3D_DATABASE_URL", None)
-            else:
-                os.environ["P3D_DATABASE_URL"] = old
-            get_settings.cache_clear()
-            reset_engine_for_tests()

@@ -30,11 +30,8 @@ from sqlalchemy import text
 
 from app.main import create_app
 from app.settings import Settings, get_settings
-from tests.conftest import requires_db
 from tests.helpers import patch_verify
 from tests.mp_stub.stub import MPStub
-
-pytestmark = requires_db
 
 CHECKOUT_PATH = "/api/v1/billing/checkout"
 ENTITLEMENT_PATH = "/api/v1/entitlement"

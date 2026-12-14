@@ -26,10 +26,7 @@ from sqlalchemy import text
 
 from app.main import create_app
 from app.settings import Settings, get_settings
-from tests.conftest import requires_db
 from tests.mp_stub.stub import MPStub
-
-pytestmark = requires_db
 
 WEBHOOK_SECRET = "whsec-local-test-only"  # noqa: S105
 

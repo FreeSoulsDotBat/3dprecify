@@ -30,11 +30,21 @@ def client() -> Iterator[TestClient]:
         yield test_client
 
 
-# --- DB test infrastructure (E2, ADR-0013) -------------------------------------------------
-# DB-backed tests run against a REAL Postgres via testcontainers. Without a reachable Docker
-# daemon they SKIP with a VISIBLE reason (never silently green): `pnpm gate:be` on a machine
-# without Docker shows the skips; CI (ubuntu runners ship Docker) runs them authoritatively.
-# SQLite is deliberately NOT a test double (dialect divergence — ADR-0013).
+# --- Infraestrutura dos testes de banco (E2, ADR-0013; pulo e modo gate: ADR-0042 §2) ------------
+# Os testes de banco rodam contra um Postgres de verdade, via testcontainers. O SQLite não é um
+# dublê aceito (divergência de dialeto — ADR-0013). O pulo sem Docker mora na fixture de sessão
+# `docker_disponivel`: quem pede banco é coberto sem marca nenhuma, e dentro do gate
+# (`pytest --require-db`) pular é proibido.
+
+
+def pytest_addoption(parser: pytest.Parser) -> None:
+    # @doc ADR-0042 §2 — o `gate:be` passa --require-db; à mão, o comando não a leva.
+    parser.addoption(
+        "--require-db",
+        action="store_true",
+        default=False,
+        help="modo gate: sem Docker, teste de banco dá ERROR em vez de ser pulado",
+    )
 
 
 @lru_cache
@@ -44,26 +54,47 @@ def _docker_available() -> bool:
 
         DockerClient()
         return True
-    except Exception:  # any daemon/connection failure means "no Docker here"
+    except Exception:  # qualquer falha de daemon/conexão quer dizer "sem Docker aqui"
         return False
 
 
-requires_db = pytest.mark.skipif(
-    not _docker_available(),
-    reason=(
-        "DOCKER UNAVAILABLE — DB-backed test SKIPPED (visible guard, ADR-0013); "
-        "CI runs these authoritatively"
-    ),
-)
+@pytest.fixture(scope="session")
+def docker_disponivel(request: pytest.FixtureRequest) -> None:
+    # @doc ADR-0042 §2 — o pulo vive aqui; com --require-db a mesma condição é ERROR, nunca pulo.
+    if _docker_available():
+        return
+    if request.config.getoption("--require-db"):
+        pytest.fail(
+            "DOCKER INDISPONÍVEL — modo gate: pular é proibido; ligue o Docker Desktop "
+            "(docs/environments.md, seção 'Ferramentas locais')",
+            pytrace=False,
+        )
+    pytest.skip(
+        "DOCKER INDISPONÍVEL — teste de banco PULADO; o gate (pnpm gate:all) exige o Docker"
+    )
 
 
 @pytest.fixture(scope="session")
-def postgres_url() -> Iterator[str]:
-    """A real Postgres for the test session (testcontainers), psycopg3 URL."""
+def postgres_url(docker_disponivel: None) -> Iterator[str]:
+    """Um Postgres de verdade para a sessão de testes (testcontainers), URL psycopg3."""
     import os
 
-    # Ryuk (the reaper sidecar) fails its port mapping on Docker Desktop/Windows setups; the
-    # context manager below already guarantees container cleanup, so the reaper is redundant.
+    # O Ryuk (sidecar que limpa os containers) falha no mapeamento de porta em algumas instalações
+    # Docker Desktop/Windows; o gerenciador de contexto abaixo já garante a limpeza.
+    os.environ.setdefault("TESTCONTAINERS_RYUK_DISABLED", "true")
+    from testcontainers.postgres import PostgresContainer
+
+    with PostgresContainer("postgres:17-alpine", driver="psycopg") as pg:
+        yield pg.get_connection_url()
+
+
+@pytest.fixture
+def postgres_isolado(docker_disponivel: None) -> Iterator[str]:
+    """Um Postgres só deste teste (testcontainers), para o que a sessão não consegue medir: partir
+    de uma revisão antiga do esquema, ou fazer `downgrade` até a base. A guarda
+    `test_suite_infra.py` proíbe abrir `PostgresContainer` fora deste arquivo."""
+    import os
+
     os.environ.setdefault("TESTCONTAINERS_RYUK_DISABLED", "true")
     from testcontainers.postgres import PostgresContainer
 
@@ -73,7 +104,8 @@ def postgres_url() -> Iterator[str]:
 
 @pytest.fixture(scope="session")
 def migrated_db(postgres_url: str) -> Iterator[str]:
-    """Point the app at the testcontainer DB (env) + apply migration 0001 (session-wide)."""
+    """Aponta o app para o banco do container (env) e aplica as migrações até a última (`head`),
+    na sessão inteira."""
     import os
 
     from alembic.config import Config

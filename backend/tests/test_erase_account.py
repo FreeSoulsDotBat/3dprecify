@@ -18,9 +18,6 @@ from datetime import UTC, datetime
 import sqlalchemy as sa
 
 from app.scripts.erase_account import build_plan, erase
-from tests.conftest import requires_db
-
-pytestmark = requires_db
 
 EMAIL = "titular.que.saiu@exemplo.com"
 
