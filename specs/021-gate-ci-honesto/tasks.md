@@ -233,8 +233,8 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 
 ## Phase 11: Polish & fechamento
 
-- [ ] T049 Prova por forma (quickstart §10): `git diff develop --stat` sem `backend/app/**`, `apps/web/src/**`, `packages/*/src/**`, `contracts/**`, `backend/alembic/**`, nem `.github/workflows/{deploy,fee-refresh,auto-pr}.yml`
-- [ ] T050 Escrever `specs/021-gate-ci-honesto/dod-evidence.md`: cada SC com a evidência (arquivo em `evidence/` ou link do CI), cada guarda com o vermelho-antes ou a mutação (SC-008), e as contagens antes e depois. Commit `docs(021): evidência`
+- [x] T049 Prova por forma (quickstart §10): `git diff develop --stat` sem `backend/app/**`, `apps/web/src/**`, `packages/*/src/**`, `contracts/**`, `backend/alembic/**`, nem `.github/workflows/{deploy,fee-refresh,auto-pr}.yml`
+- [x] T050 Escrever `specs/021-gate-ci-honesto/dod-evidence.md`: cada SC com a evidência (arquivo em `evidence/` ou link do CI), cada guarda com o vermelho-antes ou a mutação (SC-008), e as contagens antes e depois. Commit `docs(021): evidência`
 - [ ] T051 Marcar as tarefas feitas neste arquivo, registrar a linha da implementação no `docs/token-ledger.md`, tirar a PR de rascunho e avisar o dono. Merge só pelo dono; o ADR-0042 vira Accepted no gate de merge. A fatia sai em **CORREÇÃO DECLARADA**; a segunda passada do dono é empurrar com o Docker desligado e ler a mensagem
 
 ---
