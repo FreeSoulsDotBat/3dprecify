@@ -1,0 +1,10 @@
+$ node scripts/check-docker.mjs && pnpm gate:fe && pnpm gate:be
+[gate] O Docker não está respondendo. O gate parou aqui, antes de qualquer outro passo.
+
+Por que o gate exige o Docker: os testes de banco do servidor rodam num Postgres de verdade, dentro do
+Docker. Sem ele, os testes de banco do servidor — a maior parte da suíte — ficariam sem prova.
+
+Como resolver: abra o Docker Desktop (o disco externo onde ele mora precisa estar ligado), espere cerca
+de um minuto até ele ficar pronto e rode o comando de novo.
+Passo a passo: docs/environments.md, seção "Ferramentas locais".
+[ELIFECYCLE] Command failed with exit code 1.

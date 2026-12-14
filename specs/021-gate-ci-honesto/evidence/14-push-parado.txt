@@ -1,0 +1,24 @@
+[38;2;0;0;0m╭[38;2;6;6;6m─[38;2;12;12;12m─[38;2;17;17;17m─[38;2;20;20;20m─[38;2;24;24;24m─[38;2;27;27;27m─[38;2;31;31;31m─[38;2;34;34;34m─[38;2;38;38;38m─[38;2;41;41;41m─[38;2;45;45;45m─[38;2;48;48;48m─[38;2;52;52;52m─[38;2;56;56;56m─[38;2;56;56;56m─[38;2;52;52;52m─[38;2;48;48;48m─[38;2;45;45;45m─[38;2;41;41;41m─[38;2;38;38;38m─[38;2;34;34;34m─[38;2;31;31;31m─[38;2;27;27;27m─[38;2;24;24;24m─[38;2;20;20;20m─[38;2;17;17;17m─[38;2;12;12;12m─[38;2;6;6;6m─[38;2;0;0;0m─[38;2;0;0;0m─[38;2;6;6;6m─[38;2;12;12;12m─[38;2;17;17;17m─[38;2;20;20;20m─[38;2;24;24;24m─[38;2;27;27;27m─[38;2;31;31;31m─[38;2;34;34;34m─[38;2;38;38;38m─[38;2;41;41;41m╮[m
+[38;2;0;0;0m│[m 🥊 lefthook  v2.1.9   hook:  [1mpre-push[m [38;2;52;52;52m│[m
+[38;2;6;6;6m╰[38;2;13;12;12m─[38;2;17;17;17m─[38;2;22;22;22m─[38;2;25;25;25m─[38;2;29;29;29m─[38;2;32;32;32m─[38;2;36;36;36m─[38;2;40;40;40m─[38;2;44;44;44m─[38;2;48;48;48m─[38;2;52;52;52m─[38;2;56;56;56m─[38;2;56;56;56m─[38;2;52;52;52m─[38;2;48;48;48m─[38;2;44;44;44m─[38;2;40;40;40m─[38;2;36;36;36m─[38;2;32;32;32m─[38;2;29;29;29m─[38;2;25;25;25m─[38;2;22;22;22m─[38;2;17;17;17m─[38;2;13;12;12m─[38;2;6;6;6m─[38;2;0;0;0m─[38;2;0;0;0m─[38;2;6;6;6m─[38;2;12;12;12m─[38;2;17;17;17m─[38;2;20;20;20m─[38;2;24;24;24m─[38;2;27;27;27m─[38;2;31;31;31m─[38;2;34;34;34m─[38;2;38;38;38m─[38;2;41;41;41m─[38;2;45;45;45m─[38;2;48;48;48m─[38;2;52;52;52m╯[m
+$ node scripts/check-docker.mjs && pnpm gate:fe && pnpm gate:be
+[gate] O Docker não está respondendo. O gate parou aqui, antes de qualquer outro passo.
+
+Por que o gate exige o Docker: os testes de banco do servidor rodam num Postgres de verdade, dentro do
+Docker. Sem ele, os testes de banco do servidor — a maior parte da suíte — ficariam sem prova.
+
+Como resolver: abra o Docker Desktop (o disco externo onde ele mora precisa estar ligado), espere cerca
+de um minuto até ele ficar pronto e rode o comando de novo.
+Passo a passo: docs/environments.md, seção "Ferramentas locais".
+┃  gate ❯ 
+[ELIFECYCLE] Command failed with exit code 1.
+
+exit status 1
+┃  migration-guard ❯ 
+[check-migrations] OK — no already-merged migration was amended.
+[check-migrations] OK — exactly 1 alembic head.
+
+[38;2;56;56;56m  ────────────────────────────────────[m
+summary: (done in 2.97 seconds)
+✔️ migration-guard (1.18 seconds)
+🥊 gate (1.80 seconds)

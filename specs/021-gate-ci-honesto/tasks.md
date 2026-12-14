@@ -30,19 +30,19 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 
 ## Phase 1: Setup — medições de base (quickstart §0, sem código)
 
-- [ ] T001 Conferir a pré-condição: branch `021-gate-ci-honesto`; `git status` limpo fora de `specs/021-gate-ci-honesto/`, `docs/product/021-*`, `docs/adr/0042-*`, `docs/adr/README.md`, `docs/token-ledger.md`, `docs/homologacao/tecnica/familias-e-backlog.md` e `.specify/feature.json`; Docker ligado (`docker ps`)
-- [ ] T002 Com o Docker LIGADO, gravar em `specs/021-gate-ci-honesto/evidence/00-base-*.txt` (quickstart §0):
+- [x] T001 Conferir a pré-condição: branch `021-gate-ci-honesto`; `git status` limpo fora de `specs/021-gate-ci-honesto/`, `docs/product/021-*`, `docs/adr/0042-*`, `docs/adr/README.md`, `docs/token-ledger.md`, `docs/homologacao/tecnica/familias-e-backlog.md` e `.specify/feature.json`; Docker ligado (`docker ps`)
+- [x] T002 Com o Docker LIGADO, gravar em `specs/021-gate-ci-honesto/evidence/00-base-*.txt` (quickstart §0):
   - a lista de ids coletados do pytest (`--collect-only -q`) e do vitest (raiz);
   - a linha "N passed, M skipped" da suíte do servidor;
   - coletados, passados e pulados dos 10 `test_billing_*`;
   - o tempo de `docker ps` frio e quente.
-- [ ] T003 Com o Docker PARADO, gravar o vermelho de hoje (quickstart §0): o tempo e a saída de `pnpm gate:all` (~4 min, "82%") e de `uv run pytest` à mão (1 ERROR, `test_entitlement_gate.py:143`). Religar o Docker depois
+- [x] T003 Com o Docker PARADO, gravar o vermelho de hoje (quickstart §0): o tempo e a saída de `pnpm gate:all` (~4 min, "82%") e de `uv run pytest` à mão (1 ERROR, `test_entitlement_gate.py:143`). Religar o Docker depois
 
 ---
 
 ## Phase 2: Foundational — o ADR (commit 1) e o PR em rascunho
 
-- [ ] T004 Commitar `docs/adr/0042-gate-e-ci-honestos.md` + a linha do índice em `docs/adr/README.md`, junto com os artefatos da spec, o brief e as linhas do ledger, que estão pendentes de commit (commit `docs(021): spec, plano e ADR-0042 (Proposed)`). **Autorização do dono para o commit; NÃO empurrar sem autorização separada**
+- [x] T004 Commitar `docs/adr/0042-gate-e-ci-honestos.md` + a linha do índice em `docs/adr/README.md`, junto com os artefatos da spec, o brief e as linhas do ledger, que estão pendentes de commit (commit `docs(021): spec, plano e ADR-0042 (Proposed)`). **Autorização do dono para o commit; NÃO empurrar sem autorização separada**
 - [ ] T005 Com a autorização do dono: conferir o Docker, empurrar e abrir a PR **em rascunho** para `develop` (o CI só roda em PR, P2). Anotar o link em `evidence/`
 
 **Checkpoint**: PR rascunho aberto; CI de base verde.
@@ -53,7 +53,7 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 
 **Goal**: FR-001/002/003, SC-001/002. **Independent Test**: quickstart §1.
 
-- [ ] T006 [US1] Criar `packages/repo-audit/tests/gate-scripts.test.ts`, parte do `check-docker.mjs`, com caixa-preta via `spawnSync(process.execPath, [script])`:
+- [x] T006 [US1] Criar `packages/repo-audit/tests/gate-scripts.test.ts`, parte do `check-docker.mjs`, com caixa-preta via `spawnSync(process.execPath, [script])`:
   - parado, com `DOCKER_HOST` para um endereço inexistente → sai 1 e a mensagem nomeia o Docker;
   - travado, com um servidor TCP que aceita e nunca responde e `--timeout-ms=1000` → sai 2 com "não respondeu";
   - ausente, com PATH sem `docker` → sai 3;
@@ -61,9 +61,9 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
   - a mensagem NÃO contém número de porcentagem (P-1).
 
   Ver **vermelho** (script ausente) e gravar.
-- [ ] T007 [US1] Criar `scripts/check-docker.mjs` conforme contracts §1: `docker ps --quiet`, timeout padrão 10 s, `--timeout-ms=N`, quatro saídas, mensagem em pt-BR sem número; em sucesso imprime "Docker respondeu em N ms". Âncora `// @doc ADR-0042 §1 — …`
-- [ ] T008 [US1] Em `package.json`, pôr `node scripts/check-docker.mjs &&` no início de `gate:all` e de `gate:be`. O literal `pnpm gate:all` do `lefthook.yml` e do `ci.yml` não muda (FR-002)
-- [ ] T009 [US1] Provar (quickstart §1.1–§1.5) e gravar:
+- [x] T007 [US1] Criar `scripts/check-docker.mjs` conforme contracts §1: `docker ps --quiet`, timeout padrão 10 s, `--timeout-ms=N`, quatro saídas, mensagem em pt-BR sem número; em sucesso imprime "Docker respondeu em N ms". Âncora `// @doc ADR-0042 §1 — …`
+- [x] T008 [US1] Em `package.json`, pôr `node scripts/check-docker.mjs &&` no início de `gate:all` e de `gate:be`. O literal `pnpm gate:all` do `lefthook.yml` e do `ci.yml` não muda (FR-002)
+- [x] T009 [US1] Provar (quickstart §1.1–§1.5) e gravar:
   - parado ≤ 10 s;
   - endereço inexistente;
   - travado simulado ≤ 20 s;
@@ -71,7 +71,7 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
   - `git push` com o Docker parado, recusado pelo pre-push. Se passar de 10 s por causa do `migration-guard`, acrescentar `piped: true` ao `pre-push` do `lefthook.yml` e repetir;
   - Docker ligado: as duas sondas somadas ≤ 3 s. Se passar, aplicar o recuo do R1 (`gate:be:corpo`);
   - mutação: sem a sonda, a mensagem de cobertura volta.
-- [ ] T010 [US1] `pnpm gate:all` verde com o Docker ligado → commit `fix(gate): sem Docker o gate diz "Docker" em segundos (US1)`
+- [x] T010 [US1] `pnpm gate:all` verde com o Docker ligado → commit `fix(gate): sem Docker o gate diz "Docker" em segundos (US1)`
 
 ---
 
