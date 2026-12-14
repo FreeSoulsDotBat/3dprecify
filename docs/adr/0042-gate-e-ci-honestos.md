@@ -107,6 +107,10 @@ suíte não é prova. O resto dos pontos é da mesma família, F-13 ("guarda que
 - O `testTimeout` fica declarado uma vez. **Qual das duas declarações sai é decidido por medição:** mutar o valor para
   1 ms e ver qual vale. A documentação do vitest 4 diz que um projeto referenciado por diretório não herda a
   configuração da raiz.
+- **Medido (2026-12-14):** com `testTimeout: 1` na raiz, os 194 arquivos e os 2218 testes passaram, ou seja, a
+  declaração da raiz era código morto. Com `1` em `apps/web/vitest.config.ts`, 1006 testes estouraram o tempo. Fica
+  só a de `apps/web`, com o teto de 20 s: as páginas pesadas passam de 5 s sob a suíte completa com cobertura
+  (medido em 2026-08-31), e 20 s não mascara um travamento de verdade. Evidência: `evidence/73` e `evidence/74`.
 
 ### §8 Base da suíte do servidor
 - **Os 10 arquivos de teste da cobrança** vão para `backend/tests/billing/` (com `git mv`). O conftest dessa pasta

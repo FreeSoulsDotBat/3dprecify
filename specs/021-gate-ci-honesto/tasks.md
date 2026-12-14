@@ -195,10 +195,10 @@ tempo-limite) e, se ele não responder, PARA e avisa. Nunca usa `--no-verify`.
 
 **Goal**: FR-016. **Independent Test**: quickstart §7.
 
-- [ ] T037 [US7] Medir qual `testTimeout` vale (quickstart §7): pôr `testTimeout: 1` em `vitest.config.ts` (raiz) e rodar o projeto `apps/web` pela raiz, depois o mesmo no `apps/web/vitest.config.ts`. Gravar. Apagar a declaração que se provar morta e deixar a viva com a âncora de procedência
-- [ ] T038 [US7] Em `package.json`: `"test": "vitest run"` e sai o alias `"gate"`. Provar que `pnpm test` e `pnpm test:coverage` coletam o mesmo número de testes. Gravar
-- [ ] T039 [P] [US7] [US9] Reescrever `.github/pull_request_template.md` em pt-BR, citando `pnpm gate:all` como o gate único. Em `docs/templates/dod-evidence.md`, uma linha só com `pnpm gate:all`. Specs antigas não são tocadas
-- [ ] T040 [US7] `pnpm gate:all` verde → commit `chore(testes): um jeito de rodar os testes JS e um nome para o gate (US7)`
+- [x] T037 [US7] Medir qual `testTimeout` vale (quickstart §7): pôr `testTimeout: 1` em `vitest.config.ts` (raiz) e rodar o projeto `apps/web` pela raiz, depois o mesmo no `apps/web/vitest.config.ts`. Gravar. Apagar a declaração que se provar morta e deixar a viva com a âncora de procedência
+- [x] T038 [US7] Em `package.json`: `"test": "vitest run"` e sai o alias `"gate"`. Provar que `pnpm test` e `pnpm test:coverage` coletam o mesmo número de testes. Gravar
+- [x] T039 [P] [US7] [US9] Reescrever `.github/pull_request_template.md` em pt-BR, citando `pnpm gate:all` como o gate único. Em `docs/templates/dod-evidence.md`, uma linha só com `pnpm gate:all`. Specs antigas não são tocadas
+- [x] T040 [US7] `pnpm gate:all` verde → commit `chore(testes): um jeito de rodar os testes JS e um nome para o gate (US7)`
 
 ---
 

@@ -4,8 +4,7 @@ Paste this block into the increment's PR. Visual homologation is **advisory now,
 screenshots + the owner's confirmation are the record, not a hard CI block — yet.
 
 ## Gates (paste command output / links)
-- [ ] `pnpm gate` green (format · lint+boundaries · depcruise · typecheck · coverage)
-- [ ] backend gate green (ruff · ruff format · basedpyright strict · pytest · import-linter)
+- [ ] `pnpm gate:all` green (frontend: format · lint+boundaries · depcruise · typecheck · coverage; backend: ruff · ruff format · basedpyright strict · pytest · import-linter)
 - [ ] CI run green (link): __________
 - [ ] Coverage ratchet not lowered (pricing-core ~100%): __________
 - [ ] No secret committed (gitleaks/trufflehog clean)
