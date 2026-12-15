@@ -16,7 +16,6 @@ from fastapi.testclient import TestClient
 from app import auth
 from app.main import create_app
 from app.settings import Settings
-from tests.conftest import requires_db
 
 
 def _patch_verify(monkeypatch: pytest.MonkeyPatch, uid: str) -> None:
@@ -66,7 +65,6 @@ def test_signed_out_is_401(client: TestClient) -> None:
     assert r.json()["error"]["code"] == "UNAUTHENTICATED"
 
 
-@requires_db
 def test_never_granted_reads_none(db_client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     _patch_verify(monkeypatch, "ent-none-1")
     r = db_client.get("/api/v1/entitlement", headers={"Authorization": "Bearer t"})
@@ -74,7 +72,6 @@ def test_never_granted_reads_none(db_client: TestClient, monkeypatch: pytest.Mon
     assert r.json() == {"status": "none"}
 
 
-@requires_db
 def test_active_reads_source_and_expiry_but_never_grantor(
     db_client: TestClient, migrated_db: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -89,7 +86,6 @@ def test_active_reads_source_and_expiry_but_never_grantor(
     assert set(body.keys()) <= {"status", "source", "expiresAt"}  # grantor NEVER leaks
 
 
-@requires_db
 def test_lapsed_reads_lapsed(
     db_client: TestClient, migrated_db: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -1,0 +1,7 @@
+$ node scripts/check-docker.mjs && pnpm gate:fe && pnpm gate:be
+[gate] O Docker não respondeu em 10 s: ele parece TRAVADO (aceita a conexão, mas não atende).
+O gate parou aqui, antes de qualquer outro passo.
+
+Como resolver: reinicie o Docker Desktop e rode o comando de novo.
+Passo a passo (inclusive quando fechar a janela não basta): docs/environments.md, seção "Ferramentas locais".
+[ELIFECYCLE] Command failed with exit code 2.

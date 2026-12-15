@@ -1,0 +1,110 @@
+
+ RUN  v4.1.9 D:/projects/3dprecify
+
+ ❯ |@3dprecify/repo-audit| tests/gate-scripts.test.ts (6 tests | 4 failed) 260ms
+     × o script existe 6ms
+     × Docker parado: sai 1 e a mensagem nomeia o Docker 44ms
+     × Docker travado (aceita e nunca responde): sai 2 com 'não respondeu' 56ms
+     × Docker ausente (PATH sem `docker`): sai 3 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@3dprecify/repo-audit| tests/gate-scripts.test.ts > scripts/check-docker.mjs > o script existe
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gate-scripts.test.ts:48:71
+     46| describe("scripts/check-docker.mjs", () => {
+     47|     it("o script existe", () => {
+     48|         expect(existsSync(join(ROOT, "scripts", "check-docker.mjs"))).…
+       |                                                                       ^
+     49|     });
+     50|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |@3dprecify/repo-audit| tests/gate-scripts.test.ts > scripts/check-docker.mjs > Docker parado: sai 1 e a mensagem nomeia o Docker
+AssertionError: expected 'node:internal/modules/cjs/loader:1459…' to contain 'Docker'
+
+- Expected
++ Received
+
+- Docker
++ node:internal/modules/cjs/loader:1459
++   throw err;
++   ^
++ 
++ Error: Cannot find module 'D:\projects\3dprecify\scripts\check-docker.mjs'
++     at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)
++     at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)
++     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)
++     at Module._load (node:internal/modules/cjs/loader:1242:25)
++     at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
++     at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
++     at node:internal/main/run_main_module:33:47 {
++   code: 'MODULE_NOT_FOUND',
++   requireStack: []
++ }
++ 
++ Node.js v24.14.0
++
+
+ ❯ tests/gate-scripts.test.ts:54:25
+     52|         const r = await rodar("check-docker.mjs", [], { DOCKER_HOST: "…
+     53|         expect(r.status).toBe(1);
+     54|         expect(r.saida).toContain("Docker");
+       |                         ^
+     55|         expect(r.saida).toContain("docs/environments.md");
+     56|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |@3dprecify/repo-audit| tests/gate-scripts.test.ts > scripts/check-docker.mjs > Docker travado (aceita e nunca responde): sai 2 com 'não respondeu'
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/gate-scripts.test.ts:68:30
+     66|                 DOCKER_HOST: `tcp://127.0.0.1:${porta}`,
+     67|             });
+     68|             expect(r.status).toBe(2);
+       |                              ^
+     69|             expect(r.saida).toContain("não respondeu");
+     70|             expect(r.saida).toContain("Docker");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |@3dprecify/repo-audit| tests/gate-scripts.test.ts > scripts/check-docker.mjs > Docker ausente (PATH sem `docker`): sai 3
+AssertionError: expected 1 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ tests/gate-scripts.test.ts:80:26
+     78|         temporarios.push(vazio);
+     79|         const r = await rodar("check-docker.mjs", [], { PATH: vazio });
+     80|         expect(r.status).toBe(3);
+       |                          ^
+     81|         expect(r.saida).toContain("docker");
+     82|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  15:50:04
+   Duration  520ms (transform 34ms, setup 0ms, import 69ms, tests 260ms, environment 0ms)
+

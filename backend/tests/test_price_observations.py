@@ -24,10 +24,7 @@ from fastapi.testclient import TestClient
 
 from app.main import create_app
 from app.settings import Settings
-from tests.conftest import requires_db
 from tests.helpers import patch_verify, seed_grant
-
-pytestmark = requires_db
 
 PATH = "/api/v1/price-observations"
 SUBJECT_A = "018f5a3a-0000-7000-8000-00000000000a"

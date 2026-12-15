@@ -18,7 +18,7 @@ if [ "$branch" != "develop" ]; then
 fi
 
 if ! command -v graphify >/dev/null 2>&1; then
-  echo "[graph-refresh] graphify not installed — skipping (fallback: pnpm graph:update)"
+  echo "[graph-refresh] graphify não está instalado — pulando; a instrução está em docs/environments.md (Ferramentas locais)"
   exit 0
 fi
 

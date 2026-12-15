@@ -1,0 +1,354 @@
+$ node scripts/check-docker.mjs && pnpm gate:fe && pnpm gate:be
+[gate] Docker respondeu em 0.1 s.
+$ pnpm format:check && pnpm lint && pnpm depcruise && pnpm typecheck && pnpm test:coverage
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+$ eslint .
+$ depcruise packages apps --config .dependency-cruiser.cjs
+
+✔ no dependency violations found (701 modules, 1576 dependencies cruised)
+
+$ pnpm -r typecheck
+Scope: 4 of 5 workspace projects
+packages/fee-ingest typecheck$ tsc --noEmit
+packages/pricing-core typecheck$ tsc --noEmit
+packages/repo-audit typecheck$ tsc --noEmit
+packages/repo-audit typecheck: Done
+packages/fee-ingest typecheck: Done
+packages/pricing-core typecheck: Done
+apps/web typecheck$ tsc --noEmit
+apps/web typecheck: Done
+$ vitest run --coverage
+
+ RUN  v4.1.9 D:/projects/3dprecify
+      Coverage enabled with v8
+
+Not implemented: navigation to another Document
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: navigation to another Document
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+Not implemented: Window's scrollTo() method
+
+ Test Files  194 passed (194)
+      Tests  2220 passed (2220)
+   Start at  17:00:33
+   Duration  43.93s (transform 12.52s, setup 0ms, import 210.17s, tests 150.54s, environment 171.80s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   90.05 |    86.09 |   88.18 |   91.41 |                   
+ apps/web/src      |       0 |        0 |       0 |       0 |                   
+  main.tsx         |       0 |        0 |       0 |       0 | 16-44             
+ apps/web/src/app  |      75 |    63.85 |   78.94 |   78.31 |                   
+  app-shell.tsx    |    4.16 |        0 |       0 |    5.26 | 21-65             
+  providers.tsx    |     100 |       90 |     100 |     100 | 48                
+  router.tsx       |     100 |       88 |     100 |     100 | ...51-152,175,210 
+ ...c/entities/bom |   80.85 |    83.33 |   85.71 |   84.61 |                   
+  use-bom.ts       |    77.5 |    83.33 |   81.25 |   81.25 | 96,125-130        
+ ...tities/catalog |   74.54 |    79.01 |      75 |   73.61 |                   
+  ...servations.ts |     100 |    89.28 |     100 |     100 | 64,187-190        
+  ...ct-summary.ts |     100 |    86.66 |     100 |     100 | 24,27             
+  use-catalog.ts   |   53.84 |     64.7 |   57.89 |    52.5 | ...84-265,281,309 
+ ...tities/history |   91.33 |    84.74 |   93.65 |   93.04 |                   
+  ...en-payload.ts |      94 |    73.33 |     100 |     100 | ...41,417,443-445 
+  ...ory-format.ts |     100 |    95.83 |     100 |     100 | 98                
+  outbox.ts        |   98.78 |    89.18 |     100 |     100 | 204,280-336       
+  use-history.ts   |    82.6 |    84.69 |   84.31 |   83.33 | ...44,363,421-452 
+ ...ities/scenario |   97.29 |    87.05 |   95.65 |   97.87 |                   
+  ...g-document.ts |      95 |    93.75 |     100 |     100 | 108               
+  use-scenarios.ts |   97.14 |    78.26 |   93.33 |   96.55 | 120-121           
+ .../entities/user |   91.66 |    85.71 |   94.11 |   90.32 |                   
+  ...ntitlement.ts |   88.88 |    94.11 |   83.33 |   86.66 | 61,85             
+  use-identity.ts  |      90 |       75 |     100 |    87.5 | 36                
+  user.ts          |     100 |       50 |     100 |     100 | 21-26             
+ .../features/auth |       0 |        0 |       0 |       0 |                   
+  ...in-screen.tsx |       0 |        0 |       0 |       0 | 14-60             
+ ...atures/billing |   88.15 |    82.08 |   84.61 |   88.81 |                   
+  billing-cta.tsx  |   94.73 |     92.3 |     100 |   94.44 | 52                
+  plan-panel.tsx   |   87.71 |    83.63 |   71.42 |   89.28 | 214-251           
+  plan-view.ts     |   94.11 |    81.25 |     100 |     100 | 68,72-99          
+  ...bscription.ts |   52.63 |       20 |   66.66 |      50 | 41,62-89          
+ ...c/features/bom |     100 |    87.69 |     100 |     100 |                   
+  bom-compute.ts   |     100 |       75 |     100 |     100 | 36                
+  ...line-card.tsx |     100 |    95.83 |     100 |     100 | 103               
+  ...el-rollup.tsx |     100 |    79.31 |     100 |     100 | 19,38-50,87       
+ ...res/calculator |   94.06 |    88.05 |   95.34 |   94.46 |                   
+  ...ator-model.ts |   95.96 |    87.33 |     100 |   95.65 | 163,536-547       
+  ...tor-schema.ts |   96.72 |       80 |     100 |   96.29 | 142-146           
+  ...og-prefill.ts |     100 |       50 |     100 |     100 | 37                
+  ...ry-picker.tsx |   83.33 |    88.88 |   77.77 |   84.09 | 63-67,320-328     
+  ...field-plan.ts |   97.77 |    86.84 |     100 |     100 | 64-68,119-127     
+  fee-prefill.ts   |   93.75 |    93.18 |     100 |   96.66 | 76,204            
+  ...s-summary.tsx |   88.88 |    81.25 |     100 |     100 | 33,53-54          
+  machine-cost.ts  |     100 |    93.75 |     100 |     100 | 18                
+  ...ace-change.ts |       0 |      100 |       0 |       0 | 21-33             
+  ...ct-mapping.ts |     100 |     72.5 |     100 |     100 | 76-99,106,140     
+  ...rio-bridge.ts |     100 |    89.79 |     100 |     100 | ...13,141-171,291 
+  time-input.ts    |     100 |    96.29 |     100 |     100 | 70                
+  ...es-warning.ts |   77.77 |      100 |      75 |   71.42 | 13-14             
+ ...tor/form-atoms |      50 |    33.33 |   57.14 |   51.42 |                   
+  hours-field.tsx  |   17.39 |    14.28 |      25 |   19.04 | 36-58             
+ ...form-molecules |   79.66 |    63.63 |   78.12 |   78.18 |                   
+  ...fee-field.tsx |     100 |       50 |     100 |     100 | 41-43,61-87       
+  ...led-field.tsx |     100 |       75 |     100 |     100 | 30                
+  ...-checkbox.tsx |   11.11 |        0 |       0 |   11.11 | 32-51             
+  ...-hm-field.tsx |   69.23 |       25 |   57.14 |   69.23 | 34,45-46,65       
+ ...form-organisms |   89.09 |    74.45 |   80.43 |   89.62 |                   
+  ...ce-blocks.tsx |    90.9 |       84 |     100 |     100 | 33-38,50,87       
+  channel-slot.tsx |   74.07 |    53.19 |   63.15 |      72 | 154-215,297       
+  field-group.tsx  |     100 |       50 |     100 |     100 | 29                
+  ...st-fields.tsx |   91.11 |    88.46 |   83.33 |    90.9 | 80-81,167,182     
+  ...e-results.tsx |     100 |    82.75 |     100 |     100 | ...02,106,120-121 
+ ...atures/catalog |   89.06 |    81.32 |   83.19 |   89.88 |                   
+  ...-controls.tsx |     100 |       92 |     100 |     100 | 92,146            
+  ...nse-table.tsx |   83.33 |    66.66 |   66.66 |   83.33 | 74                
+  ...er-detail.tsx |   93.33 |    81.81 |    87.5 |   93.33 | 97                
+  ...el-states.tsx |   57.14 |       50 |      50 |   57.14 | 16-24,70          
+  ...log-panel.tsx |   82.97 |    77.27 |   68.42 |   84.88 | ...49,377,467-487 
+  ...log-schema.ts |   93.84 |       75 |     100 |   93.33 | 46-47,62-63       
+  ...nts-panel.tsx |   90.47 |       80 |      80 |   89.47 | 69-70             
+  kits-panel.tsx   |   93.75 |       50 |      90 |   93.33 | 61                
+  ...ers-panel.tsx |   71.42 |       50 |      50 |   73.68 | 40-41,64-66       
+  ...rice-state.ts |   83.33 |    83.33 |     100 |     100 | 13                
+  ...cts-panel.tsx |   92.77 |    89.09 |    91.3 |   93.33 | ...29,156,213-221 
+ ...atures/history |   88.63 |    83.91 |   83.96 |   91.58 |                   
+  ...y-actions.tsx |      45 |       70 |   14.28 |   47.36 | 24-25,48-79       
+  export-sheet.tsx |   97.05 |    97.72 |     100 |     100 | 120               
+  ...ox-syncer.tsx |   96.15 |    83.33 |     100 |     100 | 34                
+  ...e-builder.tsx |   88.88 |       75 |   89.47 |    94.5 | ...23,223-224,276 
+  ...talog-item.ts |   71.42 |     87.5 |     100 |   83.33 | 43                
+  ...em-picker.tsx |   89.47 |    74.07 |      75 |   89.47 | 57-69             
+  quote-review.tsx |   89.47 |    95.65 |   88.88 |   93.75 | 199               
+  ...hot-sheet.tsx |   97.56 |     92.3 |     100 |     100 | 119               
+  ...box-guard.tsx |   94.23 |       85 |   86.66 |   95.74 | 87-94             
+  ...ot-manage.tsx |   82.85 |     62.5 |   71.42 |   82.35 | ...,83,99,110-115 
+ ...ures/scenarios |   90.17 |    83.01 |   95.23 |   93.15 |                   
+  ...io-dialog.tsx |   81.81 |       50 |   71.42 |      85 | 50,56-66          
+  ...rio-sheet.tsx |   89.74 |       75 |     100 |   91.89 | 52-53,67          
+  ...rio-sheet.tsx |   93.18 |    90.32 |   91.66 |   92.68 | 109-110,160       
+  ...ntext-bar.tsx |   89.06 |    82.85 |     100 |   93.33 | 96-97,132,146     
+  ...ist-sheet.tsx |    92.3 |     85.5 |     100 |   96.72 | 60,242            
+ .../pages/account |   89.28 |    84.09 |   92.85 |   88.46 |                   
+  account-page.tsx |   89.28 |    84.09 |   92.85 |   88.46 | 140,188-194,303   
+ .../src/pages/bom |   92.38 |    85.44 |    88.7 |   92.61 |                   
+  ...es-column.tsx |   91.66 |    72.72 |   88.88 |   91.66 | 100               
+  bom-page.tsx     |   91.78 |    86.17 |   88.88 |   92.18 | ...39,394,425,492 
+  ...ary-panel.tsx |      80 |    77.77 |   71.42 |      80 | 88-93             
+  ...arketplace.ts |     100 |    93.75 |     100 |     100 | 17                
+ ...ges/calculator |   81.08 |    83.33 |   72.22 |   85.29 |                   
+  ...page-body.tsx |      80 |      100 |      75 |      80 | 147               
+  ...it-blocks.tsx |      90 |     62.5 |     100 |     100 | 26-46             
+  ...ator-page.tsx |   73.84 |    73.52 |   43.75 |   77.04 | ...47-263,346-373 
+  ...cker-card.tsx |   93.54 |    91.66 |     100 |     100 | 46-52             
+ .../pages/catalog |   88.61 |    87.43 |   90.56 |   93.25 |                   
+  catalog-page.tsx |   91.52 |    81.81 |   92.85 |   97.95 | 137               
+  ...page-body.tsx |     100 |     87.5 |     100 |     100 | 108               
+  ...ge-header.tsx |     100 |     92.5 |     100 |     100 | 49,59,124         
+  product-page.tsx |   85.12 |    86.88 |   84.61 |   89.71 | ...18,238,258,389 
+ ...rc/pages/error |      90 |       90 |      80 |    87.5 |                   
+  error-page.tsx   |      90 |       90 |      80 |    87.5 | 52                
+ .../pages/history |    77.2 |    77.65 |   76.47 |   80.39 |                   
+  ...ilter-bar.tsx |   62.16 |    41.66 |    62.5 |   67.74 | ...42,158,170-172 
+  ...te-states.tsx |      75 |      100 |   66.66 |      75 | 31                
+  ...ry-ledger.tsx |   88.52 |    86.07 |      75 |   90.56 | 115-117,162-243   
+  history-page.tsx |   43.58 |    57.69 |   28.57 |   44.82 | 86-111            
+  ...ue-banner.tsx |   95.65 |    94.73 |     100 |   94.73 | 41                
+  ...line-input.ts |       0 |        0 |       0 |       0 | 22-68             
+  recalc-today.tsx |   88.05 |    81.13 |   85.71 |   90.16 | ...69-270,285-301 
+  ...-channels.tsx |   91.66 |       55 |     100 |     100 | 20-46,97-109      
+  ...tail-page.tsx |    93.1 |    93.61 |     100 |   96.15 | 62                
+  ...ail-quote.tsx |     100 |    77.77 |     100 |     100 | 60-66,85,129      
+  ...ync-alert.tsx |     100 |     90.9 |     100 |     100 | 49                
+  ...tail-tech.tsx |   83.33 |    71.42 |      80 |      90 | 38                
+ .../pages/sign-in |       0 |      100 |       0 |       0 |                   
+  sign-in-page.tsx |       0 |      100 |       0 |       0 | 7                 
+ ...src/shared/api |    90.9 |    77.58 |    87.5 |   94.02 |                   
+  ...r-messages.ts |     100 |    83.33 |     100 |     100 | 33                
+  transport.ts     |   90.14 |    76.92 |   84.61 |   93.44 | 77,100-101,192    
+ ...shared/billing |     100 |    97.43 |     100 |     100 |                   
+  ...r-upgrade.tsx |     100 |    91.66 |     100 |     100 | 83                
+ ...ed/fee-catalog |   98.54 |    96.72 |   96.22 |   99.43 |                   
+  fee-catalog.ts   |     100 |    96.92 |     100 |     100 | 62,357            
+  ...ee-catalog.ts |   94.54 |    94.11 |   86.66 |   97.72 | 185               
+ ...src/shared/lib |   94.08 |     93.1 |   92.55 |   94.36 |                   
+  decimal-leaf.ts  |   94.11 |    92.85 |     100 |   91.66 | 37                
+  decimal-ptbr.ts  |     100 |    94.73 |     100 |     100 | 65,67             
+  env.ts           |     100 |       50 |     100 |     100 | 32                
+  ...miss-store.ts |   95.45 |       75 |     100 |     100 | 21                
+  firebase.ts      |      20 |       25 |       0 |      20 | 15-30             
+  ...est-helper.ts |   87.17 |     62.5 |   78.57 |   87.87 | 75-80,108         
+  ...miss-store.ts |   85.71 |       50 |     100 |     100 | 29                
+  save-file.ts     |    92.3 |       75 |     100 |     100 | 14                
+  ...ed-preload.ts |    92.3 |      100 |      80 |    90.9 | 35                
+  ...ld-warning.ts |     100 |    94.11 |     100 |     100 | 53                
+  use-is-wide.ts   |   95.45 |      100 |   88.88 |   94.73 | 40                
+ .../observability |   93.75 |     87.5 |     100 |     100 |                   
+  sentry.ts        |   93.75 |     87.5 |     100 |     100 | 30,75             
+ ...shared/session |   75.75 |       55 |   86.66 |   79.16 |                   
+  session-store.ts |   55.55 |    42.85 |   66.66 |   61.53 | 48-59             
+  ...-out-guard.ts |     100 |    83.33 |     100 |     100 | 17                
+ .../src/shared/ui |   92.89 |    93.47 |   89.04 |   96.62 |                   
+  alert.tsx        |    87.5 |       95 |     100 |     100 | 37                
+  ...kdown-row.tsx |     100 |    93.75 |     100 |     100 | 26                
+  button.tsx       |     100 |    95.23 |     100 |     100 | 44                
+  card.tsx         |     100 |    93.33 |     100 |     100 | 29                
+  icon.tsx         |     100 |    66.66 |     100 |     100 | 75-76             
+  info-tip.tsx     |   93.75 |      100 |   83.33 |     100 |                   
+  logo.tsx         |     100 |    83.33 |     100 |     100 | 32-36             
+  ...rail-store.ts |   94.44 |       75 |     100 |     100 | 29                
+  number-field.tsx |     100 |    96.42 |     100 |     100 | 57                
+  ornament.tsx     |       0 |        0 |       0 |       0 | 17-21             
+  segmented.tsx    |   95.45 |    94.73 |     100 |      95 | 64                
+  select.tsx       |     100 |    66.66 |     100 |     100 | 31-46             
+  theme-store.ts   |   88.23 |    66.66 |   85.71 |   93.75 | 55                
+  toast.tsx        |   76.92 |    88.88 |   68.75 |   88.23 | 33,65             
+ ...idgets/app-nav |   89.28 |    91.42 |     100 |    91.3 |                   
+  app-nav.tsx      |   89.28 |    91.42 |     100 |    91.3 | 65,68             
+ ...om-line-editor |   90.62 |    83.33 |   81.25 |   92.59 |                   
+  ...ne-editor.tsx |   90.62 |    83.33 |   81.25 |   92.59 | 191-200           
+ ...offline-banner |       0 |        0 |       0 |       0 |                   
+  ...ne-banner.tsx |       0 |        0 |       0 |       0 | 19-21             
+ ...ts/page-header |   86.66 |    77.77 |     100 |     100 |                   
+  page-header.tsx  |   86.66 |    77.77 |     100 |     100 | 44-45             
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 90.05% ( 4917/5460 )
+Branches     : 86.09% ( 3832/4451 )
+Functions    : 88.18% ( 1396/1583 )
+Lines        : 91.41% ( 4417/4832 )
+================================================================================
+$ node scripts/check-docker.mjs && cd backend && uv run ruff check . && uv run ruff format --check . && uv run basedpyright && uv run pytest -q --require-db --cov=app --cov-fail-under=82 && uv run lint-imports
+[gate] Docker respondeu em 0.1 s.
+All checks passed!
+112 files already formatted
+0 errors, 0 warnings, 0 notes
+........................................................................ [ 11%]
+.....s.................................................................. [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................................................ [ 66%]
+........................................................................ [ 77%]
+........................................................................ [ 88%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\projects\3dprecify\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_boms.py: 21 warnings
+tests/test_catalog_name_conflict.py: 4 warnings
+tests/test_conformance.py: 1 warning
+tests/test_filaments.py: 8 warnings
+tests/test_history.py: 41 warnings
+tests/test_price_observations.py: 14 warnings
+tests/test_printers.py: 9 warnings
+tests/test_products.py: 16 warnings
+tests/test_products_fixed_price.py: 7 warnings
+tests/test_retired_waste_field_wire.py: 7 warnings
+tests/test_scenarios.py: 13 warnings
+  D:\projects\3dprecify\backend\.venv\Lib\site-packages\starlette\_exception_handler.py:59: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    response = await handler(conn, exc)  # type: ignore[arg-type]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.11-final-0 _______________
+
+Name                                     Stmts   Miss  Cover
+------------------------------------------------------------
+app\__init__.py                              0      0   100%
+app\api\__init__.py                          0      0   100%
+app\api\billing.py                         128     16    88%
+app\api\boms.py                            240     57    76%
+app\api\catalog_resolver.py                 85      7    92%
+app\api\entitlement.py                      19      2    89%
+app\api\export.py                           25      3    88%
+app\api\fee_catalog.py                      98      0   100%
+app\api\filaments.py                       102     15    85%
+app\api\history.py                         202     31    85%
+app\api\me.py                               11      0   100%
+app\api\naming.py                           36      8    78%
+app\api\price_observations.py               86      4    95%
+app\api\printers.py                        104     15    86%
+app\api\products.py                        230     33    86%
+app\api\scenarios.py                       309     99    68%
+app\auth.py                                 43      5    88%
+app\billing\__init__.py                      1      0   100%
+app\billing\checkout.py                     36     17    53%
+app\billing\events.py                       13      0   100%
+app\billing\grant_writer.py                 71     15    79%
+app\billing\providers\__init__.py            1      0   100%
+app\billing\providers\mercadopago.py       115     21    82%
+app\billing\reconcile.py                    35      5    86%
+app\billing\signature.py                    40      3    92%
+app\billing\states.py                        9      0   100%
+app\billing\subscription.py                 43     13    70%
+app\db\__init__.py                          20      0   100%
+app\entitlement\__init__.py                 54     12    78%
+app\errors.py                               70      4    94%
+app\lib\__init__.py                          0      0   100%
+app\lib\name_norm.py                        15      0   100%
+app\main.py                                 87      1    99%
+app\models\__init__.py                      11      0   100%
+app\models\account.py                       30      0   100%
+app\models\base.py                          22      2    91%
+app\models\billing.py                       31      0   100%
+app\models\catalog.py                       35      0   100%
+app\models\kit.py                           48      0   100%
+app\models\observation.py                   21      0   100%
+app\models\product.py                       42      0   100%
+app\models\scenario.py                      19      0   100%
+app\models\snapshot.py                      35      0   100%
+app\observability.py                        37      5    86%
+app\scripts\__init__.py                      0      0   100%
+app\scripts\erase_account.py                81     34    58%
+app\scripts\grant_premium.py                96     38    60%
+app\scripts\reconcile_subscriptions.py      26      1    96%
+app\services\__init__.py                     0      0   100%
+app\services\quote_render.py               218      2    99%
+app\settings.py                             38      0   100%
+app\validation.py                           47      0   100%
+------------------------------------------------------------
+TOTAL                                     3165    468    85%
+Required test coverage of 82% reached. Total coverage: 85.21%
+648 passed, 1 skipped, 142 warnings in 260.95s (0:04:20)
+=============
+Import Linter
+=============
+
+
+---------
+Contracts
+---------
+
+Analyzed 52 files, 151 dependencies.
+------------------------------------
+
+Settings is a dependency-free leaf KEPT
+E2 layering: api -> entitlement -> db KEPT
+E4 layering: api -> services -> models KEPT
+E6 layering: api -> billing -> models KEPT
+app.lib is a dependency-free leaf KEPT
+Financial validators are a dependency-free leaf KEPT
+
+Contracts: 6 kept, 0 broken.

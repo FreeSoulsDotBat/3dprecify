@@ -27,10 +27,6 @@ import pytest
 import sqlalchemy as sa
 from sqlalchemy.exc import DBAPIError
 
-from tests.conftest import requires_db
-
-pytestmark = requires_db
-
 TOMBSTONE = "anon-titular-removido"
 
 

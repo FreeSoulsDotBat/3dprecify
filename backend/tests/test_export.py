@@ -45,7 +45,6 @@ from app.services.quote_render import (
     render_quote_pdf,
 )
 from app.settings import Settings
-from tests.conftest import requires_db
 from tests.helpers import patch_verify, seed_grant
 
 # ── frozen documents (a client `freezePriceResult` / `freezeBomResult` output) ──────────────────
@@ -470,7 +469,6 @@ def _premium(
     return {"Authorization": "Bearer x"}
 
 
-@requires_db
 class TestExportEndpoints:
     def test_an_active_premium_gets_a_real_pdf_quote(
         self, db_client: TestClient, monkeypatch: pytest.MonkeyPatch, migrated_db: str
@@ -1023,7 +1021,6 @@ class TestQuoteLayout:
 # ════════════════════════════════════════════════════════════════════════════════════════════════
 
 
-@requires_db
 class TestRouteGuarantees:
     def test_the_endpoint_HONOURS_the_opt_in_flag_in_the_ARTIFACT_it_returns(
         self, db_client: TestClient, monkeypatch: pytest.MonkeyPatch, migrated_db: str

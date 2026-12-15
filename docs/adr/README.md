@@ -48,6 +48,7 @@ Every ADR lists ≥3 options with pros/cons/scalability/confidence (Constitution
 | [0039](0039-entidades-referencia-nao-copia.md) | Entidades por referência, não por cópia — super-tabela "item precificável", avulso embutido, apagar = marcar (ARQ-07 da homologação técnica; substitui em parte ADR-0017 §4/§6, ADR-0021 e ADR-0033 §2) | Accepted (2026-12-08) |
 | [0040](0040-motor-de-busca-de-tarifas.md) | O motor de busca de tarifas — um coletor por marketplace, duas fontes por número, vida visível e conserto por agente com o dono no fim (ARQ-09 da homologação técnica; emenda ADR-0010, 0028, 0029) | Accepted (2026-12-09) |
 | [0041](0041-assinaturas-duas-portas-um-admin.md) | Assinaturas com duas portas — um estado canônico, empurrar + puxar + conferir, e um admin único (ARQ-08 da homologação técnica; emenda ADR-0012, 0023, 0035, 0038 e a spec 012) | Accepted (2026-12-11) |
+| [0042](0042-gate-e-ci-honestos.md) | Gate e CI honestos — vermelho diz a causa, verde quer dizer que tudo rodou (FT-01; emenda o pulo sem Docker do ADR-0013) | Proposed (2026-12-14) |
 
 ## Pending (to be written; numbers assigned when authored)
 - ~~Assinaturas — modelo canônico de estados, admin e as duas portas (ARQ-08)~~ → **resolved as ADR-0041**

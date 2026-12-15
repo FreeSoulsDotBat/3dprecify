@@ -38,8 +38,11 @@ def seed_grant(
     email: str | None = None,
     expires_delta_h: int | None = None,
     revoked: bool = False,
+    source: str = "beta",
 ) -> None:
-    """Insert account + ledger grant directly (test seam — production writes go via the CLI)."""
+    """Insere conta + concessão no ledger direto (costura de teste — em produção, só pelo CLI).
+
+    `expires_delta_h=0` vence AGORA; só `None` é sem vencimento."""
     engine = sa.create_engine(db_url)
     now = datetime.now(UTC)
     with engine.begin() as conn:
@@ -54,12 +57,15 @@ def seed_grant(
             sa.text(
                 "INSERT INTO entitlement_grants"
                 " (id, account_uid, source, granted_by, granted_at, expires_at, revoked_at)"
-                " VALUES (gen_random_uuid(), :uid, 'beta', 'test-operator', :now, :exp, :rev)"
+                " VALUES (gen_random_uuid(), :uid, :source, 'test-operator', :now, :exp, :rev)"
             ),
             {
                 "uid": uid,
+                "source": source,
                 "now": now,
-                "exp": (now + timedelta(hours=expires_delta_h)) if expires_delta_h else None,
+                "exp": (now + timedelta(hours=expires_delta_h))
+                if expires_delta_h is not None
+                else None,
                 "rev": now if revoked else None,
             },
         )

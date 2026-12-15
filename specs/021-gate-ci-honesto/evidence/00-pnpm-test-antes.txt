@@ -1,0 +1,50 @@
+$ pnpm -r test
+Scope: 4 of 5 workspace projects
+packages/fee-ingest test$ vitest run
+packages/pricing-core test$ vitest run
+packages/repo-audit test$ vitest run
+packages/repo-audit test:  RUN  v4.1.9 D:/projects/3dprecify/packages/repo-audit
+packages/pricing-core test:  RUN  v4.1.9 D:/projects/3dprecify/packages/pricing-core
+packages/fee-ingest test:  RUN  v4.1.9 D:/projects/3dprecify/packages/fee-ingest
+packages/repo-audit test:  Test Files  2 passed (2)
+packages/repo-audit test:       Tests  11 passed (11)
+packages/repo-audit test:    Start at  15:41:14
+packages/repo-audit test:    Duration  2.48s (transform 155ms, setup 0ms, import 749ms, tests 120ms, environment 0ms)
+packages/repo-audit test: Done
+packages/fee-ingest test:  Test Files  17 passed (17)
+packages/fee-ingest test:       Tests  273 passed (273)
+packages/fee-ingest test:    Start at  15:41:14
+packages/fee-ingest test:    Duration  2.71s (transform 4.56s, setup 0ms, import 6.63s, tests 407ms, environment 2ms)
+packages/fee-ingest test: Done
+packages/pricing-core test:  Test Files  19 passed (19)
+packages/pricing-core test:       Tests  232 passed (232)
+packages/pricing-core test:    Start at  15:41:14
+packages/pricing-core test:    Duration  7.34s (transform 11.11s, setup 0ms, import 19.26s, tests 4.21s, environment 5ms)
+packages/pricing-core test: Done
+apps/web test$ vitest run
+apps/web test:  RUN  v4.1.9 D:/projects/3dprecify/apps/web
+apps/web test: Not implemented: navigation to another Document
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: navigation to another Document
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test: Not implemented: Window's scrollTo() method
+apps/web test:  Test Files  154 passed (154)
+apps/web test:       Tests  1682 passed (1682)
+apps/web test:    Start at  15:41:22
+apps/web test:    Duration  81.22s (transform 15.44s, setup 0ms, import 386.99s, tests 109.86s, environment 646.30s)
+apps/web test: Done

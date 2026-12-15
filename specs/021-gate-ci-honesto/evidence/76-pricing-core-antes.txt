@@ -1,0 +1,5 @@
+# Antes (config de develop, raiz com testTimeout: 1): pricing-core ignora o valor da raiz — rodou com o padrão de 5 s
+ Test Files  19 passed (19)
+      Tests  232 passed (232)
+
+# Falha real que motivou (push do T048, 2026-12-14, máquina carregada): band-convergence 'Test timed out in 5000ms'; isolado o teste leva ~1,2 s

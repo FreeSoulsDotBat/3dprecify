@@ -26,10 +26,7 @@ from app.api.boms import BomLineOut, BomOut
 from app.api.products import ProductOut
 from app.main import create_app
 from app.settings import Settings
-from tests.conftest import requires_db
 from tests.helpers import patch_verify, seed_grant
-
-pytestmark = requires_db
 
 FILAMENT = {"name": "PLA Azul", "material": "PLA", "costPerRoll": "110.00", "rollWeightKg": "1.000"}
 PRINTER = {

@@ -42,11 +42,7 @@ from sqlalchemy.exc import DatabaseError
 from app.main import create_app
 from app.settings import Settings
 from app.validation import CEIL_CONFIG_LEAF, CEIL_MONEY
-from tests.conftest import requires_db
 from tests.helpers import patch_verify, seed_grant
-
-pytestmark = requires_db
-
 
 # --- The intent document (data-model §3, config_schema_version = 1) -------------------------------
 # A fully-resolved ad-hoc PriceInput as `lastKnown` — every money/rate/qty/percent leaf a decimal

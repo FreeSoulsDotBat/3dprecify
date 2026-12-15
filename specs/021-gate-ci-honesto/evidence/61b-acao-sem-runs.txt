@@ -1,0 +1,2 @@
+ok — todas as 38 referencias estao fixadas por SHA
+.github/actions\tmp-cego\action.yml: parseia, mas nao declara `runs.using` - acao vazia?

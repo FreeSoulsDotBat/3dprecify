@@ -26,9 +26,6 @@ import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.entitlement import EntitlementState, read_entitlement_state
-from tests.conftest import requires_db
-
-pytestmark = requires_db
 
 
 def _mk_account(engine: sa.Engine, uid: str) -> None:

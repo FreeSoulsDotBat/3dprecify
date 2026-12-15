@@ -295,7 +295,7 @@ pnpm e2e             # Playwright (sobe preview+backend+MP stub)
 # um teste só:
 pnpm vitest run apps/web/src/features/calculator/calculator-model.test.ts
 pnpm vitest run packages/pricing-core -t "progressive"
-cd backend && uv run pytest tests/test_billing_webhook.py -k signature -q
+cd backend && uv run pytest tests/billing -k signature -q
 cd backend && uv run pytest -q -x --no-cov       # rápido, sem gate de cobertura
 ```
 

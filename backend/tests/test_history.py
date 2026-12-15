@@ -44,10 +44,7 @@ from sqlalchemy.orm import Session
 from app.main import create_app
 from app.models import Snapshot
 from app.settings import Settings
-from tests.conftest import requires_db
 from tests.helpers import patch_verify, seed_grant
-
-pytestmark = requires_db
 
 # A frozen document (the client's `freezePriceResult` output). Money is a decimal STRING everywhere:
 # Postgres would keep a JSON number losslessly, but `json.loads` hands it back as a FLOAT — the

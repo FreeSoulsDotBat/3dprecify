@@ -1,0 +1,36 @@
+
+ RUN  v4.1.9 D:/projects/3dprecify
+
+ ❯ |@3dprecify/repo-audit| tests/ci-workflow.test.ts (8 tests | 1 failed) 80ms
+     × cumpre os invariantes W1–W7 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@3dprecify/repo-audit| tests/ci-workflow.test.ts > .github/workflows/ci.yml > cumpre os invariantes W1–W7
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "W6: o job gate usa actions/setup-node fora da composta",
++   "W6: o job gate digita `node-version`",
++ ]
+
+ ❯ tests/ci-workflow.test.ts:125:41
+    123| describe(".github/workflows/ci.yml", () => {
+    124|     it("cumpre os invariantes W1–W7", () => {
+    125|         expect(invariantes(carregar())).toEqual([]);
+       |                                         ^
+    126|     });
+    127|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  16:43:09
+   Duration  397ms (transform 44ms, setup 0ms, import 120ms, tests 80ms, environment 0ms)
+

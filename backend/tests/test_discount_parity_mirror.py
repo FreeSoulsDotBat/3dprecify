@@ -13,7 +13,7 @@ app congela OFFLINE (aceito pelo motor no dispositivo) é recusado pelo servidor
 outbox re-POSTa esse 422 para sempre (ADR-0018 §3, ver o comentário no topo de `history.py`).
 
 `_validate_declared_discount` é uma função PURA (não depende de sessão, banco nem framework) —
-chamada direta, sem `TestClient` nem `requires_db`, no molde recomendado pela casa quando existe
+chamada direta, sem `TestClient` e sem pedir banco, no molde recomendado pela casa quando existe
 uma função alcançável sem HTTP (o precedente `test_history_basis_mirror.py` já evita o request
 completo quando o alvo é reachable diretamente).
 """

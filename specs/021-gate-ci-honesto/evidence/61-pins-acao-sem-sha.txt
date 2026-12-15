@@ -1,0 +1,12 @@
+.github/actions/tmp-cego/action.yml:
+    5:    - uses: actions/checkout@v4
+
+Toda action tem de ser fixada por SHA de 40 caracteres (015/A4, SEC-014-02).
+
+Como resolver, para uma tag `vN`:
+
+    gh api repos/<dono>/<repo>/git/ref/tags/vN --jq '.object.sha'
+    # se `.object.type` for "tag" (tag anotada), resolva mais um nivel:
+    gh api repos/<dono>/<repo>/git/tags/<sha-acima> --jq '.object.sha'
+
+e escreva `uses: dono/repo@<sha40> # vN` — o comentario preserva a legibilidade que o SHA tira.

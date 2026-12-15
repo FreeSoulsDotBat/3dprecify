@@ -1,0 +1,35 @@
+
+ RUN  v4.1.9 D:/projects/3dprecify
+
+ ❯ |@3dprecify/repo-audit| tests/ci-workflow.test.ts (6 tests | 1 failed) 66ms
+     × cumpre os invariantes W1–W5 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@3dprecify/repo-audit| tests/ci-workflow.test.ts > .github/workflows/ci.yml > cumpre os invariantes W1–W5
+AssertionError: expected [ 'W4: ci-pass.if = !cancelled()' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "W4: ci-pass.if = !cancelled()",
++ ]
+
+ ❯ tests/ci-workflow.test.ts:87:41
+     85| describe(".github/workflows/ci.yml", () => {
+     86|     it("cumpre os invariantes W1–W5", () => {
+     87|         expect(invariantes(carregar())).toEqual([]);
+       |                                         ^
+     88|     });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  16:35:23
+   Duration  385ms (transform 38ms, setup 0ms, import 112ms, tests 66ms, environment 0ms)
+

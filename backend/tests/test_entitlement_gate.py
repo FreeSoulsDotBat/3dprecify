@@ -20,7 +20,6 @@ from app import auth
 from app.entitlement import require_catalog_read, require_entitlement
 from app.main import create_app
 from app.settings import Settings, get_settings
-from tests.conftest import requires_db
 
 CATALOG_PREFIXES = (
     "/api/v1/filaments",
@@ -140,7 +139,7 @@ def _seed_grant(
 # --- The gate (probe route, real stack) -----------------------------------------------------
 
 
-def test_signed_out_is_401_before_any_entitlement_check(migrated_db: str) -> None:
+def test_signed_out_is_401_before_any_entitlement_check() -> None:
     app = _app_with_probe(Settings(app_env="dev"))
     with TestClient(app, raise_server_exceptions=False) as c:
         r = c.post("/api/v1/_probe/persist")
@@ -148,7 +147,6 @@ def test_signed_out_is_401_before_any_entitlement_check(migrated_db: str) -> Non
     assert r.json()["error"]["code"] == "UNAUTHENTICATED"
 
 
-@requires_db
 def test_free_identity_is_denied_entitlement_required(
     probe_client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -158,7 +156,6 @@ def test_free_identity_is_denied_entitlement_required(
     assert r.json()["error"]["code"] == "ENTITLEMENT_REQUIRED"
 
 
-@requires_db
 def test_forged_client_premium_state_is_a_non_event(
     probe_client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -172,7 +169,6 @@ def test_forged_client_premium_state_is_a_non_event(
     assert r.json()["error"]["code"] == "ENTITLEMENT_REQUIRED"
 
 
-@requires_db
 def test_active_grant_passes(
     probe_client: TestClient, migrated_db: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -182,7 +178,6 @@ def test_active_grant_passes(
     assert r.status_code == 200
 
 
-@requires_db
 def test_expired_grant_is_denied(
     probe_client: TestClient, migrated_db: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -193,7 +188,6 @@ def test_expired_grant_is_denied(
     assert r.json()["error"]["code"] == "ENTITLEMENT_REQUIRED"
 
 
-@requires_db
 def test_revoked_grant_is_denied(
     probe_client: TestClient, migrated_db: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -207,7 +201,6 @@ def test_revoked_grant_is_denied(
 # --- Lapsed = read-only freeze (Q3/FR-311): reads pass, writes deny --------------------------
 
 
-@requires_db
 def test_lapsed_grant_reads_but_cannot_write(
     probe_client: TestClient, migrated_db: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -220,7 +213,6 @@ def test_lapsed_grant_reads_but_cannot_write(
     assert write.json()["error"]["code"] == "ENTITLEMENT_REQUIRED"
 
 
-@requires_db
 def test_never_granted_cannot_even_read(
     probe_client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:

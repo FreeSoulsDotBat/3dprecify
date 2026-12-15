@@ -31,9 +31,6 @@ from alembic.config import Config
 from alembic import command
 from app.db import reset_engine_for_tests
 from app.settings import get_settings
-from tests.conftest import requires_db
-
-pytestmark = requires_db
 
 # Every table owned by the migrations on `develop` (0001-0005). The 0005 tables were added once
 # 0005_e6_billing merged from feature/012-e6-billing (the T051 follow-up, fulfilled by the
@@ -65,39 +62,37 @@ def _to_regclass(url: str, table: str) -> str | None:
         engine.dispose()
 
 
-def test_full_downgrade_to_base_then_reupgrade_to_head_round_trips_cleanly() -> None:
+def test_full_downgrade_to_base_then_reupgrade_to_head_round_trips_cleanly(
+    postgres_isolado: str,
+) -> None:
     """`alembic upgrade head` -> `downgrade base` -> `upgrade head` against a real Postgres
     (testcontainer). Guard mutation (T051): inverting the order of the `DROP TRIGGER`/
     `DROP FUNCTION` pair in `0003_e4_snapshots.py::downgrade()` (dropping the function first,
     while the trigger still depends on it) MUST turn this red — Postgres refuses to drop a
     function a live trigger depends on."""
-    os.environ.setdefault("TESTCONTAINERS_RYUK_DISABLED", "true")
-    from testcontainers.postgres import PostgresContainer
+    url = postgres_isolado
+    old = os.environ.get("P3D_DATABASE_URL")
+    os.environ["P3D_DATABASE_URL"] = url
+    get_settings.cache_clear()
+    reset_engine_for_tests()
+    try:
+        cfg = Config("alembic.ini")
 
-    with PostgresContainer("postgres:17-alpine", driver="psycopg") as pg:
-        url = pg.get_connection_url()
-        old = os.environ.get("P3D_DATABASE_URL")
-        os.environ["P3D_DATABASE_URL"] = url
+        command.upgrade(cfg, "head")
+        for table in _OWNED_TABLES:
+            assert _to_regclass(url, table) == table, f"{table} missing after upgrade head"
+
+        command.downgrade(cfg, "base")
+        for table in _OWNED_TABLES:
+            assert _to_regclass(url, table) is None, f"{table} still exists after downgrade"
+
+        command.upgrade(cfg, "head")
+        for table in _OWNED_TABLES:
+            assert _to_regclass(url, table) == table, f"{table} missing after re-upgrade"
+    finally:
+        if old is None:
+            os.environ.pop("P3D_DATABASE_URL", None)
+        else:
+            os.environ["P3D_DATABASE_URL"] = old
         get_settings.cache_clear()
         reset_engine_for_tests()
-        try:
-            cfg = Config("alembic.ini")
-
-            command.upgrade(cfg, "head")
-            for table in _OWNED_TABLES:
-                assert _to_regclass(url, table) == table, f"{table} missing after upgrade head"
-
-            command.downgrade(cfg, "base")
-            for table in _OWNED_TABLES:
-                assert _to_regclass(url, table) is None, f"{table} still exists after downgrade"
-
-            command.upgrade(cfg, "head")
-            for table in _OWNED_TABLES:
-                assert _to_regclass(url, table) == table, f"{table} missing after re-upgrade"
-        finally:
-            if old is None:
-                os.environ.pop("P3D_DATABASE_URL", None)
-            else:
-                os.environ["P3D_DATABASE_URL"] = old
-            get_settings.cache_clear()
-            reset_engine_for_tests()

@@ -7,7 +7,8 @@
         // Mesma flag do pricing-core e do fee-ingest (015/A5): import relativo carrega a extensão
         // explícita, e o tsc só aceita isso sob `noEmit`.
         "allowImportingTsExtensions": true,
-        // Este pacote existe para LER o repositório do disco — `node:fs` é a sua ferramenta inteira.
+        // Guardas do repositório e das ferramentas do gate (ADR-0042 §9): este pacote LÊ o repositório do
+        // disco e EXECUTA os scripts de `scripts/` — `node:fs` e `node:child_process` são a sua ferramenta.
         "types": ["node"]
     },
     "include": ["tests"]

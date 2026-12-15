@@ -12,10 +12,7 @@ from fastapi.testclient import TestClient
 
 from app.main import create_app
 from app.settings import Settings
-from tests.conftest import requires_db
 from tests.helpers import patch_verify, seed_grant
-
-pytestmark = requires_db
 
 VALID = {
     "name": "Ender 3",
